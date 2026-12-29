@@ -367,6 +367,11 @@ button,.tabs a{-webkit-user-select:none;user-select:none}
 #lkPhone{width:100%;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:14px 16px;font:700 26px/1.2 var(--body);text-align:center;color:var(--ink)}
 .lklink{background:transparent;border:0;color:var(--muted);font:600 15px/1 var(--body);text-decoration:underline;text-underline-offset:3px;padding:12px;cursor:pointer}
 @media (max-height:620px){.pad button{height:54px}.lk{gap:8px}.lk h2{font-size:21px}}
+
+#inst{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:120;max-width:520px;margin:0 auto;background:var(--ink);color:var(--card);border-radius:18px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 30px -14px rgba(0,0,0,.5);font-weight:600;font-size:15px}
+#inst span{flex:1}
+#instGo{background:var(--sign);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 16px/1 var(--body);cursor:pointer}
+#instNo{background:transparent;border:0;color:inherit;opacity:.7;font-size:18px;padding:8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1260,6 +1265,23 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(st&&st.p&&st.t&&$('lock').hidden&&hiddenAt&&Date.now()-hiddenAt>60000)show('unlock')});
   window.changeAccessCode=()=>{if(st&&st.p){changing=true;show('old')}};
   if(!st||!st.p)show('create1');else if(!st.t)show('phone');else show('unlock');
+})();
+</script>
+
+<div id="inst" hidden>
+  <span>Metti l'app sulla schermata Home</span>
+  <button type="button" id="instGo">Installa</button>
+  <button type="button" id="instNo" aria-label="Chiudi">✕</button>
+</div>
+<script>
+(function(){
+  "use strict";
+  const box=document.getElementById('inst');let ev=null;
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(standalone)return;ev=e;box.hidden=false});
+  document.getElementById('instGo').onclick=async()=>{if(!ev)return;const e=ev;ev=null;box.hidden=true;try{await e.prompt()}catch(_){}};
+  document.getElementById('instNo').onclick=()=>{box.hidden=true};
+  addEventListener('appinstalled',()=>{box.hidden=true});
 })();
 </script>
 </body>
