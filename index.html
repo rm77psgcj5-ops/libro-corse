@@ -2,13 +2,19 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#F6F3FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15111D" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Corse">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+/* Some phones open the page as a wide "desktop site", which makes everything tiny: enlarge it back to phone size. */
+(function(){var fit=function(){var w=Math.min(screen.width||0,window.outerWidth||screen.width||0),h=document.documentElement;
+  h.style.zoom=(navigator.maxTouchPoints>0&&w>200&&w<700&&innerWidth>w*1.2)?(innerWidth/w):''};
+  fit();addEventListener('resize',fit);addEventListener('orientationchange',fit)})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
