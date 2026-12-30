@@ -11,8 +11,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
 /* Some phones open the page as a wide "desktop site", which makes everything tiny: enlarge it back to phone size. */
-(function(){var fit=function(){var w=Math.min(screen.width||0,window.outerWidth||screen.width||0),h=document.documentElement;
-  h.style.zoom=(navigator.maxTouchPoints>0&&w>200&&w<700&&innerWidth>w*1.2)?(innerWidth/w):''};
+(function(){var h=document.documentElement,fit=function(){
+  var touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&!matchMedia('(hover:hover)').matches;
+  var w=innerWidth,sw=Math.min(screen.width||w,window.outerWidth||w),base=(sw>200&&sw<600)?sw:412;
+  h.style.zoom=(touch&&innerHeight>w&&w>600)?(w/base):''};
   fit();addEventListener('resize',fit);addEventListener('orientationchange',fit)})();
 </script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -371,6 +373,7 @@ button,.tabs a{-webkit-user-select:none;user-select:none}
 .pad button:last-child{background:transparent;box-shadow:none;color:var(--muted)}
 #lkTel{width:100%;gap:12px}
 #lkPhone{width:100%;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:14px 16px;font:700 26px/1.2 var(--body);text-align:center;color:var(--ink)}
+.lkver{color:var(--muted);opacity:.6;font-size:12px}
 .lklink{background:transparent;border:0;color:var(--muted);font:600 15px/1 var(--body);text-decoration:underline;text-underline-offset:3px;padding:12px;cursor:pointer}
 @media (max-height:620px){.pad button{height:54px}.lk{gap:8px}.lk h2{font-size:21px}}
 
@@ -1189,6 +1192,7 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
     <div class="pad" id="lkPad"></div>
     <button type="button" class="lklink" id="lkForgot">Ho dimenticato il codice</button>
     <button type="button" class="lklink" id="lkBack" hidden>Torna indietro</button>
+    <small class="lkver">versione 5</small>
   </div>
 </div>
 <script>
