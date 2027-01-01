@@ -45,6 +45,9 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .ch{display:block;width:min(400px,92%);margin:6px auto;background:linear-gradient(#2b59c3,#18357a);border:2px solid #ffd23b;border-radius:14px;padding:9px 12px;font-weight:800;font-size:15px;text-align:left}
 .ch small{display:block;font-weight:500;opacity:.85;font-size:12px;margin-top:2px}
 #sc{width:min(340px,92%);border-radius:14px;border:3px solid #ffd23b;margin:8px 0;background:#0b1030}
+.card{display:flex;gap:10px;align-items:flex-start;width:min(440px,96%);margin:7px auto;background:#14082ecc;border:2px solid #ffd76a88;border-radius:14px;padding:9px;text-align:left}
+.card canvas{width:84px;height:84px;flex:none;background:radial-gradient(#ffffff22,#0000);border-radius:10px}
+.card b{font-size:16px;color:#ffd23b}.card .st{font-size:11.5px;color:#9fe8ff;margin:2px 0 4px;line-height:1.35}.card .tx{font-size:12.5px;line-height:1.35;opacity:.95}.card .mv{font-size:12px;margin-top:4px;line-height:1.35}
 .big.alt{background:linear-gradient(#2b59c3,#18357a);box-shadow:0 5px 0 #0c1a40}
 </style>
 </head>
@@ -61,6 +64,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
     <button class="hb" id="auto" title="Ondate automatiche">AUTO</button>
     <button class="hb" id="speed">x1</button>
     <button class="hb" id="pause">⏸</button>
+    <button class="hb" id="guide" title="Guida">📖</button>
     <button class="hb on" id="music" title="Musica">🎵</button>
     <button class="hb" id="mute">🔊</button>
   </div>
@@ -91,6 +95,11 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <p id="mapMsg" style="font-size:13px"></p>
       <div id="mapL" style="width:100%"></div>
       <button class="hb" id="resetP" style="margin:10px 0">Azzera progressi</button>
+    </div>
+    <div class="ov" id="ovGuide" style="display:none;justify-content:flex-start">
+      <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">GUIDA</h1>
+      <div style="margin:8px 0"><button class="hb on" data-tab="armi">Armi</button> <button class="hb" data-tab="cattivi">Cattivi</button> <button class="hb" data-tab="boss">Boss</button> <button class="hb" id="gClose">✕ Chiudi</button></div>
+      <div id="gList" style="width:100%"></div>
     </div>
     <div class="ov" id="ovEnd" style="display:none">
       <h1 id="et"></h1><p id="ep"></p>
@@ -152,20 +161,33 @@ function hurtTower(t,d){
 
 /* ---------- dati ---------- */
 const TT={
-  pet:{name:'Calza Petardi',cost:50,range:130,rate:.42,dmg:9,col:'#e23b3b',desc:'La calza di Babbo piena di miccette: raffica veloce.'},
-  raz:{name:'Slitta Razzi',cost:120,range:190,rate:1.5,dmg:32,splash:62,col:'#3b7be2',desc:'La slitta spara razzi-bastoncino che esplodono ad area.'},
-  tes:{name:'Albero Tesla',cost:150,range:140,rate:.85,dmg:18,chain:3,col:'#8a5bff',desc:'L\'albero di Natale fulmina i nemici a catena.'},
-  spu:{name:'Spumante',cost:90,range:125,rate:1.15,dmg:7,splash:58,slow:.5,col:'#1f9d55',desc:'Il secchiello di Babbo: tappi e schiuma che rallentano.'},
-  gir:{name:'Ghirlanda',cost:180,range:98,rate:.25,dmg:5.5,col:'#ff8a3b',desc:'Ghirlanda-girandola: scintille tutto intorno.'},
-  mor:{name:'Camino',cost:260,range:300,rate:2.8,dmg:125,splash:85,col:'#444b66',desc:'Dal camino partono pacchi-bomba devastanti.'}
+  pet:{mode:'Automatico',dt:'Danno singolo',name:'Calza Petardi',cost:50,range:130,rate:.42,dmg:9,col:'#e23b3b',desc:'La calza di Babbo piena di miccette: raffica veloce.'},
+  raz:{mode:'Semiautomatico',dt:'Danno ad area',name:'Slitta Razzi',cost:120,range:190,rate:1.5,dmg:32,splash:62,col:'#3b7be2',desc:'La slitta spara razzi-bastoncino che esplodono ad area.'},
+  tes:{mode:'Semiautomatico',dt:'Danno a catena',name:'Albero Tesla',cost:150,range:140,rate:.85,dmg:18,chain:3,col:'#8a5bff',desc:'L\'albero di Natale fulmina i nemici a catena.'},
+  spu:{mode:'Semiautomatico',dt:'Area + rallentamento',name:'Spumante',cost:90,range:125,rate:1.15,dmg:7,splash:58,slow:.5,col:'#1f9d55',desc:'Il secchiello di Babbo: tappi e schiuma che rallentano.'},
+  gir:{mode:'Raffica continua',dt:'Area intorno a sé',name:'Ghirlanda',cost:180,range:98,rate:.25,dmg:5.5,col:'#ff8a3b',desc:'Ghirlanda-girandola: scintille tutto intorno.'},
+  mor:{mode:'Colpo singolo',dt:'Area pesante',name:'Camino',cost:260,range:300,rate:2.8,dmg:125,splash:85,col:'#444b66',desc:'Dal camino partono pacchi-bomba devastanti.'}
 };
 const TK=Object.keys(TT);
+/* scagnozzi: uno per boss, ognuno con un'arma che lo distrugge e una a cui resiste */
+const SCAG=[
+  {n:'Picciotto',vs:{spu:1.6,raz:.5},tx:'I ragazzi di Gigio, unti di sugo dalla testa ai piedi. La schiuma li fa scivolare, ma alle esplosioni sono abituati: in cucina scoppia sempre qualcosa.'},
+  {n:'Cameriere',vs:{tes:1.6,spu:.3},noslow:1,tx:'Lo staff di Giacomino, sempre fradicio di cocktail. Bagnati come sono, i fulmini li friggono; la schiuma invece non li rallenta nemmeno.'},
+  {n:'Fuochista',vs:{gir:1.6,mor:.5},tx:'Gli aiutanti di Jacopino, nascosti nel fumo. Le bombe dal camino li mancano quasi sempre, ma le scintille della ghirlanda li stanano.'},
+  {n:'Modello',vs:{pet:1.6,tes:.5},tx:'Il seguito di Gianluca: sfilano in posa. Le miccette gli rovinano la piega e vanno in crisi; ai flash e ai fulmini sono abituati.'},
+  {n:'Portinaio',vs:{mor:1.6,pet:.5},armor:3,tx:'I colleghi di Giulio, con la porta blindata sulla schiena. Le miccette rimbalzano: per sfondarli serve il pacco-bomba.'},
+  {n:'Meccanico',vs:{raz:1.6,gir:.5},tx:'La squadra di Leo in tuta ignifuga: le scintille non gli fanno niente, ma i razzi li prendono in pieno mentre stanno chini a lavorare.'},
+  {n:'B-boy',vs:{spu:1.6,raz:.5},sp:118,tx:'La crew di Lollo: velocissimi, schivano i razzi a passo di danza. Sulla schiuma però scivolano malissimo.'}
+];
+const vsOf=e=>e.t==='scag'?SCAG[e.mn].vs:ET[e.t].vs;
+const ename=(t,mn)=>t==='scag'?SCAG[mn].n:ET[t].name;
 const ET={
-  elfo:{name:'Elfo ribelle',hp:30,sp:68,rw:5,r:13,life:1},
-  ping:{name:'Pinguino pirata',hp:20,sp:125,rw:6,r:12,life:1},
-  pupa:{name:'Pupazzo bullo',hp:130,sp:44,rw:12,r:17,life:2},
-  zenz:{name:'Biscotto corazzato',hp:85,sp:58,rw:10,r:14,life:1,armor:4},
-  kramp:{name:'Krampus',hp:650,sp:34,rw:60,r:26,life:5,armor:2},
+  elfo:{name:'Elfo ribelle',hp:30,sp:68,rw:5,r:13,life:1,vs:{gir:1.4,raz:1.25}},
+  ping:{name:'Pinguino pirata',hp:20,sp:125,rw:6,r:12,life:1,vs:{pet:1.5,mor:.6,raz:.8}},
+  pupa:{name:'Pupazzo bullo',hp:130,sp:44,rw:12,r:17,life:2,vs:{gir:1.6,raz:1.3,spu:.5,tes:.7}},
+  zenz:{name:'Biscotto corazzato',hp:85,sp:58,rw:10,r:14,life:1,armor:4,vs:{tes:1.5,mor:1.3,pet:.6,gir:.8}},
+  kramp:{name:'Krampus',hp:650,sp:34,rw:60,r:26,life:5,armor:2,vs:{mor:1.4,gir:.6,pet:.7}},
+  scag:{name:'Scagnozzo',hp:55,sp:75,rw:8,r:12,life:1},
   gnomo:{name:'Boss',hp:520,sp:29,rw:200,r:24,life:6,armor:2}
 };
 const BOSSES=[
@@ -187,13 +209,14 @@ function bossMove(e){
   else if(kind==='speed'){for(const o of G.enemies)if(o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<220)o.fast=dur;burst(e.x,e.y,'#7fe0a0',26,170)}
   else if(kind==='blind'){for(const t of G.towers)if(Math.hypot(t.x-e.x,t.y-e.y)<260)t.blind=dur;part(e.x,e.y-18,0,0,.4,'#ffffff',130)}
   else if(kind==='hole'){G.finCd=45;uiDirty=true;info('Buco nero: Gran Finale azzerato!',2);for(let i=0;i<30;i++){const a=rnd(0,TAU);part(e.x+Math.cos(a)*90,e.y+Math.sin(a)*90,-Math.cos(a)*170,-Math.sin(a)*170,.5,pick(['#9d7bff','#1a0b33','#fff']),4)}}
-  else if(kind==='minions'){for(let i=0;i<4;i++){spawn(pick(['elfo','ping']));const m=G.enemies[G.enemies.length-1];m.d=Math.max(1,e.d-14-i*14)}burst(e.x,e.y-30,'#3a2313',16,120)}
+  else if(kind==='minions'){for(let i=0;i<4;i++){spawn(pick(['elfo','scag']),undefined,e.boss);const m=G.enemies[G.enemies.length-1];m.d=Math.max(1,e.d-14-i*14)}burst(e.x,e.y-30,'#3a2313',16,120)}
   else if(kind==='heal'){for(const o of G.enemies)if(o.hp>0){o.hp=Math.min(o.max,o.hp+o.max*.2);ftext(o.x,o.y-20,'+','#3bd27a')}}
   else if(kind==='dash'){e.d+=90;burst(e.x,e.y,B.col,20,160);const t=near();if(t){t.stun=dur;burst(t.x,t.y,B.col,12,110);hurtTower(t,D)}}
 }
 function makeWave(d,w,L){
   const q=[],add=(t,n,gap,dl)=>{for(let i=0;i<n;i++)q.push({t,at:dl+i*gap})};d=Math.round(d);
-  add('elfo',6+Math.round(d*1.7),Math.max(.32,.75-d*.02),0);
+  add('elfo',5+Math.round(d*1.3),Math.max(.32,.75-d*.02),0);
+  for(let i=0;i<3+w+(L>>1);i++)q.push({t:'scag',mn:L,at:4+i*.65});
   if(d>=2)add('ping',2+d,.45,3);
   if(d>=4)add('pupa',1+(d>>1),1.5,5);
   if(d>=6)add('zenz',2+(d>>1),1,8);
@@ -307,12 +330,14 @@ function firework(x,y,big){
 function ftext(x,y,s,col){G.texts.push({x,y,s,col:col||'#ffd23b',life:1})}
 
 /* ---------- logica ---------- */
-function spawn(t,boss){
-  const b=ET[t],m=hpMult(diff()),hp=b.hp*m*(boss!=null?1+boss*.3:1);
-  G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06),slow:0,r:b.r,armor:(b.armor||0)*(1+diff()*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mv:0,ab:3,at:1.5});if(boss!=null)S.bossIn();
+function spawn(t,boss,mn){
+  if(t==='scag'&&mn==null)mn=G.level;const sg=t==='scag'?SCAG[mn]:null,b=sg?Object.assign({},ET.scag,sg.sp?{sp:sg.sp}:{},sg.armor?{armor:sg.armor}:{}):ET[t],m=hpMult(diff()),hp=b.hp*m*(boss!=null?1+boss*.3:1);
+  G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06),slow:0,r:b.r,armor:(b.armor||0)*(1+diff()*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mn:mn,wt:0,mv:0,ab:3,at:1.5});if(boss!=null)S.bossIn();
 }
-function hurt(e,dmg,pierce){
+function hurt(e,dmg,pierce,src){
   if(e.hp<=0)return;
+  const vm=src&&vsOf(e)&&vsOf(e)[src]||1;dmg*=vm;
+  if(vm!==1&&!(e.wt>0)){e.wt=1;ftext(e.x+rnd(-8,8),e.y-e.r-16,vm>1?'DEBOLE!':'resiste',vm>1?'#ffd23b':'#b8c2d0')}
   e.hp-=Math.max(1,dmg-(pierce?0:e.armor));e.hit=.12;
   if(e.hp<=0){
     const b=ET[e.t],g=b.rw;G.gold+=g;ftext(e.x,e.y-16,'+'+g);
@@ -320,8 +345,8 @@ function hurt(e,dmg,pierce){
     S.kill(e.t);if(e.t==='gnomo')S.hoho();uiDirty=true;
   }
 }
-function splash(x,y,r,dmg,slow){
-  for(const e of G.enemies){if(e.hp>0&&e.d>0&&Math.hypot(e.x-x,e.y-y)<=r+e.r){hurt(e,dmg);if(slow)e.slow=Math.max(e.slow,2.2)}}
+function splash(x,y,r,dmg,slow,src){
+  for(const e of G.enemies){if(e.hp>0&&e.d>0&&Math.hypot(e.x-x,e.y-y)<=r+e.r){hurt(e,dmg,false,src);if(slow&&!(e.t==='scag'&&SCAG[e.mn].noslow))e.slow=Math.max(e.slow,2.2)}}
 }
 function startWave(){
   if(G.active||G.over)return;
@@ -348,12 +373,12 @@ function update(dt){
   G.time+=dt;if(G.finCd>0){G.finCd-=dt;if(G.finCd<=0){uiDirty=true;S.ready()}}
   if(G.shake>0)G.shake-=dt;
   if(G.active){
-    G.wt+=dt;while(G.queue.length&&G.queue[0].at<=G.wt){const q=G.queue.shift();spawn(q.t,q.boss)}
+    G.wt+=dt;while(G.queue.length&&G.queue[0].at<=G.wt){const q=G.queue.shift();spawn(q.t,q.boss,q.mn)}
   }else if(G.auto&&!G.over){G.breakT+=dt;if(G.breakT>3)startWave()}
   // nemici
   for(const e of G.enemies){
     if(e.hp<=0)continue;
-    if(e.slow>0)e.slow-=dt;if(e.hit>0)e.hit-=dt;
+    if(e.slow>0)e.slow-=dt;if(e.hit>0)e.hit-=dt;if(e.wt>0)e.wt-=dt;
     if(e.fast>0)e.fast-=dt;
     if((e.t==='gnomo'||e.t==='kramp')&&e.d>40){e.at-=dt;if(e.at<=0){e.at=1.6;const bo=e.t==='gnomo',rg=bo?190:78;let tw=null,td=rg;for(const t of G.towers){const q=Math.hypot(t.x-e.x,t.y-e.y);if(q<td&&!t.dead){td=q;tw=t}}
       if(tw){if(bo)G.shots.push({k:'e',sx:e.x,sy:e.y-10,x:e.x,y:e.y,tx:tw.x,ty:tw.y,t:0,dur:.4,col:BOSSES[e.boss].acc,fn:()=>{hurtTower(tw,8+G.level*4);burst(tw.x,tw.y,'#ff6b6b',6,90)}});else{hurtTower(tw,14+diff()*1.5);burst(tw.x,tw.y,'#ff6b6b',8,100)}}}}
@@ -380,21 +405,21 @@ function update(dt){
     if(t.cd>0)continue;
     t.cd=s.rate;t.fl=.1;
     const mx=t.x+Math.cos(t.ang)*22,my=t.y-8+Math.sin(t.ang)*22;
-    if(t.type==='pet'){G.shots.push({k:'pet',x:mx,y:my,tg:best,sp:520,dmg:s.dmg});S.pet()}
+    if(t.type==='pet'){G.shots.push({k:'pet',x:mx,y:my,tg:best,sp:520,dmg:s.dmg,src:'pet'});S.pet()}
     else if(t.type==='raz'){G.shots.push({k:'raz',x:mx,y:my,tg:best,tx:best.x,ty:best.y,sp:300,dmg:s.dmg,spl:s.splash,col:pick(FW)});S.rocket()}
     else if(t.type==='spu'){G.shots.push({k:'spu',x:mx,y:my,tg:best,tx:best.x,ty:best.y,sp:380,dmg:s.dmg,spl:s.splash});S.cork()}
     else if(t.type==='mor'){const lead=pathPos(best.d+best.sp*.55);G.shots.push({k:'mor',sx:t.x,sy:t.y-8,x:t.x,y:t.y,tx:lead.x,ty:lead.y,t:0,dur:.7,dmg:s.dmg,spl:s.splash});S.mortar()}
     else if(t.type==='tes'){
-      const hit=[best];let cur=best,dmg=s.dmg;const pts=[{x:t.x,y:t.y-26},{x:best.x,y:best.y}];hurt(best,dmg,true);
+      const hit=[best];let cur=best,dmg=s.dmg;const pts=[{x:t.x,y:t.y-26},{x:best.x,y:best.y}];hurt(best,dmg,true,'tes');
       for(let i=1;i<s.chain;i++){
         let nx=null,nd=115;for(const e of G.enemies){if(e.hp>0&&e.d>0&&!hit.includes(e)){const dd=Math.hypot(e.x-cur.x,e.y-cur.y);if(dd<nd){nd=dd;nx=e}}}
-        if(!nx)break;hit.push(nx);dmg*=.8;hurt(nx,dmg,true);pts.push({x:nx.x,y:nx.y});cur=nx;
+        if(!nx)break;hit.push(nx);dmg*=.8;hurt(nx,dmg,true,'tes');pts.push({x:nx.x,y:nx.y});cur=nx;
       }
       G.bolts.push({pts,life:.16});S.zap();
       for(const p of pts.slice(1))burst(p.x,p.y,'#d9c9ff',3,80);
     }
     else if(t.type==='gir'){
-      for(const e of G.enemies){if(e.d>0&&Math.hypot(e.x-t.x,e.y-t.y)<=s.range+e.r*.5)hurt(e,s.dmg)}
+      for(const e of G.enemies){if(e.d>0&&Math.hypot(e.x-t.x,e.y-t.y)<=s.range+e.r*.5)hurt(e,s.dmg,false,'gir')}
       S.whirr();for(let i=0;i<5;i++){const a=G.time*7+i*TAU/5;part(t.x+Math.cos(a)*14,t.y-8+Math.sin(a)*14,Math.cos(a)*s.range*2.2,Math.sin(a)*s.range*2.2,.42,pick(['#ffd23b','#ff8a3b','#fff']),3,0)}
     }
   }
@@ -404,7 +429,7 @@ function update(dt){
     if(p.k==='mor'){
       p.t+=dt/p.dur;const k=Math.min(1,p.t);p.x=p.sx+(p.tx-p.sx)*k;p.y=p.sy+(p.ty-p.sy)*k-Math.sin(k*Math.PI)*120;
       part(p.x,p.y,rnd(-15,15),rnd(-15,15),.3,'#ffcf6b',3);
-      if(k>=1){p.dead=true;splash(p.tx,p.ty,p.spl,p.dmg);firework(p.tx,p.ty,true);S.bigBoom();G.shake=Math.max(G.shake,.15)}
+      if(k>=1){p.dead=true;splash(p.tx,p.ty,p.spl,p.dmg,false,'mor');firework(p.tx,p.ty,true);S.bigBoom();G.shake=Math.max(G.shake,.15)}
       continue;
     }
     if(p.tg&&p.tg.hp>0){p.tx=p.tg.x;p.ty=p.tg.y}
@@ -414,9 +439,9 @@ function update(dt){
     p.ang=Math.atan2(ey,ex);
     if(dist<=st+6){
       p.dead=true;
-      if(p.k==='pet'){hurt(p.tg,p.dmg);burst(p.tg.x,p.tg.y,'#ffd23b',4,90)}
-      else if(p.k==='raz'){splash(p.tx,p.ty,p.spl,p.dmg);firework(p.tx,p.ty,false);S.boom()}
-      else{splash(p.tx,p.ty,p.spl,p.dmg,true);for(let i=0;i<14;i++){const a=rnd(0,TAU),s=rnd(20,p.spl*1.6);part(p.tx,p.ty,Math.cos(a)*s,Math.sin(a)*s,rnd(.4,.8),pick(['#fff','#fff3c4','#d7fbe8']),rnd(4,8))}S.fizz()}
+      if(p.k==='pet'){hurt(p.tg,p.dmg,false,p.src);burst(p.tg.x,p.tg.y,'#ffd23b',4,90)}
+      else if(p.k==='raz'){splash(p.tx,p.ty,p.spl,p.dmg,false,'raz');firework(p.tx,p.ty,false);S.boom()}
+      else{splash(p.tx,p.ty,p.spl,p.dmg,true,'spu');for(let i=0;i<14;i++){const a=rnd(0,TAU),s=rnd(20,p.spl*1.6);part(p.tx,p.ty,Math.cos(a)*s,Math.sin(a)*s,rnd(.4,.8),pick(['#fff','#fff3c4','#d7fbe8']),rnd(4,8))}S.fizz()}
     }else{
       p.x+=ex/dist*st;p.y+=ey/dist*st;
       if(p.k==='raz')part(p.x,p.y,rnd(-20,20),rnd(-20,20),.3,pick(['#ffd23b','#ff8a3b','#fff']),3);
@@ -615,6 +640,47 @@ function bossStory(i){
   ].map(p=>({...p,title:typeof p.title==='function'?(P.honor>=4?'Capodanno in Famiglia':'La fuga in gommone'):p.title})),()=>{saveP();showEnd(true,true)});
 }
 
+/* ---------- guida ---------- */
+const WINFO={
+  pet:{sp:'Bersaglio singolo, raffica rapidissima',tx:'La vecchia calza appesa al camino, imbottita di miccette fino all\'orlo. Costa poco e spara senza sosta: perfetta all\'inizio e contro i pinguini veloci. Soffre contro le corazze dei biscotti.'},
+  raz:{sp:'Esplosione ad area',tx:'Una mini slitta con la batteria di razzi-bastoncino di zucchero. Ogni razzo insegue il bersaglio ed esplode in un fuoco d\'artificio che colpisce tutti i nemici vicini. Ottima sui gruppi e sulle curve.'},
+  tes:{sp:'Fulmine a catena, ignora le corazze',tx:'L\'albero di Natale con le lucine collegate male apposta. La stella in cima scarica un fulmine che salta da un nemico all\'altro (un salto in più per ogni livello) e attraversa le armature.'},
+  spu:{sp:'Rallenta del 50% ad area',tx:'Il secchiello del ghiaccio di Babbo con la bottiglia sempre pronta. Il tappo fa poco danno, ma la schiuma rallenta tutti i nemici colpiti: mettilo prima delle armi pesanti.'},
+  gir:{sp:'Colpisce tutti i nemici intorno',tx:'Una ghirlanda con dentro una girandola accesa. Gittata corta, ma brucia in continuazione chiunque le passi accanto: rende al massimo negli angoli, dove il sentiero le gira intorno.'},
+  mor:{sp:'Colpo enorme ad area, lentissimo',tx:'Dal camino, invece dei regali, partono pacchi-bomba. Gittata enorme e danno devastante, ma ricarica lenta: è l\'arma contro boss e Krampus. È anche la torretta più robusta.'}
+};
+const EINFO={
+  elfo:{sp:'Nessuna abilità: arrivano in massa',tx:'Ex aiutanti di Babbo Natale passati alla Famiglia per due caramelle in più. Deboli, ma sono sempre tantissimi.'},
+  ping:{sp:'Velocissimo',tx:'Pinguini sbarcati dalla nave pirata con benda e bandana. Poca vita ma corrono quasi il doppio degli elfi: servono armi rapide o la schiuma dello spumante.'},
+  pupa:{sp:'Molta vita · entrando toglie 2 regali',tx:'Pupazzi di neve con cilindro e brutto carattere. Lenti e grossi: assorbono un sacco di colpi.'},
+  zenz:{sp:'Corazzato: riduce il danno di ogni colpo',tx:'Biscotti di pan di zenzero con l\'elmetto. La glassa fa da armatura e annulla quasi del tutto le miccette: usa fulmini e colpi pesanti.'},
+  kramp:{sp:'Prende a mazzate le torrette vicine · toglie 5 regali',tx:'Il demone cornuto del folklore alpino, assoldato come buttafuori. Enorme e corazzato, e se passa accanto a una torretta la picchia: tienile a distanza o riparale.'}
+};
+const MVTX={one:'stordisce e danneggia una torretta',area:'stordisce e danneggia tutte le torrette in un\'area',speed:'fa correre più veloci i nemici vicini',blind:'dimezza la gittata delle torrette vicine',hole:'azzera la ricarica del Gran Finale',minions:'fa uscire 4 nemici extra',heal:'cura tutti i nemici del 20%',dash:'scatta in avanti e colpisce una torretta'};
+const BLORE=['Il picciotto della cucina: dove passa lui resta il sugo. Tira polpette con una mira che non ti aspetti.','Il barman della Famiglia. Non ha mai versato un drink nel bicchiere giusto, ma le bottiglie le lancia benissimo.','L\'artificiere: gira sempre avvolto in una nuvola di fumo e ha un botto per ogni occasione.','Il volto della Famiglia. Un sorriso così bianco che le torrette non vedono più niente.','Il portinaio del covo: ti chiude fuori casa e, se si arrabbia, apre un buco nero.','Il meccanico: nei ricci tiene attrezzi, bulloni e rinforzi. Aggiusta tutto quello che rompi ai suoi.','Il ballerino. Vince ogni gara di ballo e arriva in scivolata con le sue granate tatuate.'];
+function vsList(k,strong){const o=[];for(const t of ['elfo','ping','pupa','zenz','kramp']){const v=ET[t].vs&&ET[t].vs[k];if(v&&(strong?v>1:v<1))o.push(ET[t].name)}SCAG.forEach(g=>{const v=g.vs[k];if(v&&(strong?v>1:v<1))o.push(g.n)});return o.join(', ')}
+function vsTxt(vs){const a=[],b=[];for(const k in vs)(vs[k]>1?a:b).push(TT[k].name+' (x'+vs[k]+')');return 'Debole contro: '+(a.join(', ')||'—')+' · Resiste a: '+(b.join(', ')||'—')}
+function guideCard(draw,name,st,tx,mv){
+  const d=document.createElement('div');d.className='card';const c=document.createElement('canvas');c.width=c.height=168;const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);draw(x);
+  const r=document.createElement('div'),b=document.createElement('b');b.textContent=name;const a=document.createElement('div');a.className='st';a.textContent=st;const t=document.createElement('div');t.className='tx';t.textContent=tx;r.append(b,a,t);
+  if(mv)for(const m of mv){const q=document.createElement('div');q.className='mv';q.textContent='⚡ '+m;r.append(q)}
+  d.append(c,r);return d;
+}
+function openGuide(tab){
+  tab=tab||'armi';$('ovGuide').style.display='flex';const L=$('gList');L.innerHTML='';document.querySelectorAll('#ovGuide [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='armi')for(const k of TK){const b=TT[k],I=WINFO[k],f={type:k,lvl:1},f3={type:k,lvl:3},s1=stat(f),s3=stat(f3);
+    L.append(guideCard(x=>{x.translate(42,50);x.scale(1.45,1.45);drawTower(x,k,3,-Math.PI/2,0,0)},b.name+' · ✨'+b.cost,
+      'Danno '+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,['Fuoco: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(k,1)||'—'),'Debole contro: '+(vsList(k,0)||'—'),'Potenziamenti: liv. 2 ✨'+Math.round(b.cost*.75)+', liv. 3 ✨'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
+  else if(tab==='cattivi')for(const k of ['elfo','ping','pupa','zenz','kramp']){const b=ET[k],I=EINFO[k];
+    L.append(guideCard(x=>{const sc=k==='kramp'?1.25:1.9;x.translate(42,k==='kramp'?56:52);x.scale(sc,sc);drawEnemy(x,{t:k,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},b.name,
+      'Vita base '+b.hp+' · Velocità '+b.sp+' · Ricompensa ✨'+b.rw+' · Regali persi '+b.life+(b.armor?' · Corazza '+b.armor:''),I.tx,[I.sp,vsTxt(b.vs)]))}
+  if(tab==='cattivi')SCAG.forEach((g,i)=>{const b=ET.scag;L.append(guideCard(x=>{x.translate(42,62);x.scale(1.9,1.9);drawEnemy(x,{t:'scag',mn:i,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},g.n+' · scagnozzo di '+BOSSES[i].n,
+      'Solo nella mappa '+(i+1)+' · Vita base '+b.hp+' · Velocità '+(g.sp||b.sp)+' · Ricompensa ✨'+b.rw+(g.armor?' · Corazza '+g.armor:'')+(g.noslow?' · Non si può rallentare':''),g.tx,[vsTxt(g.vs)]))});
+  else BOSSES.forEach((B,i)=>{L.append(guideCard(x=>{x.translate(42,54);x.scale(1.45,1.45);drawGnome(x,i,0)},B.n+' '+B.from,
+      'Boss della mappa '+(i+1)+': '+MAPS[i].n+' · arriva all\'ondata 5 · toglie 6 regali · colpisce di continuo le torrette vicine',BLORE[i],B.m.map(m=>m[0].replace(/!$/,'')+': '+MVTX[m[1]]+(m[2]?' per '+m[2]+'s':'')+'.')))});
+  $('ovGuide').scrollTop=0;
+}
+
 /* ---------- nemici ---------- */
 function drawEnemy(c,e,t){
   const wob=Math.sin(t*9+e.ph),R=e.r;
@@ -651,6 +717,7 @@ function drawEnemy(c,e,t){
     circ(c,0,-1,1.8,'#d8142f');circ(c,0,4,1.8,'#3bd27a');
     c.fillStyle='#9aa4b5';c.beginPath();c.arc(0,-16,9.5,Math.PI,0);c.fill();c.fillRect(-1,-28,2,4);
   }else if(e.t==='gnomo'){drawGnome(c,e.boss,wob);
+  }else if(e.t==='scag'){c.translate(0,3);c.scale(.6,.6);drawGnome(c,e.mn,wob,1);
   }else{ // krampus
     c.fillStyle='#2a1710';rr(c,-13,14,10,12+wob*2,3);c.fill();rr(c,3,14,10,12-wob*2,3);c.fill();
     c.fillStyle='#4a2a1a';c.beginPath();c.ellipse(0,2,21,23,0,0,TAU);c.fill();
@@ -667,7 +734,7 @@ function drawEnemy(c,e,t){
   if(e.hit>0){c.globalCompositeOperation='lighter';circ(c,0,-4,R*1.1,'#ffffff66');c.globalCompositeOperation='source-over'}
   c.restore();
   if(e.slow>0){c.globalAlpha=.75;for(let i=0;i<3;i++)circ(c,e.x+Math.sin(t*5+i*2)*R*.8,e.y+R*.5-((t*20+i*9)%16),2.5,'#fff');c.globalAlpha=1}
-  if(e.hp<e.max){const w=R*2.2,hy=e.y-R*(e.t==='kramp'?2.5:e.t==='gnomo'?3:2.3)-6;c.fillStyle='#000a';rr(c,e.x-w/2-1,hy-1,w+2,6,3);c.fill();const k=Math.max(0,e.hp/e.max);c.fillStyle=k>.5?'#3bd27a':k>.25?'#ffd23b':'#ff3b3b';rr(c,e.x-w/2,hy,Math.max(2,w*k),4,2);c.fill()}
+  if(e.hp<e.max){const w=R*2.2,hy=e.y-R*(e.t==='kramp'?2.5:e.t==='gnomo'?3:e.t==='scag'?3.4:2.3)-6;c.fillStyle='#000a';rr(c,e.x-w/2-1,hy-1,w+2,6,3);c.fill();const k=Math.max(0,e.hp/e.max);c.fillStyle=k>.5?'#3bd27a':k>.25?'#ffd23b':'#ff3b3b';rr(c,e.x-w/2,hy,Math.max(2,w*k),4,2);c.fill()}
 }
 
 const LOOKS={
@@ -722,8 +789,8 @@ function drawDude(c,wob,L){
     c.fillStyle=HR;c.beginPath();c.ellipse(-2.5,-28,10.5,4.4,-.2,0,TAU);c.fill();c.beginPath();c.ellipse(7.5,-27.5,5,3.4,.5,0,TAU);c.fill();c.beginPath();c.ellipse(0,-32,9,4,0,0,TAU);c.fill();
     c.strokeStyle='#4f372a';c.lineWidth=1.1;c.beginPath();c.moveTo(-9,-30);c.quadraticCurveTo(-1,-35,7,-31);c.moveTo(-8,-27);c.quadraticCurveTo(0,-31.5,9,-28);c.stroke()}
 }
-function drawGnome(c,i,wob){
-  if(LOOKS[i])return drawDude(c,wob,LOOKS[i]);
+function drawGnome(c,i,wob,minion){
+  if(!minion&&LOOKS[i])return drawDude(c,wob,LOOKS[i]);
   const B=BOSSES[i];
   c.fillStyle='#111';rr(c,-12,14,10,10+wob*2,3);c.fill();rr(c,2,14,10,10-wob*2,3);c.fill();
   c.fillStyle='#23232b';c.beginPath();c.ellipse(-19,2,5,10,.3+wob*.25,0,TAU);c.ellipse(19,2,5,10,-.3-wob*.25,0,TAU);c.fill();
@@ -747,6 +814,8 @@ function drawGnome(c,i,wob){
 /* ---------- torri ---------- */
 function drawTower(c,type,lvl,ang,t,fl){
   c.fillStyle='#00000030';c.beginPath();c.ellipse(2,19,23,7,0,0,TAU);c.fill();
+  if(lvl>=3){const p=.5+.5*Math.sin(t*4);c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,210,59,'+(.12+.1*p)+')';c.beginPath();c.ellipse(0,4,30,26,0,0,TAU);c.fill();c.globalCompositeOperation='source-over'}
+  if(lvl>=2){c.strokeStyle='#ffd23b';c.lineWidth=2.5;c.beginPath();c.ellipse(0,18,24,7,0,0,TAU);c.stroke();for(let i=0;i<(lvl>=3?6:3);i++){const a=t*1.5+i*TAU/(lvl>=3?6:3);circ(c,Math.cos(a)*24,18+Math.sin(a)*7,2.2,i%2?'#ff3b6b':'#3bffd2')}}
   c.fillStyle='#fff';c.beginPath();c.ellipse(0,18,22,6,0,0,TAU);c.fill();
   if(type==='pet'){ // calza piena di petardi
     c.save();c.translate(0,-18);c.rotate(ang);for(const o of[-5,0,5]){c.fillStyle='#d8142f';rr(c,0,o-2.3,22,4.6,2);c.fill();c.fillStyle='#ffd23b';c.fillRect(7,o-2.3,2.5,4.6);c.fillRect(15,o-2.3,2.5,4.6)}if(fl>0)star(c,25,0,8,'#ffd23b',6);c.restore();
@@ -833,8 +902,8 @@ function ui(){
   $('auto').classList.toggle('on',G.auto);$('speed').textContent='x'+G.speed;$('pause').textContent=G.paused?'▶':'⏸';
   document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.classList.toggle('sel',build===k);b.classList.toggle('no',G.gold<TT[k].cost)});
   const p=$('panel');
-  if(sel){const s=stat(sel),b=TT[sel.type];p.style.display='block';$('pt').textContent=b.name+' · Liv. '+sel.lvl;
-    $('pd').textContent=b.desc+' Danno '+Math.round(s.dmg)+' · Gittata '+Math.round(s.range)+' · '+(1/s.rate).toFixed(1)+' colpi/s · Vita '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
+  if(sel){const s=stat(sel),b=TT[sel.type];p.style.display='block';$('pt').textContent=b.name+' · Liv. '+sel.lvl+' · '+b.mode;
+    $('pd').textContent=b.dt+'. Forte contro: '+(vsList(sel.type,1)||'—')+'. Debole contro: '+(vsList(sel.type,0)||'—')+'. Danno '+Math.round(s.dmg)+' · Gittata '+Math.round(s.range)+' · '+(1/s.rate).toFixed(1)+' colpi/s · Vita '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
     const rc=repCost(sel);$('rep').style.display=rc>0?'block':'none';$('rep').textContent='🔧 Ripara ✨'+rc;$('rep').disabled=G.gold<rc;
     if(sel.lvl>=3){$('up').textContent='LIVELLO MAX';$('up').disabled=true}else{const c=upCost(sel);$('up').textContent='⬆ Potenzia ✨'+c;$('up').disabled=G.gold<c}
     $('sell').textContent='Vendi +✨'+sellVal(sel)}
@@ -845,7 +914,7 @@ function buildBar(){
   for(const k of TK){const b=document.createElement('button');b.className='tb';b.dataset.k=k;
     const c=document.createElement('canvas');c.width=c.height=88;const x=c.getContext('2d');x.setTransform(1.5,0,0,1.5,44,50);drawTower(x,k,0,-Math.PI/2,0,0);
     const n=document.createElement('span');n.textContent=TT[k].name;const co=document.createElement('span');co.className='c';co.textContent='✨'+TT[k].cost;
-    b.append(c,n,co);b.onclick=()=>{initAudio();build=build===k?null:k;sel=null;hover=null;info(build?TT[k].name+': '+TT[k].desc:'',build?4:0);ui()};bar.append(b)}
+    b.append(c,n,co);b.onclick=()=>{initAudio();build=build===k?null:k;sel=null;hover=null;info(build?TT[k].name+' · '+TT[k].mode+' · '+TT[k].dt+(vsList(k,1)?' · forte contro '+vsList(k,1):''):'',build?6:0);ui()};bar.append(b)}
 }
 function showEnd(win,final){
   $('ovEnd').style.display='flex';$('et').textContent=win?(final?'VITTORIA! 🎆':'MAPPA SUPERATA!'):'FORTEZZA INVASA!';
@@ -882,6 +951,8 @@ cv.addEventListener('pointerdown',ev=>{
 $('up').onclick=()=>{if(!sel||sel.lvl>=3)return;const c=upCost(sel);if(G.gold<c)return;G.gold-=c;sel.spent+=c;sel.lvl++;sel.max=towerMax(sel);sel.hp=sel.max;firework(sel.x,sel.y-10,false);S.up();ui()};
 $('sell').onclick=()=>{if(!sel)return;G.gold+=sellVal(sel);G.towers=G.towers.filter(t=>t!==sel);sel=null;S.sell();S.coin();ui()};
 $('rep').onclick=()=>{if(!sel)return;const c=repCost(sel);if(c<=0||G.gold<c)return;G.gold-=c;sel.hp=sel.max;burst(sel.x,sel.y,'#3bd27a',14,110);S.repair();ui()};
+$('guide').onclick=()=>openGuide();$('gClose').onclick=()=>{$('ovGuide').style.display='none'};
+document.querySelectorAll('#ovGuide [data-tab]').forEach(b=>b.onclick=()=>openGuide(b.dataset.tab));
 $('cl').onclick=()=>{sel=null;ui()};
 $('next').onclick=()=>{initAudio();startWave()};
 $('finale').onclick=()=>{initAudio();if(!G.enemies.length){info('Nessun nemico in vista!',1.5);return}finale()};
@@ -906,7 +977,7 @@ addEventListener('resize',resize);
 let last=0,heroT=0,finShown=-1;const hero=$('hero').getContext('2d');
 function frame(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(!G.paused&&!G.over&&!storyArt&&$('ovStart').style.display==='none'&&$('ovMap').style.display==='none')for(let i=0;i<G.speed;i++)update(dt);
+  if(!G.paused&&!G.over&&!storyArt&&$('ovStart').style.display==='none'&&$('ovMap').style.display==='none'&&$('ovGuide').style.display!=='flex')for(let i=0;i<G.speed;i++)update(dt);
   else{G.time+=dt;for(const p of G.parts){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}G.parts=G.parts.filter(p=>p.life>0)}
   if(infoT>0){infoT-=dt;if(infoT<=0)info('')}
   const fc=Math.ceil(G.finCd);if(fc!==finShown){finShown=fc;uiDirty=true}
