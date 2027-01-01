@@ -23,8 +23,8 @@ button{font:inherit;color:#fff;border:0;cursor:pointer}
 #finale:disabled{filter:grayscale(.9) brightness(.6)}
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#0b1030}
 canvas#cv{display:block;touch-action:none;border-radius:6px}
-#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px;background:linear-gradient(#4d0716,#2a030b);border-top:2px solid #ffd76a}
-.tb{background:#fff1;border:2px solid #ffffff33;border-radius:10px;padding:3px 2px 4px;display:flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.15;font-weight:600}
+#bar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:5px;background:linear-gradient(#4d0716,#2a030b);border-top:2px solid #ffd76a}
+.tb{background:#fff1;border:2px solid #ffffff33;border-radius:10px;padding:3px 1px 4px;display:flex;flex-direction:column;align-items:center;font-size:9.5px;min-width:0;line-height:1.15;font-weight:600}
 .tb canvas{width:44px;height:44px}
 .tb .c{color:#ffd23b;font-weight:800;font-size:12px}
 .tb.sel{background:#ffd23b33;border-color:#ffd23b;box-shadow:0 0 10px #ffd23b88}
@@ -57,6 +57,16 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .back{margin:12px 0;padding:8px 18px;font-size:15px}
 .optrow{margin:8px 0;text-align:left}.optrow>b{display:block;font-size:13px;color:#ffd23b;margin-bottom:4px}
 .opt{background:#1b2b66;border:2px solid #ffffff44;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;margin:0 5px 5px 0}.opt.on{background:#ffd23b;color:#3a1500;border-color:#fff}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+#app{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr)}
+#stage{grid-column:1;grid-row:1/3}
+#hud{grid-column:2;grid-row:1;border-bottom:2px solid #ffd76a;border-left:2px solid #ffd76a;padding:14px;gap:8px}
+#bar{grid-column:2;grid-row:2;grid-template-columns:repeat(2,1fr);align-content:start;border-top:none;border-left:2px solid #ffd76a;gap:10px;padding:14px;overflow:auto}
+.tb{font-size:15px;padding:10px 6px}.tb canvas{width:72px;height:72px}
+.hb{font-size:16px}
+.ov p,.card .tx{font-size:15px}.card .st,.card .mv{font-size:13.5px}.card{width:min(620px,96%)}.card canvas{width:110px;height:110px}.tiles{width:min(620px,96%)}.tile b{font-size:18px}.tile small{font-size:13px}
+#panel{font-size:15px;min-width:360px}#info{font-size:16px}
+}
 #ovCards,#ovProg,#ovLook,#ovGuide,#ovPack{background:linear-gradient(#1d0d3d,#120726)}
 .gift{font-size:96px;background:none;border:none;display:flex;flex-direction:column;align-items:center;animation:wig .9s infinite;filter:drop-shadow(0 0 18px #ffd23b)}
 .gift small{font-size:14px;font-weight:700;color:#fff}
@@ -228,7 +238,8 @@ const TT={
   tes:{mode:'Semiautomatico',dt:'Danno a catena',name:'Albero Tesla',cost:150,range:140,rate:.85,dmg:18,chain:3,col:'#8a5bff',desc:'L\'albero di Natale fulmina i nemici a catena.'},
   spu:{mode:'Semiautomatico',dt:'Area + rallentamento',name:'Spumante',cost:90,range:125,rate:1.15,dmg:7,splash:58,slow:.5,col:'#f2b90c',desc:'Il secchiello di Babbo: tappi e schiuma che rallentano.'},
   gir:{mode:'Raffica continua',dt:'Area intorno a sé',name:'Ghirlanda',cost:180,range:98,rate:.25,dmg:5.5,col:'#ff8a3b',desc:'Ghirlanda-girandola: scintille tutto intorno.'},
-  mor:{mode:'Colpo singolo',dt:'Area pesante',name:'Camino',cost:260,range:300,rate:2.8,dmg:125,splash:85,col:'#444b66',desc:'Dal camino partono pacchi-bomba devastanti.'}
+  mor:{mode:'Colpo singolo',dt:'Area pesante',name:'Camino',cost:260,range:300,rate:2.8,dmg:125,splash:85,col:'#444b66',desc:'Dal camino partono pacchi-bomba devastanti.'},
+  off:{mode:'Automatico',dt:'Ripara le torrette vicine',name:'Officina Elfi',cost:140,range:150,rate:1,dmg:16,col:'#2fd27a',desc:'Gli elfi fedeli riparano da soli le torrette vicine.'}
 };
 const TK=Object.keys(TT);
 const HEROES={santa:{n:'Babbo Natale',tx:'L\'eroe dell\'isola: lancia stelline dalla fortezza. Ogni livello: +20% danno e tiro più rapido.'},mamma:{n:'Mamma Natale',tx:'Lancia baci che rallentano il bersaglio. Si sblocca liberandola alla fine della storia.'}};
@@ -275,7 +286,7 @@ function bossMove(e){
   else if(kind==='blind'){for(const t of G.towers)if(Math.hypot(t.x-e.x,t.y-e.y)<260)t.blind=dur;part(e.x,e.y-18,0,0,.4,'#ffffff',130)}
   else if(kind==='hole'){G.finCd=45;uiDirty=true;info('Buco nero: Gran Finale azzerato!',2);for(let i=0;i<30;i++){const a=rnd(0,TAU);part(e.x+Math.cos(a)*90,e.y+Math.sin(a)*90,-Math.cos(a)*170,-Math.sin(a)*170,.5,pick(['#9d7bff','#1a0b33','#fff']),4)}}
   else if(kind==='minions'){for(let i=0;i<4;i++){spawn(pick(['elfo','scag']),undefined,e.boss);const m=G.enemies[G.enemies.length-1];m.d=Math.max(1,e.d-14-i*14)}burst(e.x,e.y-30,'#3a2313',16,120)}
-  else if(kind==='heal'){for(const o of G.enemies)if(o.hp>0){o.hp=Math.min(o.max,o.hp+o.max*.2);ftext(o.x,o.y-20,'+','#3bd27a')}}
+  else if(kind==='heal'){for(const o of G.enemies)if(o.hp>0){o.hp=Math.min(o.max,o.hp+o.max*(o===e?.05:.2));ftext(o.x,o.y-20,'+','#3bd27a')}}
   else if(kind==='dash'){e.d+=90;burst(e.x,e.y,B.col,20,160);const t=near();if(t){t.stun=dur;burst(t.x,t.y,B.col,12,110);hurtTower(t,D)}}
 }
 function makeWave(d,w,L){
@@ -465,6 +476,8 @@ function update(dt){
     const s=stat(t);t.cd-=dt;if(t.fl>0)t.fl-=dt;
     if(t.blind>0){t.blind-=dt;s.range*=.5}
     if(t.stun>0){t.stun-=dt;continue}
+    if(t.type==='off'){if(t.cd>0)continue;let w=null,wr=1;for(const o of G.towers){if(o!==t&&!o.dead&&o.hp<o.max&&Math.hypot(o.x-t.x,o.y-t.y)<=s.range){const r=o.hp/o.max;if(r<wr){wr=r;w=o}}}
+      if(!w)continue;t.cd=s.rate;t.fl=.2;w.hp=Math.min(w.max,w.hp+s.dmg);for(let i=1;i<=6;i++)part(t.x+(w.x-t.x)*i/6,t.y-10+(w.y-t.y)*i/6,rnd(-10,10),-25,.45,'#3bffa0',4);ftext(w.x,w.y-26,'+'+Math.round(s.dmg),'#3bffa0');if(can('offr',350))S.repair();if(sel===w)uiDirty=true;continue}
     let best=null,bd=-1;
     for(const e of G.enemies){if(e.d>0&&e.d>bd&&Math.hypot(e.x-t.x,e.y-t.y)<=s.range+e.r*.5){best=e;bd=e.d}}
     if(!best)continue;
@@ -719,7 +732,8 @@ const WINFO={
   tes:{sp:'Fulmine a catena, ignora le corazze',tx:'L\'albero di Natale con le lucine collegate male apposta. La stella in cima scarica un fulmine che salta da un nemico all\'altro (un salto in più per ogni livello) e attraversa le armature.'},
   spu:{sp:'Rallenta del 50% ad area',tx:'Il secchiello del ghiaccio di Babbo con la bottiglia sempre pronta. Il tappo fa poco danno, ma la schiuma rallenta tutti i nemici colpiti: mettilo prima delle armi pesanti.'},
   gir:{sp:'Colpisce tutti i nemici intorno',tx:'Una ghirlanda con dentro una girandola accesa. Gittata corta, ma brucia in continuazione chiunque le passi accanto: rende al massimo negli angoli, dove il sentiero le gira intorno.'},
-  mor:{sp:'Colpo enorme ad area, lentissimo',tx:'Dal camino, invece dei regali, partono pacchi-bomba. Gittata enorme e danno devastante, ma ricarica lenta: è l\'arma contro boss e Krampus. È anche la torretta più robusta.'}
+  mor:{sp:'Colpo enorme ad area, lentissimo',tx:'Dal camino, invece dei regali, partono pacchi-bomba. Gittata enorme e danno devastante, ma ricarica lenta: è l\'arma contro boss e Krampus. È anche la torretta più robusta.'},
+  off:{sp:'Non attacca: ripara ogni secondo la torretta più danneggiata nel raggio',tx:'La casetta degli elfi rimasti fedeli a Babbo Natale. Non spara: aggiusta da sola le torrette vicine, partendo da quella messa peggio, così non devi più toccare Ripara. Mettila al centro delle tue difese; non ripara sé stessa.'}
 };
 const EINFO={
   elfo:{sp:'Nessuna abilità: arrivano in massa',tx:'Ex aiutanti di Babbo Natale passati alla Famiglia per due caramelle in più. Deboli, ma sono sempre tantissimi.'},
@@ -728,7 +742,7 @@ const EINFO={
   zenz:{sp:'Corazzato: riduce il danno di ogni colpo',tx:'Biscotti di pan di zenzero con l\'elmetto. La glassa fa da armatura e annulla quasi del tutto le miccette: usa fulmini e colpi pesanti.'},
   kramp:{sp:'Prende a mazzate le torrette vicine · toglie 5 regali',tx:'Il demone cornuto del folklore alpino, assoldato come buttafuori. Enorme e corazzato, e se passa accanto a una torretta la picchia: tienile a distanza o riparale.'}
 };
-const MVTX={one:'stordisce e danneggia una torretta',area:'stordisce e danneggia tutte le torrette in un\'area',speed:'fa correre più veloci i nemici vicini',blind:'dimezza la gittata delle torrette vicine',hole:'azzera la ricarica del Gran Finale',minions:'fa uscire 4 nemici extra',heal:'cura tutti i nemici del 20%',dash:'scatta in avanti e colpisce una torretta'};
+const MVTX={one:'stordisce e danneggia una torretta',area:'stordisce e danneggia tutte le torrette in un\'area',speed:'fa correre più veloci i nemici vicini',blind:'dimezza la gittata delle torrette vicine',hole:'azzera la ricarica del Gran Finale',minions:'fa uscire 4 nemici extra',heal:'cura i suoi scagnozzi del 20% e sé stesso solo del 5%',dash:'scatta in avanti e colpisce una torretta'};
 const BLORE=['Il picciotto della cucina: dove passa lui resta il sugo. Tira polpette con una mira che non ti aspetti.','Il barman della Famiglia. Non ha mai versato un drink nel bicchiere giusto, ma le bottiglie le lancia benissimo.','L\'artificiere: gira sempre avvolto in una nuvola di fumo e ha un botto per ogni occasione.','Il volto della Famiglia. Un sorriso così bianco che le torrette non vedono più niente.','Il portinaio del covo: ti chiude fuori casa e, se si arrabbia, apre un buco nero.','Il meccanico: nei ricci tiene attrezzi, bulloni e rinforzi. Aggiusta tutto quello che rompi ai suoi.','Il ballerino. Vince ogni gara di ballo e arriva in scivolata con le sue granate tatuate.'];
 function vsList(k,strong){const o=[];for(const t of ['elfo','ping','pupa','zenz','kramp']){const v=ET[t].vs&&ET[t].vs[k];if(v&&(strong?v>1:v<1))o.push(ET[t].name)}SCAG.forEach(g=>{const v=g.vs[k];if(v&&(strong?v>1:v<1))o.push(g.n)});return o.join(', ')}
 function vsTxt(vs){const a=[],b=[];for(const k in vs)(vs[k]>1?a:b).push(TT[k].name+' (x'+vs[k]+')');return 'Debole contro: '+(a.join(', ')||'—')+' · Resiste a: '+(b.join(', ')||'—')}
@@ -742,7 +756,7 @@ function openGuide(tab){
   tab=tab||'armi';$('ovGuide').style.display='flex';const L=$('gList');L.innerHTML='';document.querySelectorAll('#ovGuide [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   if(tab==='armi')for(const k of TK){const b=TT[k],I=WINFO[k],f={type:k,lvl:1},f3={type:k,lvl:3},s1=stat(f),s3=stat(f3);
     L.append(guideCard(x=>{x.translate(42,50);x.scale(1.45,1.45);drawTower(x,k,3,-Math.PI/2,0,0)},b.name+' · ✨'+b.cost,
-      'Danno '+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,['Fuoco: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(k,1)||'—'),'Debole contro: '+(vsList(k,0)||'—'),'Potenziamenti: liv. 2 ✨'+Math.round(b.cost*.75)+', liv. 3 ✨'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
+      (k==='off'?'Cura ':'Danno ')+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,['Fuoco: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(k,1)||'—'),'Debole contro: '+(vsList(k,0)||'—'),'Potenziamenti: liv. 2 ✨'+Math.round(b.cost*.75)+', liv. 3 ✨'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
   else if(tab==='cattivi')for(const k of ['elfo','ping','pupa','zenz','kramp']){const b=ET[k],I=EINFO[k];
     L.append(guideCard(x=>{const sc=k==='kramp'?1.25:1.9;x.translate(42,k==='kramp'?56:52);x.scale(sc,sc);drawEnemy(x,{t:k,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},b.name,
       'Vita base '+b.hp+' · Velocità '+b.sp+' · Ricompensa ✨'+b.rw+' · Regali persi '+b.life+(b.armor?' · Corazza '+b.armor:''),I.tx,[I.sp,vsTxt(b.vs)]))}
@@ -916,6 +930,11 @@ function drawTower(c,type,lvl,ang,t,fl){
     for(let i=0;i<6;i++){const a=i/6*TAU+.5;circ(c,Math.cos(a)*16,-6+Math.sin(a)*16,2.6,'#fff3c4')}
     c.fillStyle='#7a2bd8';c.beginPath();c.moveTo(0,10);c.lineTo(-9,5);c.lineTo(-9,15);c.closePath();c.fill();c.beginPath();c.moveTo(0,10);c.lineTo(9,5);c.lineTo(9,15);c.closePath();c.fill();circ(c,0,10,3,'#ffd23b');
     c.save();c.translate(0,-6);c.rotate(t*7);for(let i=0;i<5;i++){c.rotate(TAU/5);c.strokeStyle=i%2?'#fff':'#ffd23b';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(6,-5,10,1);c.stroke();circ(c,10,1,2,'#fff')}circ(c,0,0,3,'#7a3b00');c.restore()}
+  else if(type==='off'){ // officina degli elfi
+    c.fillStyle='#e9fff3';rr(c,-15,-6,30,24,3);c.fill();c.fillStyle='#7a4a22';rr(c,-4,6,8,12,2);c.fill();
+    c.fillStyle='#1f9d55';c.beginPath();c.moveTo(-20,-5);c.lineTo(0,-24);c.lineTo(20,-5);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(-20,-5);c.lineTo(-16,-9);c.lineTo(16,-9);c.lineTo(20,-5);c.closePath();c.fill();
+    const g=fl>0?'#3bffa0':'#2fd27a';c.fillStyle=g;c.fillRect(-12,0,6,2);c.fillRect(-10,-2,2,6);c.fillRect(6,0,6,2);c.fillRect(8,-2,2,6);
+    c.save();c.translate(0,-26);c.rotate(Math.sin(t*5)*.5);c.strokeStyle='#c9d3de';c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(0,4);c.lineTo(0,-8);c.stroke();c.lineWidth=3;c.beginPath();c.arc(0,-11,4,.6,Math.PI-.6,true);c.stroke();c.restore()}
   else{ // camino mortaio
     c.save();c.translate(0,-16);c.rotate(ang);c.fillStyle='#14161f';rr(c,-4,-7.5,24,15,4);c.fill();c.fillStyle='#ffd76a';c.fillRect(14,-7.5,4,15);if(fl>0)circ(c,25,0,10,'#ffb13b');c.restore();
     c.fillStyle='#5a6178';rr(c,-17,-10,34,29,3);c.fill();c.strokeStyle='#2e3347';c.lineWidth=1.2;for(let y=-3;y<18;y+=7){c.beginPath();c.moveTo(-17,y);c.lineTo(17,y);c.stroke();for(let x=((y+3)/7|0)%2?-8:-14;x<17;x+=12){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+7);c.stroke()}}
@@ -937,7 +956,7 @@ function render(){
   // ordinamento per profondità
   const objs=[];for(const tw of G.towers)objs.push({y:tw.y,tw});for(const e of G.enemies)if(e.d>0)objs.push({y:e.y,e});
   objs.sort((a,b)=>a.y-b.y);
-  for(const o of objs){if(o.e)drawEnemy(ctx,o.e,t);else{ctx.save();ctx.translate(o.tw.x,o.tw.y);drawTower(ctx,o.tw.type,o.tw.lvl,o.tw.ang,t,o.tw.fl);if(o.tw.blind>0){ctx.globalAlpha=.45;circ(ctx,0,-6,26,'#fff');ctx.globalAlpha=1}if(o.tw.hitT>0){ctx.globalAlpha=.5;circ(ctx,0,-6,24,'#ff3b3b');ctx.globalAlpha=1}if(o.tw.hp<o.tw.max){const k=Math.max(0,o.tw.hp/o.tw.max);ctx.fillStyle='#000a';rr(ctx,-19,25,38,6,3);ctx.fill();ctx.fillStyle=k>.5?'#3bd27a':k>.25?'#ffd23b':'#ff3b3b';rr(ctx,-18,26,Math.max(2,36*k),4,2);ctx.fill()}if(o.tw.stun>0)for(let i=0;i<3;i++){const a=t*6+i*TAU/3;star(ctx,Math.cos(a)*16,-34+Math.sin(a)*5,5,'#ffd23b')}ctx.restore()}}
+  for(const o of objs){if(o.e)drawEnemy(ctx,o.e,t);else{ctx.save();ctx.translate(o.tw.x,o.tw.y);drawTower(ctx,o.tw.type,o.tw.lvl,o.tw.ang,t,o.tw.fl);if(o.tw.blind>0){ctx.globalAlpha=.45;circ(ctx,0,-6,26,'#fff');ctx.globalAlpha=1}if(o.tw.hitT>0){ctx.globalAlpha=.5;circ(ctx,0,-6,24,'#ff3b3b');ctx.globalAlpha=1}{const k=Math.max(0,o.tw.hp/o.tw.max),hy=o.tw.type==='tes'?-60:-50,low=k<=.25&&Math.sin(t*12)>0;ctx.fillStyle='#fff';rr(ctx,-25,hy-2,50,13,5);ctx.fill();ctx.fillStyle='#1a0b2e';rr(ctx,-23,hy,46,9,3.5);ctx.fill();ctx.fillStyle=low?'#fff':k>.5?'#2fd27a':k>.25?'#ffc21a':'#ff2b2b';rr(ctx,-23,hy,Math.max(3,46*k),9,3.5);ctx.fill();if(k<1){ctx.font='bold 13px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3.5;ctx.strokeStyle='#1a0b2e';const tx=Math.ceil(o.tw.hp)+'/'+o.tw.max;ctx.strokeText(tx,0,hy-6);ctx.fillStyle=k>.5?'#fff':k>.25?'#ffd23b':'#ff8a8a';ctx.fillText(tx,0,hy-6)}}if(o.tw.stun>0)for(let i=0;i<3;i++){const a=t*6+i*TAU/3;star(ctx,Math.cos(a)*16,-34+Math.sin(a)*5,5,'#ffd23b')}ctx.restore()}}
   if(P.hero==='mamma'&&heroOk('mamma'))drawMamma(ctx,455,876,1.25,t);else drawSanta(ctx,455,876,1.25,t);
   // proiettili
   for(const p of G.shots){ctx.save();ctx.translate(p.x,p.y);
