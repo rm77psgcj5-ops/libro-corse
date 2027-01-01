@@ -210,7 +210,7 @@ let G;
 function startLevel(L){
   if(MAPI!==L)setMap(L);
   G={level:L,gold:startGold(L)+P.bank,lives:Math.max(12,P.lives),wave:0,active:false,queue:[],wt:0,enemies:[],towers:[],shots:[],parts:[],bolts:[],texts:[],
-     over:false,won:false,paused:false,speed:1,auto:false,finCd:0,time:0,breakT:0,shake:0,santaCd:0};
+     over:false,won:false,paused:false,speed:G?G.speed:1,auto:G?G.auto:false,finCd:0,time:0,breakT:0,shake:0,santaCd:0};
   sel=null;build=null;hover=null;$('ovMap').style.display='none';$('ovEnd').style.display='none';
   info('Mappa '+(L+1)+': '+MAPS[L].n+' · Boss: '+BOSSES[L].n,4);ui();
 }
@@ -824,7 +824,7 @@ $('cl').onclick=()=>{sel=null;ui()};
 $('next').onclick=()=>{initAudio();startWave()};
 $('finale').onclick=()=>{initAudio();if(!G.enemies.length){info('Nessun nemico in vista!',1.5);return}finale()};
 $('auto').onclick=()=>{G.auto=!G.auto;ui()};
-$('speed').onclick=()=>{G.speed=G.speed%3+1;ui()};
+$('speed').onclick=()=>{const v=[1,2,4,8];G.speed=v[(v.indexOf(G.speed)+1)%4];ui()};
 $('pause').onclick=()=>{G.paused=!G.paused;ui()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
 $('play').onclick=()=>{initAudio();$('ovStart').style.display='none';if(!P.intro)showStory(INTRO,()=>{P.intro=1;saveP();openMaps('Scegli la mappa. Ogni boss battuto ne sblocca una nuova.')});else openMaps()};
