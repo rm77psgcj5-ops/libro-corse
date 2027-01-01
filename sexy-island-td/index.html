@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sexy Island: Difesa di Capodanno</title>
-<meta name="claude:search" content="Sexy Island: Difesa di Capodanno è un gioco tower defense natalizio in italiano. Si piazzano torrette ispirate ai botti di Capodanno (calza dei petardi, slitta lanciarazzi, albero Tesla, spumante, ghirlanda girandola, camino mortaio) su un'isola innevata con palme per difendere la fortezza di un Babbo Natale in costume rosso da elfi ribelli, pinguini pirata, pupazzi di neve, Krampus e sette boss gnomi mafiosi con mosse speciali. Grafica disegnata su canvas, 21 ondate, potenziamenti e un potere speciale Gran Finale.">
+<meta name="claude:search" content="Sexy Island: Difesa di Capodanno è un gioco tower defense natalizio in italiano. Si piazzano torrette ispirate ai botti di Capodanno (calza dei petardi, slitta lanciarazzi, albero Tesla, spumante, ghirlanda girandola, camino mortaio) su un'isola innevata con palme per difendere la fortezza di un Babbo Natale in costume rosso da elfi ribelli, pinguini pirata, pupazzi di neve, Krampus e sette boss gnomi mafiosi con mosse speciali. Grafica disegnata su canvas, sette mappe che si sbloccano battendo i boss, torrette con barra vita che i boss possono distruggere, potenziamenti e un potere speciale Gran Finale.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 #panel p{margin:0 0 8px;font-size:12.5px;opacity:.9}
 #panel .row{display:flex;gap:6px}
 #panel button{flex:1;border-radius:10px;padding:8px 6px;font-weight:800;font-size:13px}
-#up{background:#19a34a}#up:disabled{background:#555;opacity:.7}#sell{background:#c0392b}#cl{background:#444;flex:0 0 40px!important}
+#rep{background:#d08a12}#rep:disabled{background:#555;opacity:.7}#up{background:#19a34a}#up:disabled{background:#555;opacity:.7}#sell{background:#c0392b}#cl{background:#444;flex:0 0 40px!important}
 #info{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#000a;border-radius:10px;padding:5px 12px;font-size:13px;pointer-events:none;text-align:center;max-width:92%;z-index:4}
 .ov{position:absolute;inset:0;background:radial-gradient(#3a0b4dee,#070a22f5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;z-index:10;overflow:auto}
 .ov h1{font-family:'Lilita One',system-ui,sans-serif;font-size:clamp(30px,8vw,52px);margin:0;line-height:1;color:#ffd23b;text-shadow:0 3px 0 #b3123a,0 0 24px #ff3b6b}
@@ -53,7 +53,8 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
   <div id="hud">
     <span class="stat">🎁 <span id="lives">20</span></span>
     <span class="stat">✨ <span id="gold">0</span></span>
-    <span class="stat">🌊 <span id="wave">0</span>/21</span>
+    <span class="stat">🗺️ <span id="lvl">1</span></span>
+    <span class="stat">🌊 <span id="wave">0/5</span></span>
     <span class="sp"></span>
     <button class="hb" id="finale" title="Gran Finale">🎆 Gran Finale</button>
     <button class="hb" id="next">▶ Ondata</button>
@@ -67,7 +68,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
     <div id="info"></div>
     <div id="panel">
       <h3 id="pt"></h3><p id="pd"></p>
-      <div class="row"><button id="up"></button><button id="sell"></button><button id="cl">✕</button></div>
+      <div class="row"><button id="up"></button><button id="rep"></button><button id="sell"></button><button id="cl">✕</button></div>
     </div>
     <div class="ov" id="ovStart">
       <h1>SEXY ISLAND</h1>
@@ -84,6 +85,12 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <p id="stP"></p>
       <div id="stB" style="width:100%"></div>
     </div>
+    <div class="ov" id="ovMap" style="display:none;justify-content:flex-start">
+      <h1 style="font-size:clamp(26px,7vw,40px);margin-top:6px">MAPPE</h1>
+      <p id="mapMsg" style="font-size:13px"></p>
+      <div id="mapL" style="width:100%"></div>
+      <button class="hb" id="resetP" style="margin:10px 0">Azzera progressi</button>
+    </div>
     <div class="ov" id="ovEnd" style="display:none">
       <h1 id="et"></h1><p id="ep"></p>
       <div><button class="big" id="again">Ricomincia</button><button class="big alt" id="cont" style="display:none">Modalità infinita</button></div>
@@ -93,17 +100,24 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 </div>
 <script>
 'use strict';
-const W=720,H=960,CS=60,COLS=12,ROWS=16,MAXW=21;
+const W=720,H=960,CS=60,COLS=12,ROWS=16,MAXW=35;
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
 const TAU=Math.PI*2, FW=['#ff3b6b','#ffd23b','#3bffd2','#9d7bff','#ff8a3b','#ffffff','#6bd1ff'];
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
 
 /* ---------- percorso ---------- */
-const WP=[[2,-1],[2,3],[9,3],[9,6],[2,6],[2,9],[9,9],[9,12],[5,12],[5,14]];
-const PTS=WP.map(([c,r])=>({x:c*CS+30,y:r*CS+30}));
-const SEG=[];let PLEN=0;
-for(let i=0;i<PTS.length-1;i++){const l=Math.hypot(PTS[i+1].x-PTS[i].x,PTS[i+1].y-PTS[i].y);SEG.push(l);PLEN+=l}
+const MAPS=[
+  {n:'Spiaggia di Lapponia',wp:[[2,-1],[2,3],[9,3],[9,6],[2,6],[2,9],[9,9],[9,12],[5,12],[5,14]],th:{g1:'#dff1fb',g2:'#f6fbff',b1:'#cfe6f5',pe:'#b9d8ea',pa:'#d9b779',pb:'#efd9a0'}},
+  {n:'Lido Spumante',wp:[[9,-1],[9,2],[2,2],[2,5],[6,5],[6,8],[10,8],[10,11],[5,11],[5,14]],th:{g1:'#f7ecd0',g2:'#fff7e3',b1:'#efdcb0',pe:'#7a5230',pa:'#9a6b3f',pb:'#c08a56'}},
+  {n:'Bosco Fumoso',wp:[[10,-1],[10,10],[7,10],[7,3],[4,3],[4,10],[1,10],[1,12],[5,12],[5,14]],th:{g1:'#d6ead9',g2:'#eef7ee',b1:'#bddcc3',pe:'#9fb7a2',pa:'#b59a78',pb:'#d7c3a3'}},
+  {n:'Passerella degli Specchi',wp:[[5,-1],[5,3],[9,3],[9,8],[2,8],[2,11],[5,11],[5,14]],th:{g1:'#fbe3ef',g2:'#fff3f8',b1:'#f6cfe1',pe:'#ffd23b',pa:'#a8183f',pb:'#d8264f'}},
+  {n:'Leonessa by Night',wp:[[6,-1],[6,2],[1,2],[1,7],[10,7],[10,12],[5,12],[5,14]],th:{g1:'#aebfe0',g2:'#cfdaf0',b1:'#9fb0d6',pe:'#56607a',pa:'#6c7894',pb:'#8e9ab6'}},
+  {n:'Officina dei Ricci',wp:[[3,-1],[3,5],[8,5],[8,2],[10,2],[10,9],[2,9],[2,12],[5,12],[5,14]],th:{g1:'#dcdfe3',g2:'#eef0f2',b1:'#c6cbd2',pe:'#ffd23b',pa:'#555b66',pb:'#727986'}},
+  {n:'Pista da Ballo',wp:[[8,-1],[8,4],[3,4],[3,9],[8,9],[8,12],[5,12],[5,14]],th:{g1:'#d9ccf5',g2:'#efe8fc',b1:'#c7b5ee',pe:'#00e5ff',pa:'#2a1850',pb:'#3b2470'}}
+];
+const WPL=5;
+let WP,PTS,SEG,PLEN=0,blocked,PALMS,TH,MAPI=-1;
 function pathPos(d){
   for(let i=0;i<SEG.length;i++){
     if(d<=SEG[i]){const t=Math.max(0,d)/SEG[i],a=PTS[i],b=PTS[i+1];return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,dx:Math.sign(b.x-a.x)}}
@@ -111,14 +125,29 @@ function pathPos(d){
   }
   const p=PTS[PTS.length-1];return{x:p.x,y:p.y,dx:0};
 }
-const blocked=[];for(let r=0;r<ROWS;r++){blocked.push(new Array(COLS).fill(0))}
-for(let i=0;i<WP.length-1;i++){
-  let [c,r]=WP[i];const [c2,r2]=WP[i+1];
-  for(;;){if(r>=0&&r<ROWS)blocked[r][c]=1;if(c===c2&&r===r2)break;c+=Math.sign(c2-c);r+=Math.sign(r2-r)}
+function setMap(i){
+  MAPI=i;const M=MAPS[i];WP=M.wp;TH=M.th;PTS=WP.map(([c,r])=>({x:c*CS+30,y:r*CS+30}));SEG=[];PLEN=0;
+  for(let k=0;k<PTS.length-1;k++){const l=Math.hypot(PTS[k+1].x-PTS[k].x,PTS[k+1].y-PTS[k].y);SEG.push(l);PLEN+=l}
+  blocked=[];for(let r=0;r<ROWS;r++)blocked.push(new Array(COLS).fill(0));
+  for(let k=0;k<WP.length-1;k++){let [c,r]=WP[k];const [c2,r2]=WP[k+1];for(;;){if(r>=0&&r<ROWS)blocked[r][c]=1;if(c===c2&&r===r2)break;c+=Math.sign(c2-c);r+=Math.sign(r2-r)}}
+  for(let c=0;c<COLS;c++){blocked[0][c]=blocked[0][c]||2;blocked[14][c]=blocked[14][c]||2;blocked[15][c]=2}
+  const on=(c,r)=>r>=0&&r<ROWS&&c>=0&&c<COLS&&blocked[r][c]===1;
+  let sd=i*977+31;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const cand=[];for(let r=1;r<14;r++)for(let c=0;c<COLS;c++)if(!blocked[r][c]&&!on(c-1,r)&&!on(c+1,r)&&!on(c,r-1)&&!on(c,r+1))cand.push([c,r]);
+  PALMS=[];while(PALMS.length<8&&cand.length)PALMS.push(cand.splice(R()*cand.length|0,1)[0]);
+  PALMS.forEach(([c,r])=>blocked[r][c]=3);drawBg();
 }
-for(let c=0;c<COLS;c++){blocked[0][c]=blocked[0][c]||2;blocked[14][c]=blocked[14][c]||2;blocked[15][c]=2}
-const PALMS=[[0,1],[11,2],[6,1],[0,5],[11,8],[0,11],[11,13],[1,13]];
-PALMS.forEach(([c,r])=>blocked[r][c]=3);
+/* progressi che restano tra una mappa e l'altra */
+let P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:0};
+function saveP(){try{localStorage.setItem('sitd_p2',JSON.stringify(P))}catch(e){}}
+function loadP(d){try{const o=d&&d.P?d.P:JSON.parse(localStorage.getItem('sitd_p2')||'null');if(o&&typeof o==='object')Object.assign(P,o)}catch(e){}}
+const diff=()=>G.level*2.2+G.wave,startGold=L=>230+L*270;
+const towerMax=t=>Math.round((70+TT[t.type].cost*.5)*Math.pow(1.45,t.lvl-1)*P.hpMul);
+const repCost=t=>Math.ceil(t.spent*.4*(1-t.hp/t.max));
+function hurtTower(t,d){
+  if(t.dead)return;t.hp-=d;t.hitT=.15;ftext(t.x,t.y-32,'-'+Math.round(d),'#ff6b6b');uiDirty=true;
+  if(t.hp<=0){t.dead=true;firework(t.x,t.y,true);burst(t.x,t.y,'#555555',20,150);boom(.25);G.shake=.35;info('💥 '+TT[t.type].name+' distrutta!',2);if(sel===t)sel=null}
+}
 
 /* ---------- dati ---------- */
 const TT={
@@ -136,7 +165,7 @@ const ET={
   pupa:{name:'Pupazzo bullo',hp:130,sp:44,rw:12,r:17,life:2},
   zenz:{name:'Biscotto corazzato',hp:85,sp:58,rw:10,r:14,life:1,armor:4},
   kramp:{name:'Krampus',hp:650,sp:34,rw:60,r:26,life:5,armor:2},
-  gnomo:{name:'Boss',hp:600,sp:29,rw:200,r:24,life:8,armor:2}
+  gnomo:{name:'Boss',hp:520,sp:29,rw:200,r:24,life:6,armor:2}
 };
 const BOSSES=[
   {n:'Gigio',from:'il Siciliano',col:'#c0392b',acc:'#8a4b2a',m:[['Sparapolpette!','one',2.5],['Lanciagnocco!','area',3]]},
@@ -150,42 +179,42 @@ const BOSSES=[
 function bossMove(e){
   const B=BOSSES[e.boss],[name,kind,dur]=B.m[e.mv++%2];
   ftext(e.x,e.y-56,name,'#fff');snd(200,.3,'sawtooth',.05,90);
-  const near=()=>{let b=null,bd=280;for(const t of G.towers){const d=Math.hypot(t.x-e.x,t.y-e.y);if(d<bd&&!(t.stun>0)){bd=d;b=t}}return b};
+  const D=35+G.level*16,near=()=>{let b=null,bd=280;for(const t of G.towers){const d=Math.hypot(t.x-e.x,t.y-e.y);if(d<bd&&!t.dead&&!(t.stun>0)){bd=d;b=t}}return b};
   const lob=(tx,ty,fn)=>G.shots.push({k:'e',sx:e.x,sy:e.y-10,x:e.x,y:e.y,tx,ty,t:0,dur:.45,col:B.acc,fn});
-  if(kind==='one'){const t=near();if(t)lob(t.x,t.y,()=>{t.stun=dur;burst(t.x,t.y,B.acc,12,110)})}
-  else if(kind==='area'){const t=near();if(t)lob(t.x,t.y,()=>{for(const o of G.towers)if(Math.hypot(o.x-t.x,o.y-t.y)<=115)o.stun=Math.max(o.stun||0,dur);firework(t.x,t.y,true);boom(.15)})}
+  if(kind==='one'){const t=near();if(t)lob(t.x,t.y,()=>{t.stun=dur;burst(t.x,t.y,B.acc,12,110);hurtTower(t,D*1.2)})}
+  else if(kind==='area'){const t=near();if(t)lob(t.x,t.y,()=>{for(const o of G.towers)if(Math.hypot(o.x-t.x,o.y-t.y)<=115){o.stun=Math.max(o.stun||0,dur);hurtTower(o,D*.7)}firework(t.x,t.y,true);boom(.15)})}
   else if(kind==='speed'){for(const o of G.enemies)if(o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<220)o.fast=dur;burst(e.x,e.y,'#7fe0a0',26,170)}
   else if(kind==='blind'){for(const t of G.towers)if(Math.hypot(t.x-e.x,t.y-e.y)<260)t.blind=dur;part(e.x,e.y-18,0,0,.4,'#ffffff',130)}
   else if(kind==='hole'){G.finCd=45;uiDirty=true;info('Buco nero: Gran Finale azzerato!',2);for(let i=0;i<30;i++){const a=rnd(0,TAU);part(e.x+Math.cos(a)*90,e.y+Math.sin(a)*90,-Math.cos(a)*170,-Math.sin(a)*170,.5,pick(['#9d7bff','#1a0b33','#fff']),4)}}
   else if(kind==='minions'){for(let i=0;i<4;i++){spawn(pick(['elfo','ping']));const m=G.enemies[G.enemies.length-1];m.d=Math.max(1,e.d-14-i*14)}burst(e.x,e.y-30,'#3a2313',16,120)}
   else if(kind==='heal'){for(const o of G.enemies)if(o.hp>0){o.hp=Math.min(o.max,o.hp+o.max*.2);ftext(o.x,o.y-20,'+','#3bd27a')}}
-  else if(kind==='dash'){e.d+=90;burst(e.x,e.y,B.col,20,160);const t=near();if(t){t.stun=dur;burst(t.x,t.y,B.col,12,110)}}
+  else if(kind==='dash'){e.d+=90;burst(e.x,e.y,B.col,20,160);const t=near();if(t){t.stun=dur;burst(t.x,t.y,B.col,12,110);hurtTower(t,D)}}
 }
-function makeWave(w){
-  const q=[],add=(t,n,gap,d)=>{for(let i=0;i<n;i++)q.push({t,at:d+i*gap})};
-  add('elfo',6+w*2,Math.max(.32,.75-w*.02),0);
-  if(w>=2)add('ping',2+w,.45,3);
-  if(w>=4)add('pupa',1+(w>>1),1.5,5);
-  if(w>=6)add('zenz',2+(w>>1),1,8);
-  if(w>=8&&w%2===0)add('kramp',1+(w>13?1:0),5,9);
-  if(w%3===0)q.push({t:'gnomo',at:6,boss:(w/3-1)%7});
+function makeWave(d,w,L){
+  const q=[],add=(t,n,gap,dl)=>{for(let i=0;i<n;i++)q.push({t,at:dl+i*gap})};d=Math.round(d);
+  add('elfo',6+Math.round(d*1.7),Math.max(.32,.75-d*.02),0);
+  if(d>=2)add('ping',2+d,.45,3);
+  if(d>=4)add('pupa',1+(d>>1),1.5,5);
+  if(d>=6)add('zenz',2+(d>>1),1,8);
+  if(d>=8&&(w===3||w===4))add('kramp',1+(d>13?1:0),5,9);
+  if(w===WPL)q.push({t:'gnomo',at:6,boss:L});
   return q.sort((a,b)=>a.at-b.at);
 }
 const hpMult=w=>1+.3*(w-1)+.05*(w-1)*(w-1);
-function stat(t){const b=TT[t.type],l=t.lvl-1;return{dmg:b.dmg*Math.pow(1.65,l)*(G?G.dmgMul:1),range:b.range*(1+.12*l)*(G?G.rngMul:1),rate:b.rate*Math.pow(.87,l),splash:b.splash?b.splash*(1+.1*l):0,chain:b.chain?b.chain+l:0}}
+function stat(t){const b=TT[t.type],l=t.lvl-1;return{dmg:b.dmg*Math.pow(1.65,l)*P.dmgMul,range:b.range*(1+.12*l)*P.rngMul,rate:b.rate*Math.pow(.87,l),splash:b.splash?b.splash*(1+.1*l):0,chain:b.chain?b.chain+l:0}}
 const upCost=t=>Math.round(TT[t.type].cost*.75*t.lvl);
 const sellVal=t=>Math.round(t.spent*.6);
 
 /* ---------- stato ---------- */
 let G;
-function newGame(d){
-  G={gold:210,lives:20,wave:0,active:false,queue:[],wt:0,enemies:[],towers:[],shots:[],parts:[],bolts:[],texts:[],
-     over:false,won:false,endless:false,paused:false,speed:1,auto:false,finCd:0,time:0,breakT:0,shake:0,honor:0,dmgMul:1,rngMul:1,finMax:45,santaCd:0};
-  if(d&&d.towers){G.honor=d.honor||0;G.dmgMul=d.dmgMul||1;G.rngMul=d.rngMul||1;G.finMax=d.finMax||45;G.gold=d.gold;G.lives=d.lives;G.wave=d.wave;G.endless=!!d.endless;
-    d.towers.forEach(o=>{if(TT[o.type])G.towers.push(mkTower(o.c,o.r,o.type,o.lvl,o.spent))})}
-  sel=null;build=null;ui();
+function startLevel(L){
+  if(MAPI!==L)setMap(L);
+  G={level:L,gold:startGold(L)+P.bank,lives:Math.max(12,P.lives),wave:0,active:false,queue:[],wt:0,enemies:[],towers:[],shots:[],parts:[],bolts:[],texts:[],
+     over:false,won:false,paused:false,speed:1,auto:false,finCd:0,time:0,breakT:0,shake:0,santaCd:0};
+  sel=null;build=null;hover=null;$('ovMap').style.display='none';$('ovEnd').style.display='none';
+  info('Mappa '+(L+1)+': '+MAPS[L].n+' · Boss: '+BOSSES[L].n,4);ui();
 }
-function mkTower(c,r,type,lvl,spent){return{c,r,x:c*CS+30,y:r*CS+30,type,lvl:lvl||1,spent:spent||TT[type].cost,cd:0,ang:-Math.PI/2,fl:0}}
+function mkTower(c,r,type,lvl,spent){const t={c,r,x:c*CS+30,y:r*CS+30,type,lvl:lvl||1,spent:spent||TT[type].cost,cd:0,ang:-Math.PI/2,fl:0};t.max=towerMax(t);t.hp=t.max;return t}
 let sel=null,build=null,hover=null;
 
 /* ---------- audio ---------- */
@@ -218,8 +247,8 @@ function ftext(x,y,s,col){G.texts.push({x,y,s,col:col||'#ffd23b',life:1})}
 
 /* ---------- logica ---------- */
 function spawn(t,boss){
-  const b=ET[t],m=hpMult(G.wave),hp=b.hp*m*(boss!=null?1+boss*.4:1);
-  G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06),slow:0,r:b.r,armor:(b.armor||0)*(1+G.wave*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mv:0,ab:3});
+  const b=ET[t],m=hpMult(diff()),hp=b.hp*m*(boss!=null?1+boss*.3:1);
+  G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06),slow:0,r:b.r,armor:(b.armor||0)*(1+diff()*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mv:0,ab:3,at:1.5});
 }
 function hurt(e,dmg,pierce){
   if(e.hp<=0)return;
@@ -235,19 +264,20 @@ function splash(x,y,r,dmg,slow){
 }
 function startWave(){
   if(G.active||G.over)return;
-  G.wave++;G.queue=makeWave(G.wave);G.wt=0;G.active=true;G.breakT=0;
-  const bi=G.wave%3===0?BOSSES[(G.wave/3-1)%7]:null,cn=(G.wave-1)/3;info(bi?'⚠️ BOSS: '+bi.n+' '+bi.from+'!':(!G.endless&&G.wave%3===1&&cn<7?'Capitolo '+(cn+1)+': sulle tracce di '+BOSSES[cn].n:'Ondata '+G.wave),bi?3.5:2.6);snd(330,.25,'sawtooth',.05,660);ui();
+  G.wave++;G.queue=makeWave(diff(),G.wave,G.level);G.wt=0;G.active=true;G.breakT=0;
+  const B=BOSSES[G.level],bw=G.wave===WPL;info(bw?'⚠️ BOSS: '+B.n+' '+B.from+'!':'Ondata '+G.wave+' di '+WPL,bw?3.5:2.2);snd(330,.25,'sawtooth',.05,660);ui();
 }
 function endWave(){
-  G.active=false;const bonus=22+G.wave*4;G.gold+=bonus;
-  try{const b=+localStorage.getItem('sitd_best')||0;if(G.wave>b)localStorage.setItem('sitd_best',G.wave)}catch(e){}
-  if(!G.endless&&G.wave%3===0&&G.wave<=MAXW){ui();bossStory(G.wave/3-1);return}
+  G.active=false;
+  if(G.wave>=WPL){const L=G.level,first=L===P.cleared;G.over=true;G.won=true;
+    if(first){P.cleared++;P.lives=G.lives;P.bank=0;saveP();ui();bossStory(L)}else showEnd(true,false);return}
+  const bonus=25+Math.round(diff()*5);G.gold+=bonus;
   info('Ondata superata! +'+bonus+' ✨',2.5);for(let i=0;i<4;i++)firework(rnd(80,640),rnd(80,300),true);
   ui();
 }
 function finale(){
   if(G.finCd>0||G.over||!G.enemies.length)return;
-  G.finCd=G.finMax;const dmg=90+G.wave*28;G.shake=.5;boom(.3);
+  G.finCd=P.finMax;const dmg=90+diff()*28;G.shake=.5;boom(.3);
   for(const e of G.enemies){if(e.d>0){firework(e.x,e.y,true);hurt(e,dmg,true)}}
   for(let i=0;i<14;i++)firework(rnd(40,680),rnd(60,820),true);
   ui();
@@ -263,6 +293,8 @@ function update(dt){
     if(e.hp<=0)continue;
     if(e.slow>0)e.slow-=dt;if(e.hit>0)e.hit-=dt;
     if(e.fast>0)e.fast-=dt;
+    if((e.t==='gnomo'||e.t==='kramp')&&e.d>40){e.at-=dt;if(e.at<=0){e.at=1.6;const bo=e.t==='gnomo',rg=bo?190:78;let tw=null,td=rg;for(const t of G.towers){const q=Math.hypot(t.x-e.x,t.y-e.y);if(q<td&&!t.dead){td=q;tw=t}}
+      if(tw){if(bo)G.shots.push({k:'e',sx:e.x,sy:e.y-10,x:e.x,y:e.y,tx:tw.x,ty:tw.y,t:0,dur:.4,col:BOSSES[e.boss].acc,fn:()=>{hurtTower(tw,8+G.level*4);burst(tw.x,tw.y,'#ff6b6b',6,90)}});else{hurtTower(tw,14+diff()*1.5);burst(tw.x,tw.y,'#ff6b6b',8,100)}}}}
     if(e.t==='gnomo'&&e.d>60){e.ab-=dt;if(e.ab<=0){e.ab=4.5;bossMove(e)}}
     e.d+=e.sp*(e.slow>0?.5:1)*(e.fast>0?1.5:1)*dt;
     const p=pathPos(e.d);e.x=p.x;e.y=p.y;if(p.dx)e.dx=p.dx;
@@ -272,9 +304,10 @@ function update(dt){
   G.enemies=G.enemies.filter(e=>e.hp>0);
   // Babbo Natale lancia stelline dal balcone
   G.santaCd-=dt;if(G.santaCd<=0){let b=null,bd=-1;for(const e of G.enemies){if(e.d>bd&&Math.hypot(e.x-455,e.y-860)<200){b=e;bd=e.d}}
-    if(b){G.santaCd=.7;G.shots.push({k:'pet',x:500,y:838,tg:b,sp:520,dmg:(12+G.wave*3)*G.dmgMul});snd(990,.05,'triangle',.03)}}
+    if(b){G.santaCd=.7;G.shots.push({k:'pet',x:500,y:838,tg:b,sp:520,dmg:(12+diff()*3)*P.dmgMul});snd(990,.05,'triangle',.03)}}
   // torri
   for(const t of G.towers){
+    if(t.dead)continue;if(t.hitT>0)t.hitT-=dt;
     const s=stat(t);t.cd-=dt;if(t.fl>0)t.fl-=dt;
     if(t.blind>0){t.blind-=dt;s.range*=.5}
     if(t.stun>0){t.stun-=dt;continue}
@@ -332,6 +365,7 @@ function update(dt){
   G.parts=G.parts.filter(p=>p.life>0);
   for(const b of G.bolts)b.life-=dt;G.bolts=G.bolts.filter(b=>b.life>0);
   for(const t of G.texts){t.life-=dt;t.y-=28*dt}G.texts=G.texts.filter(t=>t.life>0);
+  if(G.towers.some(t=>t.dead))G.towers=G.towers.filter(t=>!t.dead);
   if(G.active&&!G.queue.length&&!G.enemies.length&&!G.over)endWave();
 }
 
@@ -345,8 +379,8 @@ const bg=document.createElement('canvas');bg.width=W*2;bg.height=H*2;
 function drawBg(){
   const c=bg.getContext('2d');c.setTransform(2,0,0,2,0,0);let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
   // neve
-  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#dff1fb');g.addColorStop(1,'#f6fbff');c.fillStyle=g;c.fillRect(0,0,W,H);
-  for(let i=0;i<70;i++){c.globalAlpha=.35;circ(c,R()*W,60+R()*(H-60),10+R()*38,i%2?'#cfe6f5':'#ffffff')}
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,TH.g1);g.addColorStop(1,TH.g2);c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(let i=0;i<70;i++){c.globalAlpha=.35;circ(c,R()*W,60+R()*(H-60),10+R()*38,i%2?TH.b1:'#ffffff')}
   c.globalAlpha=1;for(let i=0;i<260;i++)circ(c,R()*W,60+R()*(H-60),1+R()*1.6,'#ffffff');
   // mare + aurora
   const s=c.createLinearGradient(0,0,0,66);s.addColorStop(0,'#0b2a6b');s.addColorStop(1,'#1fb7c9');c.fillStyle=s;c.fillRect(0,0,W,62);
@@ -355,14 +389,16 @@ function drawBg(){
   c.fillStyle='#f3e2b0';c.beginPath();c.moveTo(0,66);for(let x=0;x<=W;x+=20)c.lineTo(x,58+Math.sin(x*.05)*5);c.lineTo(W,76);c.lineTo(0,76);c.fill();
   c.fillStyle='#fff';c.beginPath();c.moveTo(0,72);for(let x=0;x<=W;x+=20)c.lineTo(x,66+Math.sin(x*.05+1)*4);c.lineTo(W,82);c.lineTo(0,82);c.fill();
   // pontile
+  c.save();c.translate((WP[0][0]-2)*CS,0);
   c.fillStyle='#8a5a33';c.fillRect(128,0,64,70);c.strokeStyle='#5e3b1f';c.lineWidth=2;for(let y=6;y<70;y+=11){c.beginPath();c.moveTo(128,y);c.lineTo(192,y);c.stroke()}
   // barca pirata
   c.fillStyle='#3a2313';c.beginPath();c.moveTo(210,14);c.quadraticCurveTo(250,52,300,14);c.fill();c.fillStyle='#111';c.fillRect(252,0,4,22);c.fillStyle='#d33';c.beginPath();c.moveTo(256,2);c.lineTo(282,9);c.lineTo(256,16);c.fill();
+  c.restore();
   // sentiero
   const line=()=>{c.beginPath();c.moveTo(PTS[0].x,PTS[0].y);for(const p of PTS.slice(1))c.lineTo(p.x,p.y);c.stroke()};
   c.lineJoin='round';c.lineCap='round';
-  c.strokeStyle='#b9d8ea';c.lineWidth=58;line();c.strokeStyle='#d9b779';c.lineWidth=50;line();c.strokeStyle='#efd9a0';c.lineWidth=42;line();
-  c.fillStyle='#d3b77d';for(let d=20;d<PLEN;d+=22){const p=pathPos(d);c.beginPath();c.ellipse(p.x+(d%44?7:-7),p.y+(d%44?-5:5),4,2.5,R()*3,0,TAU);c.fill()}
+  c.strokeStyle=TH.pe;c.lineWidth=58;line();c.strokeStyle=TH.pa;c.lineWidth=50;line();c.strokeStyle=TH.pb;c.lineWidth=42;line();
+  c.fillStyle='#00000020';for(let d=20;d<PLEN;d+=22){const p=pathPos(d);c.beginPath();c.ellipse(p.x+(d%44?7:-7),p.y+(d%44?-5:5),4,2.5,R()*3,0,TAU);c.fill()}
   // luminarie lungo il sentiero
   for(let d=40;d<PLEN-60;d+=58){const p=pathPos(d),q=pathPos(d+1),nx=-(q.y-p.y),ny=q.x-p.x;for(const sgn of[-1,1]){const x=p.x+nx*31*sgn,y=p.y+ny*31*sgn;circ(c,x,y,6,'#ffffff55');circ(c,x,y,3.2,FW[(d/58|0)%5])}}
   // palme natalizie
@@ -483,38 +519,38 @@ const INTRO=[
   {k:'PROLOGO',title:'La notte di Capodanno',art:art([{w:'star',x:160,y:44},{w:'santa',x:105},{w:'mamma',x:215}]),text:'Sexy Island, Lapponia. Babbo Natale e la sua sexy Mamma Natale stanno per stappare lo spumante. Nella fortezza è custodita la Stella del Natale: finché brilla, il Natale torna ogni anno.'},
   {k:'PROLOGO',title:'Il rapimento',art:art([{w:'boss',i:0,x:50},{w:'boss',i:3,x:105},{w:'mamma',x:170,rope:1},{w:'boss',i:6,x:235,flip:1},{w:'boss',i:4,x:290,flip:1}]),text:'Ma a mezzanotte sette gnomi mafiosi sbarcano sull\'isola e si portano via Mamma Natale! La banda: Gigio, Giacomino, Jacopino, Gianluca, Giulio, Leo e Lollo.'},
   {k:'PROLOGO',title:'Il ricatto',art:art([{w:'santa',x:95},{w:'letter',x:215,y:80}]),text:'«Caro Babbo, o ci consegni la Stella del Natale o la tua signora resta con noi. Firmato: la Famiglia.» Senza la Stella il Natale sparisce per sempre. Che fai?',choices:[
-    {label:'🛡️ Prima fortifico l\'isola',desc:'+60 ✨ per le prime torrette',fn:()=>{G.gold+=60;return 'Hai raccolto 60 scintille in più.'}},
-    {label:'🔥 Nessun patto: parto all\'attacco!',desc:'La furia di Babbo: +8% danno a tutte le torrette',fn:()=>{G.dmgMul*=1.08;G.honor++;return 'Furia di Babbo Natale: +8% danno!'}}]}
+    {label:'🛡️ Prima fortifico l\'isola',desc:'+60 ✨ sulla prima mappa',fn:()=>{P.bank+=60;return 'Hai raccolto 60 scintille in più.'}},
+    {label:'🔥 Nessun patto: parto all\'attacco!',desc:'La furia di Babbo: +8% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.08;P.honor++;return 'Furia di Babbo Natale: +8% danno!'}}]}
 ];
 const AFTER=[
   {title:'Gigio è al tappeto',text:'Gigio il Siciliano, coperto di sugo, alza le mani: «Ti dico dove la tengono… se mi lasci le polpette!»',choices:[
-    {label:'💰 Svuotagli le tasche',desc:'+120 ✨',fn:()=>{G.gold+=120;return '+120 scintille dal bottino di Gigio.'}},
-    {label:'🍝 Accetta una polpetta in segno di pace',desc:'+3 🎁 regali (vite)',fn:()=>{G.lives+=3;G.honor++;return 'Polpetta della pace: +3 regali.'}}]},
+    {label:'💰 Svuotagli le tasche',desc:'+120 ✨ sulla prossima mappa',fn:()=>{P.bank+=120;return '+120 scintille dal bottino di Gigio.'}},
+    {label:'🍝 Accetta una polpetta in segno di pace',desc:'+3 🎁 regali (vite)',fn:()=>{P.lives+=3;P.honor++;return 'Polpetta della pace: +3 regali.'}}]},
   {title:'Giacomino ha finito i drink',text:'Giacomino da Pescara barcolla dietro al suo bancone ambulante: «Un ultimo brindisi, Babbo? Offro io.»',choices:[
-    {label:'🍾 Confisca il bar',desc:'+160 ✨',fn:()=>{G.gold+=160;return 'Bar confiscato: +160 scintille.'}},
-    {label:'🥂 Brinda con lui',desc:'Il Gran Finale si ricarica in 30s invece di 45s',fn:()=>{G.finMax=30;G.finCd=Math.min(G.finCd,30);G.honor++;return 'Brindisi fatto: Gran Finale più veloce!'}}]},
+    {label:'🍾 Confisca il bar',desc:'+160 ✨ sulla prossima mappa',fn:()=>{P.bank+=160;return 'Bar confiscato: +160 scintille.'}},
+    {label:'🥂 Brinda con lui',desc:'Il Gran Finale si ricarica in 30s invece di 45s',fn:()=>{P.finMax=30;P.honor++;return 'Brindisi fatto: Gran Finale più veloce!'}}]},
   {title:'Jacopino resta senza micce',text:'Jacopino il Bombarolo si siede nella neve tra una nuvola di fumo: «Vabbè, fratè… ho esagerato.»',choices:[
-    {label:'💣 Prendi le sue granate',desc:'+10% danno a tutte le torrette',fn:()=>{G.dmgMul*=1.1;return 'Arsenale di Jacopino: +10% danno.'}},
-    {label:'🕊️ Fagli spegnere tutto e fate pace',desc:'+4 🎁 regali (vite)',fn:()=>{G.lives+=4;G.honor++;return 'Pace fatta: +4 regali.'}}]},
+    {label:'💣 Prendi le sue granate',desc:'+10% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.1;return 'Arsenale di Jacopino: +10% danno.'}},
+    {label:'🕊️ Fagli spegnere tutto e fate pace',desc:'+4 🎁 regali (vite)',fn:()=>{P.lives+=4;P.honor++;return 'Pace fatta: +4 regali.'}}]},
   {title:'Il sorriso si spegne',text:'Gianluca detto il Bello si sistema il ciuffo. Dal suo taschino cade un biglietto di Mamma Natale: «Amore, non preoccuparti: gli sto già sabotando i botti da dentro!»',choices:[
-    {label:'🪞 Rubagli lo specchio',desc:'+8% gittata a tutte le torrette',fn:()=>{G.rngMul*=1.08;return 'Specchio magico: +8% gittata.'}},
-    {label:'😎 Fagli un complimento sincero',desc:'Lusingato, ti svela il nascondiglio del bottino: +220 ✨',fn:()=>{G.gold+=220;G.honor++;return 'Gianluca arrossisce: +220 scintille.'}}]},
+    {label:'🪞 Rubagli lo specchio',desc:'+8% gittata a tutte le torrette',fn:()=>{P.rngMul*=1.08;return 'Specchio magico: +8% gittata.'}},
+    {label:'😎 Fagli un complimento sincero',desc:'Lusingato, ti svela il nascondiglio del bottino: +220 ✨ sulla prossima mappa',fn:()=>{P.bank+=220;P.honor++;return 'Gianluca arrossisce: +220 scintille.'}}]},
   {title:'Giulio chiuso fuori',text:'Giulio di Leonessa fruga nelle tasche: ha perso le chiavi del covo nel suo stesso buco nero. «Mi fai rientrare tu?»',choices:[
-    {label:'🚪 Lascialo fuori al freddo',desc:'Ti tieni il suo bottino: +260 ✨',fn:()=>{G.gold+=260;return 'Bottino di Giulio: +260 scintille.'}},
-    {label:'🔑 Ridagli le chiavi',desc:'Riconoscente, ti lascia 5 🎁 regali (vite)',fn:()=>{G.lives+=5;G.honor++;return 'Giulio ringrazia: +5 regali.'}}]},
+    {label:'🚪 Lascialo fuori al freddo',desc:'Ti tieni il suo bottino: +260 ✨ sulla prossima mappa',fn:()=>{P.bank+=260;return 'Bottino di Giulio: +260 scintille.'}},
+    {label:'🔑 Ridagli le chiavi',desc:'Riconoscente, ti lascia 5 🎁 regali (vite)',fn:()=>{P.lives+=5;P.honor++;return 'Giulio ringrazia: +5 regali.'}}]},
   {title:'Leo posa gli attrezzi',text:'Dai ricci di Leo di Velletri cadono chiavi inglesi, bulloni e un panino. «Oh, se vuoi ti sistemo due cose, eh.»',choices:[
-    {label:'🧰 Prendi la cassetta degli attrezzi',desc:'Due torrette salgono di livello gratis',fn:()=>{const l=G.towers.filter(t=>t.lvl<3).sort((a,b)=>TT[b.type].cost-TT[a.type].cost).slice(0,2);l.forEach(t=>{t.lvl++;firework(t.x,t.y,false)});return l.length+' torrette potenziate gratis.'}},
-    {label:'🔧 Fatti riparare la fortezza',desc:'I regali tornano almeno a 20',fn:()=>{G.lives=Math.max(G.lives,20);G.honor++;return 'Fortezza riparata: regali a '+G.lives+'.'}}]}
+    {label:'🧰 Prendi la cassetta degli attrezzi',desc:'Tutte le tue torrette avranno +35% vita',fn:()=>{P.hpMul*=1.35;return 'Cassetta di Leo: torrette più resistenti.'}},
+    {label:'🔧 Fatti riparare la fortezza',desc:'I regali tornano almeno a 20',fn:()=>{P.lives=Math.max(P.lives,20);P.honor++;return 'Fortezza riparata: regali a '+P.lives+'.'}}]}
 ];
 function bossStory(i){
-  const B=BOSSES[i],k='CAPITOLO '+(i+1)+' · '+B.n.toUpperCase()+' SCONFITTO';
-  if(i<6){const sc=AFTER[i];showStory([{k,title:sc.title,text:sc.text,choices:sc.choices,art:art([{w:'santa',x:95},{w:'boss',i,x:225,flip:1}])}],()=>{for(let j=0;j<4;j++)firework(rnd(80,640),rnd(80,300),true)});return}
+  const B=BOSSES[i],k='MAPPA '+(i+1)+' · '+B.n.toUpperCase()+' SCONFITTO';
+  if(i<6){const sc=AFTER[i];showStory([{k,title:sc.title,text:sc.text,choices:sc.choices,art:art([{w:'santa',x:95},{w:'boss',i,x:225,flip:1}])}],()=>{saveP();openMaps('🗺️ Nuova mappa sbloccata: '+MAPS[i+1].n+'!')});return}
   showStory([
     {k,title:'La gara di ballo',art:art([{w:'santa',x:95},{w:'boss',i:6,x:225,flip:1}]),text:'Lollo il Breakdancer tenta un ultimo calcio in volo… e atterra nella jacuzzi. «Ok, ok! Hai vinto tu. È nella stanza dei botti!»'},
     {k:'EPILOGO',title:'Mamma Natale è libera!',art:art([{w:'fire'},{w:'star',x:160,y:46},{w:'santa',x:115},{w:'mamma',x:205}]),text:'Babbo Natale sfonda la porta… e trova Mamma Natale già slegata, con in mano la miccia di tutti i botti degli gnomi. «Ci hai messo un po\', amore.» La Stella del Natale torna a brillare sulla fortezza.'},
     {k:'EPILOGO',title:()=>'',art:art([{w:'fire'},{w:'boss',i:0,x:35,s:1.6,y:126},{w:'boss',i:1,x:80,s:1.6,y:126},{w:'santa',x:135},{w:'mamma',x:195},{w:'boss',i:5,x:250,s:1.6,y:126,flip:1},{w:'boss',i:6,x:292,s:1.6,y:126,flip:1}]),
-     text:()=>G.honor>=4?'Hai trattato la Famiglia con onore: gli gnomi chiedono scusa e portano polpette, drink e musica. Lollo balla, Leo ripara la jacuzzi, Gianluca sorride a tutti. Capodanno tutti insieme a Sexy Island!':'Gli gnomi, spennati e umiliati, scappano in gommone giurando vendetta. Ma stanotte la Stella brilla, lo spumante è fresco e il Natale è salvo.',end:'Fine 🎆'}
-  ].map(p=>({...p,title:typeof p.title==='function'?(G.honor>=4?'Capodanno in Famiglia':'La fuga in gommone'):p.title})),()=>{G.won=true;G.over=true;showEnd(true)});
+     text:()=>P.honor>=4?'Hai trattato la Famiglia con onore: gli gnomi chiedono scusa e portano polpette, drink e musica. Lollo balla, Leo ripara la jacuzzi, Gianluca sorride a tutti. Capodanno tutti insieme a Sexy Island!':'Gli gnomi, spennati e umiliati, scappano in gommone giurando vendetta. Ma stanotte la Stella brilla, lo spumante è fresco e il Natale è salvo.',end:'Fine 🎆'}
+  ].map(p=>({...p,title:typeof p.title==='function'?(P.honor>=4?'Capodanno in Famiglia':'La fuga in gommone'):p.title})),()=>{saveP();showEnd(true,true)});
 }
 
 /* ---------- nemici ---------- */
@@ -698,7 +734,7 @@ function render(){
   // ordinamento per profondità
   const objs=[];for(const tw of G.towers)objs.push({y:tw.y,tw});for(const e of G.enemies)if(e.d>0)objs.push({y:e.y,e});
   objs.sort((a,b)=>a.y-b.y);
-  for(const o of objs){if(o.e)drawEnemy(ctx,o.e,t);else{ctx.save();ctx.translate(o.tw.x,o.tw.y);drawTower(ctx,o.tw.type,o.tw.lvl,o.tw.ang,t,o.tw.fl);if(o.tw.blind>0){ctx.globalAlpha=.45;circ(ctx,0,-6,26,'#fff');ctx.globalAlpha=1}if(o.tw.stun>0)for(let i=0;i<3;i++){const a=t*6+i*TAU/3;star(ctx,Math.cos(a)*16,-34+Math.sin(a)*5,5,'#ffd23b')}ctx.restore()}}
+  for(const o of objs){if(o.e)drawEnemy(ctx,o.e,t);else{ctx.save();ctx.translate(o.tw.x,o.tw.y);drawTower(ctx,o.tw.type,o.tw.lvl,o.tw.ang,t,o.tw.fl);if(o.tw.blind>0){ctx.globalAlpha=.45;circ(ctx,0,-6,26,'#fff');ctx.globalAlpha=1}if(o.tw.hitT>0){ctx.globalAlpha=.5;circ(ctx,0,-6,24,'#ff3b3b');ctx.globalAlpha=1}if(o.tw.hp<o.tw.max){const k=Math.max(0,o.tw.hp/o.tw.max);ctx.fillStyle='#000a';rr(ctx,-19,25,38,6,3);ctx.fill();ctx.fillStyle=k>.5?'#3bd27a':k>.25?'#ffd23b':'#ff3b3b';rr(ctx,-18,26,Math.max(2,36*k),4,2);ctx.fill()}if(o.tw.stun>0)for(let i=0;i<3;i++){const a=t*6+i*TAU/3;star(ctx,Math.cos(a)*16,-34+Math.sin(a)*5,5,'#ffd23b')}ctx.restore()}}
   drawSanta(ctx,455,876,1.25,t);
   // proiettili
   for(const p of G.shots){ctx.save();ctx.translate(p.x,p.y);
@@ -729,14 +765,15 @@ function info(s,d){$('info').textContent=s;$('info').style.display=s?'block':'no
 function towerAt(c,r){return G.towers.find(t=>t.c===c&&t.r===r)}
 function canBuild(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!blocked[r][c]&&!towerAt(c,r)}
 function ui(){
-  uiDirty=false;$('lives').textContent=G.lives;$('gold').textContent=G.gold;$('wave').textContent=G.wave;
+  uiDirty=false;$('lives').textContent=G.lives;$('gold').textContent=G.gold;$('wave').textContent=G.wave+'/'+WPL;$('lvl').textContent=G.level+1;
   $('next').disabled=G.active;$('next').style.opacity=G.active?.4:1;$('next').classList.toggle('pulse',!G.active&&!G.over);
   $('finale').disabled=G.finCd>0;$('finale').textContent=G.finCd>0?'🎆 '+Math.ceil(G.finCd)+'s':'🎆 Gran Finale';
   $('auto').classList.toggle('on',G.auto);$('speed').textContent='x'+G.speed;$('pause').textContent=G.paused?'▶':'⏸';
   document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.classList.toggle('sel',build===k);b.classList.toggle('no',G.gold<TT[k].cost)});
   const p=$('panel');
   if(sel){const s=stat(sel),b=TT[sel.type];p.style.display='block';$('pt').textContent=b.name+' · Liv. '+sel.lvl;
-    $('pd').textContent=b.desc+' Danno '+Math.round(s.dmg)+' · Gittata '+Math.round(s.range)+' · '+(1/s.rate).toFixed(1)+' colpi/s';
+    $('pd').textContent=b.desc+' Danno '+Math.round(s.dmg)+' · Gittata '+Math.round(s.range)+' · '+(1/s.rate).toFixed(1)+' colpi/s · Vita '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
+    const rc=repCost(sel);$('rep').style.display=rc>0?'block':'none';$('rep').textContent='🔧 Ripara ✨'+rc;$('rep').disabled=G.gold<rc;
     if(sel.lvl>=3){$('up').textContent='LIVELLO MAX';$('up').disabled=true}else{const c=upCost(sel);$('up').textContent='⬆ Potenzia ✨'+c;$('up').disabled=G.gold<c}
     $('sell').textContent='Vendi +✨'+sellVal(sel)}
   else p.style.display='none';
@@ -748,10 +785,22 @@ function buildBar(){
     const n=document.createElement('span');n.textContent=TT[k].name;const co=document.createElement('span');co.className='c';co.textContent='✨'+TT[k].cost;
     b.append(c,n,co);b.onclick=()=>{initAudio();build=build===k?null:k;sel=null;hover=null;info(build?TT[k].name+': '+TT[k].desc:'',build?4:0);ui()};bar.append(b)}
 }
-function showEnd(win){
-  $('ovEnd').style.display='flex';$('et').textContent=win?'VITTORIA! 🎆':'FORTEZZA INVASA!';
-  $('ep').textContent=win?(G.honor>=4?'Finale «Capodanno in Famiglia»: Mamma Natale è salva, la Stella brilla e gli gnomi pentiti fanno festa con voi.':'Finale «La fuga in gommone»: Mamma Natale è salva e la Stella brilla, ma gli gnomi sono scappati giurando vendetta…'):'I cattivi si sono imbucati alla festa all\'ondata '+G.wave+'. Babbo Natale conta su di te: riprova!';
-  $('cont').style.display=win?'inline-block':'none';ui();
+function showEnd(win,final){
+  $('ovEnd').style.display='flex';$('et').textContent=win?(final?'VITTORIA! 🎆':'MAPPA SUPERATA!'):'FORTEZZA INVASA!';
+  $('ep').textContent=win?(final?(P.honor>=4?'Finale «Capodanno in Famiglia»: Mamma Natale è salva, la Stella brilla e gli gnomi pentiti fanno festa con voi.':'Finale «La fuga in gommone»: Mamma Natale è salva e la Stella brilla, ma gli gnomi sono scappati giurando vendetta…'):'Hai battuto di nuovo '+BOSSES[G.level].n+' in '+MAPS[G.level].n+'.'):'I cattivi si sono imbucati alla festa all\'ondata '+G.wave+' di '+MAPS[G.level].n+'. Babbo Natale conta su di te: riprova!';
+  $('again').textContent=win?'Rigioca':'Riprova';$('cont').style.display='inline-block';$('cont').textContent='🗺️ Mappe';ui();
+}
+let resetArm=false;
+function openMaps(msg){
+  $('ovEnd').style.display='none';$('ovStart').style.display='none';$('ovMap').style.display='flex';resetArm=false;$('resetP').textContent='Azzera progressi';
+  $('mapMsg').textContent=msg||('Regali: '+Math.max(12,P.lives)+' 🎁'+(P.bank?' · Bottino da spendere: +'+P.bank+' ✨':'')+' · Mappe battute: '+P.cleared+'/7');
+  const box=$('mapL');box.innerHTML='';
+  MAPS.forEach((M,i)=>{const open=i<=P.cleared,done=i<P.cleared,b=document.createElement('button');b.className='ch';b.style.display='flex';b.style.alignItems='center';b.style.gap='10px';
+    const c=document.createElement('canvas');c.width=96;c.height=128;c.style.cssText='width:42px;height:56px;border-radius:6px;flex:none';const x=c.getContext('2d');x.fillStyle=M.th.g1;x.fillRect(0,0,96,128);x.fillStyle='#1fb7c9';x.fillRect(0,0,96,8);x.fillStyle='#c8203f';x.fillRect(0,112,96,16);
+    x.strokeStyle=M.th.pa;x.lineWidth=6;x.lineJoin='round';x.beginPath();M.wp.forEach(([cc,r],k)=>x[k?'lineTo':'moveTo'](cc*8+4,r*8+4));x.stroke();
+    const d=document.createElement('div');d.textContent=(i+1)+' · '+M.n;const sm=document.createElement('small');sm.textContent=(done?'✅ Battuto':open?'▶ Da giocare':'🔒 Bloccata')+' · Boss: '+BOSSES[i].n+' '+BOSSES[i].from;d.append(sm);
+    b.append(c,d);if(!open){b.disabled=true;b.style.opacity=.45}else b.onclick=()=>{initAudio();startLevel(i)};box.append(b)});
+  $('ovMap').scrollTop=0;
 }
 function initAudio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
 function cellOf(ev){const r=cv.getBoundingClientRect();return{c:Math.floor((ev.clientX-r.left)/r.width*W/CS),r:Math.floor((ev.clientY-r.top)/r.height*H/CS)}}
@@ -768,8 +817,9 @@ cv.addEventListener('pointerdown',ev=>{
   }
   sel=null;ui();
 });
-$('up').onclick=()=>{if(!sel||sel.lvl>=3)return;const c=upCost(sel);if(G.gold<c)return;G.gold-=c;sel.spent+=c;sel.lvl++;firework(sel.x,sel.y-10,false);snd(523,.2,'triangle',.06,1046);ui()};
+$('up').onclick=()=>{if(!sel||sel.lvl>=3)return;const c=upCost(sel);if(G.gold<c)return;G.gold-=c;sel.spent+=c;sel.lvl++;sel.max=towerMax(sel);sel.hp=sel.max;firework(sel.x,sel.y-10,false);snd(523,.2,'triangle',.06,1046);ui()};
 $('sell').onclick=()=>{if(!sel)return;G.gold+=sellVal(sel);G.towers=G.towers.filter(t=>t!==sel);sel=null;snd(300,.15,'triangle',.05,150);ui()};
+$('rep').onclick=()=>{if(!sel)return;const c=repCost(sel);if(c<=0||G.gold<c)return;G.gold-=c;sel.hp=sel.max;burst(sel.x,sel.y,'#3bd27a',14,110);snd(660,.15,'triangle',.05,990);ui()};
 $('cl').onclick=()=>{sel=null;ui()};
 $('next').onclick=()=>{initAudio();startWave()};
 $('finale').onclick=()=>{initAudio();if(!G.enemies.length){info('Nessun nemico in vista!',1.5);return}finale()};
@@ -777,9 +827,10 @@ $('auto').onclick=()=>{G.auto=!G.auto;ui()};
 $('speed').onclick=()=>{G.speed=G.speed%3+1;ui()};
 $('pause').onclick=()=>{G.paused=!G.paused;ui()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
-$('play').onclick=()=>{initAudio();$('ovStart').style.display='none';showStory(INTRO,()=>info('Piazza le torrette, poi premi ▶ Ondata',5))};
-$('again').onclick=()=>{$('ovEnd').style.display='none';newGame()};
-$('cont').onclick=()=>{$('ovEnd').style.display='none';G.over=false;G.won=false;G.endless=true;ui()};
+$('play').onclick=()=>{initAudio();$('ovStart').style.display='none';if(!P.intro)showStory(INTRO,()=>{P.intro=1;saveP();openMaps('Scegli la mappa. Ogni boss battuto ne sblocca una nuova.')});else openMaps()};
+$('resetP').onclick=()=>{if(!resetArm){resetArm=true;$('resetP').textContent='Sicuro? Tocca di nuovo';return}P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:1};saveP();openMaps()};
+$('again').onclick=()=>startLevel(G.level);
+$('cont').onclick=()=>openMaps();
 
 function resize(){
   const st=$('stage'),k=Math.min(st.clientWidth/W,st.clientHeight/H),d=Math.min(2,window.devicePixelRatio||1);
@@ -791,7 +842,7 @@ addEventListener('resize',resize);
 let last=0,heroT=0,finShown=-1;const hero=$('hero').getContext('2d');
 function frame(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(!G.paused&&!G.over&&!storyArt&&$('ovStart').style.display==='none')for(let i=0;i<G.speed;i++)update(dt);
+  if(!G.paused&&!G.over&&!storyArt&&$('ovStart').style.display==='none'&&$('ovMap').style.display==='none')for(let i=0;i<G.speed;i++)update(dt);
   else{G.time+=dt;for(const p of G.parts){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}G.parts=G.parts.filter(p=>p.life>0)}
   if(infoT>0){infoT-=dt;if(infoT<=0)info('')}
   const fc=Math.ceil(G.finCd);if(fc!==finShown){finShown=fc;uiDirty=true}
@@ -802,13 +853,13 @@ function frame(ts){
   requestAnimationFrame(frame);
 }
 function start(d){
-  drawBg();buildBar();newGame(d&&d.towers?d:null);resize();
-  if(d&&d.towers)$('ovStart').style.display='none';
+  loadP(d);buildBar();startLevel(Math.min(P.cleared,6));info('');resize();
+  if(d&&d.P){$('ovStart').style.display='none';openMaps()}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawBg).catch(()=>{});
   requestAnimationFrame(frame);
 }
-window.claude?.hot?.snapshot?.(()=>({gold:G.gold,lives:G.lives,wave:G.active?G.wave-1:G.wave,endless:G.endless,honor:G.honor,dmgMul:G.dmgMul,rngMul:G.rngMul,finMax:G.finMax,towers:G.towers.map(t=>({c:t.c,r:t.r,type:t.type,lvl:t.lvl,spent:t.spent}))}));
-window.__td={get G(){return G},update,startWave,mkTower,canBuild,TT,stat,upCost};
+window.claude?.hot?.snapshot?.(()=>({P}));
+window.__td={get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 </script>
 </body>
