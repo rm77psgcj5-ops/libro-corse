@@ -136,7 +136,7 @@ const ET={
   pupa:{name:'Pupazzo bullo',hp:130,sp:44,rw:12,r:17,life:2},
   zenz:{name:'Biscotto corazzato',hp:85,sp:58,rw:10,r:14,life:1,armor:4},
   kramp:{name:'Krampus',hp:650,sp:34,rw:60,r:26,life:5,armor:2},
-  gnomo:{name:'Boss',hp:700,sp:29,rw:200,r:24,life:10,armor:2}
+  gnomo:{name:'Boss',hp:600,sp:29,rw:200,r:24,life:8,armor:2}
 };
 const BOSSES=[
   {n:'Gigio',from:'il Siciliano',col:'#c0392b',acc:'#8a4b2a',m:[['Sparapolpette!','one',2.5],['Lanciagnocco!','area',3]]},
@@ -171,7 +171,7 @@ function makeWave(w){
   if(w%3===0)q.push({t:'gnomo',at:6,boss:(w/3-1)%7});
   return q.sort((a,b)=>a.at-b.at);
 }
-const hpMult=w=>1+.2*(w-1)+.014*(w-1)*(w-1);
+const hpMult=w=>1+.3*(w-1)+.05*(w-1)*(w-1);
 function stat(t){const b=TT[t.type],l=t.lvl-1;return{dmg:b.dmg*Math.pow(1.65,l)*(G?G.dmgMul:1),range:b.range*(1+.12*l)*(G?G.rngMul:1),rate:b.rate*Math.pow(.87,l),splash:b.splash?b.splash*(1+.1*l):0,chain:b.chain?b.chain+l:0}}
 const upCost=t=>Math.round(TT[t.type].cost*.75*t.lvl);
 const sellVal=t=>Math.round(t.spent*.6);
@@ -179,7 +179,7 @@ const sellVal=t=>Math.round(t.spent*.6);
 /* ---------- stato ---------- */
 let G;
 function newGame(d){
-  G={gold:230,lives:20,wave:0,active:false,queue:[],wt:0,enemies:[],towers:[],shots:[],parts:[],bolts:[],texts:[],
+  G={gold:210,lives:20,wave:0,active:false,queue:[],wt:0,enemies:[],towers:[],shots:[],parts:[],bolts:[],texts:[],
      over:false,won:false,endless:false,paused:false,speed:1,auto:false,finCd:0,time:0,breakT:0,shake:0,honor:0,dmgMul:1,rngMul:1,finMax:45,santaCd:0};
   if(d&&d.towers){G.honor=d.honor||0;G.dmgMul=d.dmgMul||1;G.rngMul=d.rngMul||1;G.finMax=d.finMax||45;G.gold=d.gold;G.lives=d.lives;G.wave=d.wave;G.endless=!!d.endless;
     d.towers.forEach(o=>{if(TT[o.type])G.towers.push(mkTower(o.c,o.r,o.type,o.lvl,o.spent))})}
@@ -218,14 +218,14 @@ function ftext(x,y,s,col){G.texts.push({x,y,s,col:col||'#ffd23b',life:1})}
 
 /* ---------- logica ---------- */
 function spawn(t,boss){
-  const b=ET[t],m=hpMult(G.wave),hp=b.hp*m*(boss!=null?1+boss*.25:1);
+  const b=ET[t],m=hpMult(G.wave),hp=b.hp*m*(boss!=null?1+boss*.4:1);
   G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06),slow:0,r:b.r,armor:(b.armor||0)*(1+G.wave*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mv:0,ab:3});
 }
 function hurt(e,dmg,pierce){
   if(e.hp<=0)return;
   e.hp-=Math.max(1,dmg-(pierce?0:e.armor));e.hit=.12;
   if(e.hp<=0){
-    const b=ET[e.t],g=b.rw+(G.wave>>2);G.gold+=g;ftext(e.x,e.y-16,'+'+g);
+    const b=ET[e.t],g=b.rw;G.gold+=g;ftext(e.x,e.y-16,'+'+g);
     const big=e.t==='kramp'||e.t==='gnomo';burst(e.x,e.y,null,big?40:10,140);if(e.t==='gnomo')info(BOSSES[e.boss].n+' è stato sconfitto! 🎆',2.5);if(big){firework(e.x,e.y,true);boom(.25);G.shake=.4}
     snd(520,.09,'triangle',.05,900);uiDirty=true;
   }
@@ -239,7 +239,7 @@ function startWave(){
   const bi=G.wave%3===0?BOSSES[(G.wave/3-1)%7]:null,cn=(G.wave-1)/3;info(bi?'⚠️ BOSS: '+bi.n+' '+bi.from+'!':(!G.endless&&G.wave%3===1&&cn<7?'Capitolo '+(cn+1)+': sulle tracce di '+BOSSES[cn].n:'Ondata '+G.wave),bi?3.5:2.6);snd(330,.25,'sawtooth',.05,660);ui();
 }
 function endWave(){
-  G.active=false;const bonus=30+G.wave*6;G.gold+=bonus;
+  G.active=false;const bonus=22+G.wave*4;G.gold+=bonus;
   try{const b=+localStorage.getItem('sitd_best')||0;if(G.wave>b)localStorage.setItem('sitd_best',G.wave)}catch(e){}
   if(!G.endless&&G.wave%3===0&&G.wave<=MAXW){ui();bossStory(G.wave/3-1);return}
   info('Ondata superata! +'+bonus+' ✨',2.5);for(let i=0;i<4;i++)firework(rnd(80,640),rnd(80,300),true);
