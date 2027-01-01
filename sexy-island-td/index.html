@@ -255,7 +255,13 @@ const SCAG=[
   {n:'Meccanico',vs:{raz:1.6,gir:.5},tx:'La squadra di Leo in tuta ignifuga: le scintille non gli fanno niente, ma i razzi li prendono in pieno mentre stanno chini a lavorare.'},
   {n:'B-boy',vs:{spu:1.6,raz:.5},sp:118,tx:'La crew di Lollo: velocissimi, schivano i razzi a passo di danza. Sulla schiuma però scivolano malissimo.'}
 ];
-const vsOf=e=>e.t==='scag'?SCAG[e.mn].vs:ET[e.t].vs;
+/* elementi: ogni arma ne ha uno, ogni boss ne teme uno e resiste a un altro */
+const EL={fire:{n:'Fuoco',i:'🔥',c:'#ff6a2b',tx:'Brucia in fretta: tanti colpi piccoli e veloci.'},boom:{n:'Esplosione',i:'💥',c:'#ffb400',tx:'Scoppia ad area: colpisce i gruppi.'},elec:{n:'Elettro',i:'⚡',c:'#a78bff',tx:'Salta da un nemico all\'altro e ignora le corazze.'},ice:{n:'Ghiaccio',i:'❄️',c:'#6fd8ff',tx:'Fa poco danno ma rallenta.'},heal:{n:'Cura',i:'💚',c:'#2fd27a',tx:'Non attacca: ripara le torrette.'}};
+const WEL={pet:'fire',raz:'boom',tes:'elec',spu:'ice',gir:'fire',mor:'boom',off:'heal'};
+const BEL=[['ice','fire','Abituato ai fornelli, ma surgelato non vale niente.'],['elec','ice','È sempre fradicio di drink: la corrente lo frigge, il ghiaccio è casa sua.'],['fire','boom','Gira pieno di polvere da sparo: basta una scintilla. Ai botti ci è abituato.'],['boom','elec','I botti gli rovinano la piega. Ai flash ci è abituato.'],['elec','fire','La porta blindata conduce benissimo la corrente, ma non brucia.'],['boom','fire','Tuta ignifuga da officina, ma le esplosioni gli smontano tutto.'],['ice','boom','Sul ghiaccio scivola e non balla più. Le esplosioni le schiva a tempo.']];
+const BW=1.5,BR=.65,BVS=BEL.map(b=>{const o={};for(const k in WEL){if(WEL[k]===b[0])o[k]=BW;else if(WEL[k]===b[1])o[k]=BR}return o});
+const elTag=k=>EL[WEL[k]].i+' '+EL[WEL[k]].n,elW=el=>Object.keys(WEL).filter(k=>WEL[k]===el).map(k=>TT[k].name).join(', ');
+const vsOf=e=>e.t==='gnomo'?BVS[e.boss]:e.t==='scag'?SCAG[e.mn].vs:ET[e.t].vs;
 const ename=(t,mn)=>t==='scag'?SCAG[mn].n:ET[t].name;
 const ET={
   elfo:{name:'Elfo ribelle',hp:30,sp:68,rw:5,r:13,life:1,vs:{gir:1.4,raz:1.25}},
@@ -275,6 +281,7 @@ const BOSSES=[
   {n:'Leo',from:'di Velletri',col:'#e67e22',acc:'#9aa4b5',m:[['Dai ricci esce di tutto!','minions',0],['Cassetta degli attrezzi!','heal',0]]},
   {n:'Lollo',from:'il Breakdancer',col:'#00b8d4',acc:'#2d3436',m:[['Calcio in volo!','dash',3],['Granate tatuate!','area',3]]}
 ];
+const BCD=9,BAT=2.2;
 function bossMove(e){
   const B=BOSSES[e.boss],[name,kind,dur]=B.m[e.mv++%2];
   ftext(e.x,e.y-56,name,'#fff');S.bossMove();
@@ -285,8 +292,8 @@ function bossMove(e){
   else if(kind==='speed'){for(const o of G.enemies)if(o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<220)o.fast=dur;burst(e.x,e.y,'#7fe0a0',26,170)}
   else if(kind==='blind'){for(const t of G.towers)if(Math.hypot(t.x-e.x,t.y-e.y)<260)t.blind=dur;part(e.x,e.y-18,0,0,.4,'#ffffff',130)}
   else if(kind==='hole'){G.finCd=45;uiDirty=true;info('Buco nero: Gran Finale azzerato!',2);for(let i=0;i<30;i++){const a=rnd(0,TAU);part(e.x+Math.cos(a)*90,e.y+Math.sin(a)*90,-Math.cos(a)*170,-Math.sin(a)*170,.5,pick(['#9d7bff','#1a0b33','#fff']),4)}}
-  else if(kind==='minions'){for(let i=0;i<4;i++){spawn(pick(['elfo','scag']),undefined,e.boss);const m=G.enemies[G.enemies.length-1];m.d=Math.max(1,e.d-14-i*14)}burst(e.x,e.y-30,'#3a2313',16,120)}
-  else if(kind==='heal'){for(const o of G.enemies)if(o.hp>0){o.hp=Math.min(o.max,o.hp+o.max*(o===e?.05:.2));ftext(o.x,o.y-20,'+','#3bd27a')}}
+  else if(kind==='minions'){for(let i=0;i<3;i++){spawn(pick(['elfo','scag']),undefined,e.boss);const m=G.enemies[G.enemies.length-1];m.d=Math.max(1,e.d-14-i*14)}burst(e.x,e.y-30,'#3a2313',16,120)}
+  else if(kind==='heal'){for(const o of G.enemies)if(o.hp>0){o.hp=Math.min(o.max,o.hp+o.max*(o===e?.05:.15));ftext(o.x,o.y-20,'+','#3bd27a')}}
   else if(kind==='dash'){e.d+=90;burst(e.x,e.y,B.col,20,160);const t=near();if(t){t.stun=dur;burst(t.x,t.y,B.col,12,110);hurtTower(t,D)}}
 }
 function makeWave(d,w,L){
@@ -408,12 +415,12 @@ function ftext(x,y,s,col){G.texts.push({x,y,s,col:col||'#ffd23b',life:1})}
 /* ---------- logica ---------- */
 function spawn(t,boss,mn){
   if(t==='scag'&&mn==null)mn=G.level;const sg=t==='scag'?SCAG[mn]:null,b=sg?Object.assign({},ET.scag,sg.sp?{sp:sg.sp}:{},sg.armor?{armor:sg.armor}:{}):ET[t],m=hpMult(diff()),hp=b.hp*m*(boss!=null?1+boss*.3:1);
-  G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06),slow:0,r:b.r,armor:(b.armor||0)*(1+diff()*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mn:mn,wt:0,mv:0,ab:3,at:1.5});if(boss!=null)S.bossIn();
+  G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06),slow:0,r:b.r,armor:(b.armor||0)*(1+diff()*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mn:mn,wt:0,mv:0,ab:6,at:1.5});if(boss!=null)S.bossIn();
 }
 function hurt(e,dmg,pierce,src){
   if(e.hp<=0)return;
   const vm=src&&vsOf(e)&&vsOf(e)[src]||1;dmg*=vm;
-  if(vm!==1&&!(e.wt>0)){e.wt=1;ftext(e.x+rnd(-8,8),e.y-e.r-16,vm>1?'DEBOLE!':'resiste',vm>1?'#ffd23b':'#b8c2d0')}
+  if(vm!==1&&!(e.wt>0)){e.wt=1;ftext(e.x+rnd(-8,8),e.y-e.r-16,vm>1?EL[WEL[src]].i+' DEBOLE!':'resiste',vm>1?'#ffd23b':'#b8c2d0')}
   e.hp-=Math.max(1,dmg-(pierce?0:e.armor));e.hit=.12;
   if(e.hp<=0){
     const b=ET[e.t],g=b.rw;G.gold+=g;G.kills=(G.kills||0)+1;ftext(e.x,e.y-16,'+'+g);
@@ -427,7 +434,7 @@ function splash(x,y,r,dmg,slow,src){
 function startWave(){
   if(G.active||G.over)return;
   G.wave++;G.queue=makeWave(diff(),G.wave,G.level);G.wt=0;G.active=true;G.breakT=0;
-  const B=BOSSES[G.level],bw=G.wave===WPL;info(bw?'⚠️ BOSS: '+B.n+' '+B.from+'!':'Ondata '+G.wave+' di '+WPL,bw?3.5:2.2);S.wave(bw);ui();
+  const B=BOSSES[G.level],bw=G.wave===WPL;info(bw?'⚠️ BOSS: '+B.n+'! Debole: '+EL[BEL[G.level][0]].i+' '+EL[BEL[G.level][0]].n+' · Resiste: '+EL[BEL[G.level][1]].i+' '+EL[BEL[G.level][1]].n:'Ondata '+G.wave+' di '+WPL,bw?7:2.2);S.wave(bw);ui();
 }
 function endWave(){
   G.active=false;
@@ -458,9 +465,9 @@ function update(dt){
     if(e.hp<=0)continue;
     if(e.slow>0)e.slow-=dt;if(e.hit>0)e.hit-=dt;if(e.wt>0)e.wt-=dt;
     if(e.fast>0)e.fast-=dt;
-    if((e.t==='gnomo'||e.t==='kramp')&&e.d>40){e.at-=dt;if(e.at<=0){e.at=1.6;const bo=e.t==='gnomo',rg=bo?190:78;let tw=null,td=rg;for(const t of G.towers){const q=Math.hypot(t.x-e.x,t.y-e.y);if(q<td&&!t.dead){td=q;tw=t}}
+    if((e.t==='gnomo'||e.t==='kramp')&&e.d>40){e.at-=dt;if(e.at<=0){e.at=e.t==='gnomo'?BAT:1.6;const bo=e.t==='gnomo',rg=bo?190:78;let tw=null,td=rg;for(const t of G.towers){const q=Math.hypot(t.x-e.x,t.y-e.y);if(q<td&&!t.dead){td=q;tw=t}}
       if(tw){if(bo)G.shots.push({k:'e',sx:e.x,sy:e.y-10,x:e.x,y:e.y,tx:tw.x,ty:tw.y,t:0,dur:.4,col:BOSSES[e.boss].acc,fn:()=>{hurtTower(tw,8+G.level*4);burst(tw.x,tw.y,'#ff6b6b',6,90)}});else{hurtTower(tw,14+diff()*1.5);burst(tw.x,tw.y,'#ff6b6b',8,100)}}}}
-    if(e.t==='gnomo'&&e.d>60){e.ab-=dt;if(e.ab<=0){e.ab=4.5;bossMove(e)}}
+    if(e.t==='gnomo'&&e.d>60){e.ab-=dt;if(e.ab<=0){e.ab=BCD;bossMove(e)}}
     e.d+=e.sp*(e.slow>0?.5:1)*(e.fast>0?1.5:1)*dt;
     const p=pathPos(e.d);e.x=p.x;e.y=p.y;if(p.dx)e.dx=p.dx;
     if(e.d>=PLEN){e.hp=0;G.lives-=ET[e.t].life;G.shake=.3;S.leak();burst(e.x,e.y,'#ff3b3b',16,120);uiDirty=true;
@@ -742,10 +749,10 @@ const EINFO={
   zenz:{sp:'Corazzato: riduce il danno di ogni colpo',tx:'Biscotti di pan di zenzero con l\'elmetto. La glassa fa da armatura e annulla quasi del tutto le miccette: usa fulmini e colpi pesanti.'},
   kramp:{sp:'Prende a mazzate le torrette vicine · toglie 5 regali',tx:'Il demone cornuto del folklore alpino, assoldato come buttafuori. Enorme e corazzato, e se passa accanto a una torretta la picchia: tienile a distanza o riparale.'}
 };
-const MVTX={one:'stordisce e danneggia una torretta',area:'stordisce e danneggia tutte le torrette in un\'area',speed:'fa correre più veloci i nemici vicini',blind:'dimezza la gittata delle torrette vicine',hole:'azzera la ricarica del Gran Finale',minions:'fa uscire 4 nemici extra',heal:'cura i suoi scagnozzi del 20% e sé stesso solo del 5%',dash:'scatta in avanti e colpisce una torretta'};
+const MVTX={one:'stordisce e danneggia una torretta',area:'stordisce e danneggia tutte le torrette in un\'area',speed:'fa correre più veloci i nemici vicini',blind:'dimezza la gittata delle torrette vicine',hole:'azzera la ricarica del Gran Finale',minions:'fa uscire 3 nemici extra',heal:'cura i suoi scagnozzi del 15% e sé stesso solo del 5%',dash:'scatta in avanti e colpisce una torretta'};
 const BLORE=['Il picciotto della cucina: dove passa lui resta il sugo. Tira polpette con una mira che non ti aspetti.','Il barman della Famiglia. Non ha mai versato un drink nel bicchiere giusto, ma le bottiglie le lancia benissimo.','L\'artificiere: gira sempre avvolto in una nuvola di fumo e ha un botto per ogni occasione.','Il volto della Famiglia. Un sorriso così bianco che le torrette non vedono più niente.','Il portinaio del covo: ti chiude fuori casa e, se si arrabbia, apre un buco nero.','Il meccanico: nei ricci tiene attrezzi, bulloni e rinforzi. Aggiusta tutto quello che rompi ai suoi.','Il ballerino. Vince ogni gara di ballo e arriva in scivolata con le sue granate tatuate.'];
-function vsList(k,strong){const o=[];for(const t of ['elfo','ping','pupa','zenz','kramp']){const v=ET[t].vs&&ET[t].vs[k];if(v&&(strong?v>1:v<1))o.push(ET[t].name)}SCAG.forEach(g=>{const v=g.vs[k];if(v&&(strong?v>1:v<1))o.push(g.n)});return o.join(', ')}
-function vsTxt(vs){const a=[],b=[];for(const k in vs)(vs[k]>1?a:b).push(TT[k].name+' (x'+vs[k]+')');return 'Debole contro: '+(a.join(', ')||'—')+' · Resiste a: '+(b.join(', ')||'—')}
+function vsList(k,strong){const o=[];for(const t of ['elfo','ping','pupa','zenz','kramp']){const v=ET[t].vs&&ET[t].vs[k];if(v&&(strong?v>1:v<1))o.push(ET[t].name)}SCAG.forEach(g=>{const v=g.vs[k];if(v&&(strong?v>1:v<1))o.push(g.n)});BOSSES.forEach((B,i)=>{const v=BVS[i][k];if(v&&(strong?v>1:v<1))o.push('boss '+B.n.split(' ')[0])});return o.join(', ')}
+function vsTxt(vs){const a=[],b=[];for(const k in vs)(vs[k]>1?a:b).push(EL[WEL[k]].i+' '+TT[k].name+' (x'+vs[k]+')');return 'Debole contro: '+(a.join(', ')||'—')+' · Resiste a: '+(b.join(', ')||'—')}
 function guideCard(draw,name,st,tx,mv){
   const d=document.createElement('div');d.className='card';const c=document.createElement('canvas');c.width=c.height=168;const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);draw(x);
   const r=document.createElement('div'),b=document.createElement('b');b.textContent=name;const a=document.createElement('div');a.className='st';a.textContent=st;const t=document.createElement('div');t.className='tx';t.textContent=tx;r.append(b,a,t);
@@ -754,16 +761,19 @@ function guideCard(draw,name,st,tx,mv){
 }
 function openGuide(tab){
   tab=tab||'armi';$('ovGuide').style.display='flex';const L=$('gList');L.innerHTML='';document.querySelectorAll('#ovGuide [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='armi'){const d=document.createElement('div');d.className='card';d.style.display='block';const h=document.createElement('b');h.textContent='Gli elementi';d.append(h);
+    for(const e in EL){const q=document.createElement('div');q.className='mv';q.textContent=EL[e].i+' '+EL[e].n+' — '+EL[e].tx+' Armi: '+elW(e)+'.';d.append(q)}
+    const q=document.createElement('div');q.className='tx';q.style.marginTop='6px';q.textContent='Ogni boss è debole a un elemento (danno x'+BW+') e resiste a un altro (danno x'+BR+'): lo trovi nella scheda Boss e nell\'avviso quando arriva.';d.append(q);L.append(d)}
   if(tab==='armi')for(const k of TK){const b=TT[k],I=WINFO[k],f={type:k,lvl:1},f3={type:k,lvl:3},s1=stat(f),s3=stat(f3);
     L.append(guideCard(x=>{x.translate(42,50);x.scale(1.45,1.45);drawTower(x,k,3,-Math.PI/2,0,0)},b.name+' · ✨'+b.cost,
-      (k==='off'?'Cura ':'Danno ')+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,['Fuoco: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(k,1)||'—'),'Debole contro: '+(vsList(k,0)||'—'),'Potenziamenti: liv. 2 ✨'+Math.round(b.cost*.75)+', liv. 3 ✨'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
+      (k==='off'?'Cura ':'Danno ')+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,['Elemento: '+elTag(k)+' — '+EL[WEL[k]].tx,'Tiro: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(k,1)||'—'),'Debole contro: '+(vsList(k,0)||'—'),'Potenziamenti: liv. 2 ✨'+Math.round(b.cost*.75)+', liv. 3 ✨'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
   else if(tab==='cattivi')for(const k of ['elfo','ping','pupa','zenz','kramp']){const b=ET[k],I=EINFO[k];
     L.append(guideCard(x=>{const sc=k==='kramp'?1.25:1.9;x.translate(42,k==='kramp'?56:52);x.scale(sc,sc);drawEnemy(x,{t:k,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},b.name,
       'Vita base '+b.hp+' · Velocità '+b.sp+' · Ricompensa ✨'+b.rw+' · Regali persi '+b.life+(b.armor?' · Corazza '+b.armor:''),I.tx,[I.sp,vsTxt(b.vs)]))}
   if(tab==='cattivi')SCAG.forEach((g,i)=>{const b=ET.scag;L.append(guideCard(x=>{x.translate(42,62);x.scale(1.9,1.9);drawEnemy(x,{t:'scag',mn:i,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},g.n+' · scagnozzo di '+BOSSES[i].n,
       'Solo nella mappa '+(i+1)+' · Vita base '+b.hp+' · Velocità '+(g.sp||b.sp)+' · Ricompensa ✨'+b.rw+(g.armor?' · Corazza '+g.armor:'')+(g.noslow?' · Non si può rallentare':''),g.tx,[vsTxt(g.vs)]))});
   else BOSSES.forEach((B,i)=>{L.append(guideCard(x=>{x.translate(42,54);x.scale(1.45,1.45);drawGnome(x,i,0)},B.n+' '+B.from,
-      'Boss della mappa '+(i+1)+': '+MAPS[i].n+' · arriva all\'ondata 5 · toglie 6 regali · colpisce di continuo le torrette vicine',BLORE[i],B.m.map(m=>m[0].replace(/!$/,'')+': '+MVTX[m[1]]+(m[2]?' per '+m[2]+'s':'')+'.')))});
+      'Boss della mappa '+(i+1)+': '+MAPS[i].n+' · arriva all\'ondata 5 · toglie 6 regali',BLORE[i],['DEBOLE a '+EL[BEL[i][0]].i+' '+EL[BEL[i][0]].n+' (x'+BW+'): usa '+elW(BEL[i][0]),'RESISTE a '+EL[BEL[i][1]].i+' '+EL[BEL[i][1]].n+' (x'+BR+'): evita '+elW(BEL[i][1]),BEL[i][2],'Attacco base: ogni '+BAT+'s tira un colpo alla torretta più vicina (entro 190 di distanza).','Mosse speciali: una ogni '+BCD+' secondi, alternate (la prima dopo 6s). Ogni mossa torna quindi ogni '+BCD*2+'s. Il conto alla rovescia è nella barra del boss.'].concat(B.m.map((m,j)=>'Mossa '+(j+1)+' · '+m[0].replace(/!$/,'')+': '+MVTX[m[1]]+(m[2]?' per '+m[2]+'s':'')+'.'))))});
   $('ovGuide').scrollTop=0;
 }
 
@@ -976,7 +986,7 @@ function render(){
   ctx.globalAlpha=1;
   const bs=G.enemies.find(e=>e.t==='gnomo'&&e.d>0);
   if(bs){const B=BOSSES[bs.boss],k=Math.max(0,bs.hp/bs.max);ctx.fillStyle='#000b';rr(ctx,210,84,480,40,10);ctx.fill();ctx.fillStyle='#444';rr(ctx,220,106,460,10,5);ctx.fill();ctx.fillStyle=B.col;rr(ctx,220,106,Math.max(6,460*k),10,5);ctx.fill();
-    ctx.fillStyle='#fff';ctx.font="17px 'Lilita One',system-ui,sans-serif";ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('BOSS · '+B.n+' '+B.from,222,101);ctx.textAlign='center'}
+    ctx.fillStyle='#fff';ctx.font="17px 'Lilita One',system-ui,sans-serif";ctx.textAlign='left';ctx.textBaseline='alphabetic';{const bo=G.enemies.find(e=>e.boss!=null&&e.hp>0);ctx.fillText('BOSS · '+B.n.split(' ')[0]+(bo&&bo.d>60?' · '+B.m[bo.mv%2][0].replace(/!$/,'')+' tra '+Math.max(0,Math.ceil(bo.ab))+'s':''),222,101)}ctx.textAlign='center'}
   if(G.paused&&!G.over){ctx.fillStyle='#0008';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font="48px 'Lilita One',system-ui,sans-serif";ctx.fillText('PAUSA',W/2,H/2)}
   ctx.restore();
 }
@@ -993,7 +1003,7 @@ function ui(){
   $('auto').classList.toggle('on',G.auto);$('speed').textContent='x'+G.speed;$('pause').textContent=G.paused?'▶':'⏸';
   document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.classList.toggle('sel',build===k);b.classList.toggle('no',G.gold<TT[k].cost)});
   const p=$('panel');
-  if(sel){const s=stat(sel),b=TT[sel.type];p.style.display='block';$('pt').textContent=b.name+' · Liv. '+sel.lvl+' · '+b.mode;
+  if(sel){const s=stat(sel),b=TT[sel.type];p.style.display='block';$('pt').textContent=elTag(sel.type)+' · '+b.name+' · Liv. '+sel.lvl+' · '+b.mode;
     $('pd').textContent=b.dt+'. Forte contro: '+(vsList(sel.type,1)||'—')+'. Debole contro: '+(vsList(sel.type,0)||'—')+'. Danno '+Math.round(s.dmg)+' · Gittata '+Math.round(s.range)+' · '+(1/s.rate).toFixed(1)+' colpi/s · Vita '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
     const rc=repCost(sel);$('rep').style.display=rc>0?'block':'none';$('rep').textContent='🔧 Ripara ✨'+rc;$('rep').disabled=G.gold<rc;
     if(sel.lvl>=3){$('up').textContent='LIVELLO MAX';$('up').disabled=true}else{const c=upCost(sel);$('up').textContent='⬆ Potenzia ✨'+c;$('up').disabled=G.gold<c}
@@ -1004,8 +1014,8 @@ function buildBar(){
   const bar=$('bar');bar.innerHTML='';
   for(const k of TK){const b=document.createElement('button');b.className='tb';b.dataset.k=k;
     const c=document.createElement('canvas');c.width=c.height=88;const x=c.getContext('2d');x.setTransform(1.5,0,0,1.5,44,50);drawTower(x,k,0,-Math.PI/2,0,0);
-    const n=document.createElement('span');n.textContent=TT[k].name;const co=document.createElement('span');co.className='c';co.textContent='✨'+TT[k].cost;
-    b.style.borderBottom='6px solid '+TT[k].col;b.append(c,n,co);b.onclick=()=>{initAudio();build=build===k?null:k;sel=null;hover=null;info(build?TT[k].name+' · '+TT[k].mode+' · '+TT[k].dt+(vsList(k,1)?' · forte contro '+vsList(k,1):''):'',build?6:0);ui()};bar.append(b)}
+    const n=document.createElement('span');n.textContent=EL[WEL[k]].i+' '+TT[k].name;const co=document.createElement('span');co.className='c';co.textContent='✨'+TT[k].cost;
+    b.style.borderBottom='6px solid '+TT[k].col;b.append(c,n,co);b.onclick=()=>{initAudio();build=build===k?null:k;sel=null;hover=null;info(build?elTag(k)+' · '+TT[k].name+' · '+TT[k].mode+' · '+TT[k].dt+(vsList(k,1)?' · forte contro '+vsList(k,1):''):'',build?6:0);ui()};bar.append(b)}
 }
 function showEnd(win,final){
   $('ovEnd').style.display='flex';$('et').textContent=win?(final?'VITTORIA! 🎆':'MAPPA SUPERATA!'):'FORTEZZA INVASA!';
