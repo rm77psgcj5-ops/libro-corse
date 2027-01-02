@@ -110,12 +110,12 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"21:30",
+  aggiornato:"21:50",
   fase:2,
-  nota:"Palette B scelta dal capo. Chicco porta lo stile a fumetto nel gioco: fatti i menu, ora finestre e partita. Armando ha consegnato la ricerca su font e nuvolette. Sboccolina prova due personaggi nello stesso stile: il motociclista e il boss Gigio. Gli altri sono a riposo.",
+  nota:"Il gioco è a fumetto in palette B su menu, finestre, partita e storia. Consegne: ricerca sul lettering di Armando e prova dei due personaggi di Sboccolina, in attesa della scelta del capo. Tutti a riposo tranne Chicco.",
   agenti:[
-    {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva solo chi sta lavorando",reparto:"guida",stato:"lavoro",
-     ora:"Segue Sboccolina, l'unica al lavoro in questo momento.",
+    {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva solo chi sta lavorando",reparto:"guida",stato:"finito",
+     ora:"Nessuno al lavoro in questo momento: è alla sua scrivania, rientra in giro quando riparte qualcuno.",
      rapporto:"Mappa del codice del critico, dei nemici e dei boss, più un comando su misura per ognuno degli otto.",consegna:"Otto comandi su misura."},
     {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
@@ -147,8 +147,8 @@ const SQUADRA={
     {id:"grafico2",nome:"Spompinei",ruolo:"grafica: nemici e scagnozzi",reparto:"grafica",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Dodici personaggi ridisegnati; in partita il disegno dei nemici costa meno di prima (2,8 ms contro 5,0 per 40 nemici). Provato solo al computer, a fotogrammi fermi.",consegna:"Nemici e scagnozzi disegnati: in anteprima."},
-    {id:"ricercatore3",nome:"Sboccolina",ruolo:"grafica: stile dei personaggi · viene dall'Est",reparto:"grafica",stato:"lavoro",
-     ora:"Prova su due personaggi nello stesso stile fumetto: il motociclista della banda con capelli nuovi (tre varianti) e il boss Gigio in gessato e cappello.",
+    {id:"ricercatore3",nome:"Sboccolina",ruolo:"grafica: stile dei personaggi · viene dall'Est",reparto:"grafica",stato:"finito",
+     ora:"Consegnata la prova: il motociclista (tre capelli, consiglia la bandana) e il boss Gigio in gessato e cappello, nello stesso stile fumetto. Aspetta la scelta del capo.",
      rapporto:"Scritte a schermo da 7-46 di media a 2-6, tetto di 8; effetto dedicato solo per le tre combinazioni; 77 partite identiche prima e dopo.",consegna:"Scritte sfoltite: applicate al gioco."},
     {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: come si animano i personaggi",reparto:"ricerca",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",

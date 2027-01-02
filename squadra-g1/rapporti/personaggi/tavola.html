@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Prova personaggi — stile fumetto</title>
+<style>
+  :root{--paglia:#ecd7a6;--carta:#fcf6e6;--ink:#2a1a12;--senape:#f3a01b;--pomo:#cc3018;--petr:#0f7378}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paglia);color:var(--ink);font-family:Inter,system-ui,'Helvetica Neue',Arial,sans-serif}
+  .foglio{width:860px;margin:0 auto;padding:22px 22px 26px}
+  h1{font:italic 900 30px/1 Inter,system-ui,sans-serif;letter-spacing:-.5px;margin:0;text-transform:uppercase}
+  h1 b{color:var(--pomo)}
+  .sotto{font:600 13px/1.35 Inter,system-ui,sans-serif;margin:6px 0 0;max-width:640px}
+  .testa{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+  .timbro{font:italic 900 12px/1.1 Inter,sans-serif;text-transform:uppercase;border:3px solid var(--pomo);color:var(--pomo);padding:6px 9px;transform:rotate(-5deg);text-align:center;white-space:nowrap}
+  .vign{position:relative;background:var(--carta);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin:0 0 34px;padding:26px 16px 14px}
+  .dida{position:absolute;left:12px;top:-15px;background:var(--senape);border:3px solid var(--ink);padding:4px 10px;font:italic 900 14px/1.1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.2px}
+  .dida i{display:inline-block;background:var(--ink);color:var(--carta);font-style:normal;padding:1px 6px;margin-right:7px}
+  .riga{display:flex;align-items:flex-end;justify-content:space-around;gap:10px}
+  .et{font:800 12px/1.25 Inter,sans-serif;text-align:center;margin-top:6px;text-transform:uppercase;letter-spacing:.3px}
+  .et small{display:block;font:600 11px/1.3 Inter,sans-serif;text-transform:none;letter-spacing:0;opacity:.8}
+  canvas{display:block}
+  .oggi img{height:218px;display:block;margin:0 auto}
+  .nota{width:285px;font:600 12.5px/1.45 Inter,sans-serif;align-self:center}
+  .nota ul{margin:6px 0 0;padding-left:17px}.nota li{margin-bottom:5px}
+  .nota strong{color:var(--pomo)}
+  .var{position:relative}
+  .cons{position:absolute;right:2px;top:2px;font:italic 900 11px/1 Inter,sans-serif;text-transform:uppercase;background:var(--pomo);color:var(--carta);padding:5px 7px;border:2px solid var(--ink);transform:rotate(6deg)}
+  .grand{display:flex;gap:14px;align-items:stretch}
+  .col{display:flex;flex-direction:column;gap:10px;flex:1}
+  .camp{border:2px solid var(--ink);padding:6px 8px 5px;display:flex;align-items:flex-end;gap:6px}
+  .camp .et{margin:0 0 4px 6px;text-align:left}
+  .piede{display:flex;gap:18px;align-items:flex-start;font:600 12px/1.45 Inter,sans-serif}
+  .chip{display:inline-block;width:38px;height:22px;border:2px solid var(--ink);margin-right:4px;vertical-align:middle}
+  .piede ol{margin:0;padding-left:18px}
+</style></head>
+<body><div class="foglio">
+
+<div class="testa">
+  <div><h1>Prova personaggi <b>stile fumetto</b></h1>
+  <p class="sotto">Il Colpo: America · palette B «Albo d'epoca». Un buono (Il Ciotto) e un cattivo (Gigio) ridisegnati con le stesse regole, per decidere prima di rifare tutti gli altri.</p></div>
+  <div class="timbro">squadra G1<br>tavola di prova</div>
+</div>
+
+<div class="vign oggi">
+  <div class="dida"><i>A</i>Com'è oggi</div>
+  <div class="riga">
+    <div><img src="oggi_biker.png" alt="Il Ciotto oggi"><div class="et">Il Ciotto, oggi<small>contorno viola, spigoli, riflessi</small></div></div>
+    <div><img src="oggi_gigio.png" alt="Gigio oggi"><div class="et">Gigio, oggi<small>senza contorno, tutto cerchi</small></div></div>
+    <div class="nota"><strong>Due mani diverse.</strong>
+      <ul><li>Proporzioni diverse: testa piccola il buono, testa enorme il cattivo.</li>
+      <li>Il buono ha contorno e ombre, il cattivo no.</li>
+      <li>Capelli biondi lunghi (da togliere) e, in mano a Gigio, la polpetta (da togliere).</li></ul></div>
+  </div>
+</div>
+
+<div class="vign">
+  <div class="dida"><i>B</i>La prova: stesso stile, stessa vignetta</div>
+  <canvas id="vig"></canvas>
+</div>
+
+<div class="vign">
+  <div class="dida"><i>C</i>Il Ciotto: tre capelli (niente biondo lungo)</div>
+  <div class="riga">
+    <div class="var"><canvas id="v0"></canvas><div class="et">1 · All'indietro con basette</div></div>
+    <div class="var"><canvas id="v1"></canvas><div class="et">2 · Ciuffo alto</div></div>
+    <div class="var"><canvas id="v2"></canvas><div class="cons">consigliata</div><div class="et">3 · Bandana, capelli corti</div></div>
+  </div>
+</div>
+
+<div class="vign">
+  <div class="dida"><i>D</i>Le tre grandezze del gioco</div>
+  <div class="grand">
+    <div><canvas id="big"></canvas><div class="et">Grande · menu, circa 260 px</div></div>
+    <div class="col">
+      <div class="camp" style="background:#fcf6e6"><canvas id="m1"></canvas><div class="et">Media · carte<small>circa 70 px, su carta</small></div></div>
+      <div class="camp" style="background:#ecd7a6"><canvas id="p1"></canvas><div class="et">Piccola · in campo<small>circa 44 px, su paglierino</small></div></div>
+      <div class="camp" style="background:#0f7378;color:#fcf6e6"><canvas id="p2"></canvas><div class="et">Piccola · in campo<small>circa 44 px, su fondo scuro</small></div></div>
+      <div class="camp" style="background:#8a8f86"><canvas id="p3"></canvas><div class="et">Piccola · in campo<small>circa 44 px, su grigio asfalto</small></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="piede">
+  <div style="white-space:nowrap"><span class="chip" style="background:#ecd7a6"></span><span class="chip" style="background:#fcf6e6"></span><span class="chip" style="background:#2a1a12"></span><br><span class="chip" style="background:#f3a01b;margin-top:4px"></span><span class="chip" style="background:#cc3018"></span><span class="chip" style="background:#0f7378"></span></div>
+  <ol><li>Contorno seppia spesso e uniforme, linee interne più sottili.</li>
+  <li>Colori piatti; una sola tinta d'ombra, sempre a destra. Niente sfumature, bagliori, viola.</li>
+  <li>Stesso «kit»: testa, orecchie, naso, pugno e scarpa uguali per buoni e cattivi.</li>
+  <li>Codice colore: la banda porta petrolio e senape, i boss antracite e pomodoro.</li></ol>
+</div>
+
+</div>
+<script src="personaggi.js"></script>
+<script>
+(function(){
+  var DPR=Math.max(1,window.devicePixelRatio||1),INK='#2a1a12';
+  function tela(id,w,h,f){var e=document.getElementById(id);e.width=w*DPR;e.height=h*DPR;e.style.width=w+'px';e.style.height=h+'px';var c=e.getContext('2d');c.scale(DPR,DPR);f(c,w,h)}
+  var CONS=2; // variante consigliata
+  function fumetto(c,x,y,w,h,b1,b2,tx,ty,righe){ // nuvoletta ovale con codino corto; b1,b2 = attacco del codino (x) sul bordo basso
+    var cx=x+w/2,cy=y+h/2,by=function(bx){var u=(bx-cx)/(w/2);return cy+(h/2)*Math.sqrt(1-u*u)-4};
+    c.save();c.lineJoin='round';c.lineCap='round';c.strokeStyle=INK;c.lineWidth=3;c.fillStyle='#fcf6e6';
+    c.beginPath();c.ellipse(cx,cy,w/2,h/2,0,0,Math.PI*2);c.fill();c.stroke();
+    c.beginPath();c.moveTo(b1,by(b1));c.lineTo(tx,ty);c.lineTo(b2,by(b2));c.fill();c.stroke();
+    c.fillStyle=INK;c.font="italic 900 15px Inter,system-ui,sans-serif";c.textAlign='center';c.textBaseline='middle';
+    for(var i=0;i<righe.length;i++)c.fillText(righe[i],cx,cy+(i-(righe.length-1)/2)*18);
+    c.restore()}
+  tela('vig',778,430,function(c,w,h){
+    // fondo piatto: muro carta, sole senape, retino, pavimento petrolio
+    c.fillStyle='#f7e6bd';c.fillRect(0,0,w,h);
+    c.fillStyle='#f6c35f';c.beginPath();c.arc(w/2,250,205,0,7);c.fill();
+    c.fillStyle='#e9a83a';for(var j=0;j<13;j++)for(var i=0;i<60;i++){var x=7+i*14+(j%2)*7,y=262+j*12,r=.6+j*.33;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+    c.fillStyle='#0f7378';c.fillRect(0,388,w,h-388);c.fillStyle=INK;c.fillRect(0,386,w,3);
+    c.fillStyle='#0a5458';for(var k=0;k<9;k++){c.beginPath();c.moveTo(-40+k*110,430);c.lineTo(10+k*110,389);c.lineTo(22+k*110,389);c.lineTo(-20+k*110,430);c.fill()}
+    drawBikerF(c,222,402,2.75,0,CONS);
+    drawGigioF(c,560,402,2.75,0);
+    fumetto(c,292,16,232,62,326,352,296,106,['IL BOTTINO TORNA','A CASA, GIGIO!']);
+    fumetto(c,606,28,162,58,636,660,622,110,['PROVACI,','RAGAZZO.']);
+  });
+  [0,1,2].forEach(function(v){tela('v'+v,250,236,function(c,w,h){
+    c.fillStyle='#f6c35f';c.beginPath();c.arc(w/2,128,96,0,7);c.fill();
+    drawBikerF(c,w/2,h-10,1.9,0,v)})});
+  tela('big',436,286,function(c,w,h){
+    c.strokeStyle='#d9c08a';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(0,h-14.5);c.lineTo(w,h-14.5);c.moveTo(0,h-274.5);c.lineTo(w,h-274.5);c.stroke();c.setLineDash([]);
+    drawBikerF(c,118,h-14,2.3,0,CONS);drawGigioF(c,326,h-14,2.3,0)});
+  function coppia(id,s,hh){tela(id,150,hh,function(c,w,h){drawBikerF(c,40,h-5,s,0,CONS);drawGigioF(c,108,h-5,s,0)})}
+  coppia('m1',.62,80);coppia('p1',.39,52);coppia('p2',.39,52);coppia('p3',.39,52);
+})();
+</script>
+</body></html>
