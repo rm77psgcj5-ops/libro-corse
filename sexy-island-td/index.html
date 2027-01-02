@@ -36,8 +36,8 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .tb .c{color:#ffd23b;font-weight:800;font-size:12px}
 .tb.sel{background:#ffd23b33;border-color:#ffd23b;box-shadow:0 0 10px #ffd23b88}
 .tb.no{opacity:.45}
-#panel{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#14082ef2;border:2px solid #ffd76a;border-radius:14px;padding:10px 12px;display:none;min-width:270px;max-width:94%;z-index:5}
-#panel h3{margin:0 0 4px;font-size:16px}
+#panel{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#14082ef2;border:2px solid #ffd76a;border-radius:14px;padding:6px 8px;display:none;min-width:250px;max-width:94%;z-index:5}
+#panel h3{margin:0 0 5px;font-size:13.5px;text-align:center;white-space:nowrap}
 #panel p{margin:0 0 8px;font-size:12.5px;opacity:.9}
 #panel .row{display:flex;gap:6px}
 #panel button{flex:1;border-radius:10px;padding:8px 6px;font-weight:800;font-size:13px}
@@ -119,8 +119,8 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
     <div id="info"></div>
     <div id="tut" style="display:none"></div>
     <div id="panel">
-      <h3 id="pt"></h3><p id="pd"></p>
-      <div class="row"><button id="up"></button><button id="rep"></button><button id="sell"></button><button id="cl">✕</button></div>
+      <h3 id="pt"></h3><p id="pd" style="display:none"></p>
+      <div class="row"><button id="up"></button><button id="rep"></button><button id="sell"></button><button id="pi" style="flex:none;width:38px" title="Dettagli">ⓘ</button><button id="cl" style="flex:none;width:38px">✕</button></div>
     </div>
     <div class="ov" id="ovStart" style="justify-content:flex-start">
       <h1 style="margin-top:8px">SEXY ISLAND</h1>
@@ -1311,11 +1311,11 @@ function ui(){
   $('auto').classList.toggle('on',G.auto);$('speed').textContent='x'+G.speed;$('pause').textContent=G.paused?'▶':'⏸';
   document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.classList.toggle('sel',build===k);b.classList.toggle('no',G.gold<TT[k].cost)});
   const p=$('panel');
-  if(sel){const s=stat(sel),b=TT[sel.type];p.style.display='block';$('pt').textContent=elTag(sel.type)+' · '+b.name+' · Liv. '+sel.lvl+' · '+b.mode;
-    $('pd').textContent=b.dt+'. Forte contro: '+(vsList(sel.type,1)||'—')+'. Debole contro: '+(vsList(sel.type,0)||'—')+'. Danno '+Math.round(s.dmg)+' · Gittata '+Math.round(s.range)+' · '+(1/s.rate).toFixed(1)+' colpi/s · Vita '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
-    const rc=repCost(sel);$('rep').style.display=rc>0?'block':'none';$('rep').textContent='🔧 Ripara ✨'+rc;$('rep').disabled=G.gold<rc;
-    if(sel.lvl>=3){$('up').textContent='LIVELLO MAX';$('up').disabled=true}else{const c=upCost(sel);$('up').textContent='⬆ Potenzia ✨'+c;$('up').disabled=G.gold<c}
-    $('sell').textContent='Vendi +✨'+sellVal(sel)}
+  if(sel){const s=stat(sel),b=TT[sel.type];p.style.display='block';$('pt').textContent=EL[WEL[sel.type]]?EL[WEL[sel.type]].i+' '+b.name+' · Liv. '+sel.lvl+' · ❤ '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max:b.name+' · Liv. '+sel.lvl+' · ❤ '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
+    $('pd').textContent=b.mode+' · '+b.dt+'. Forte contro: '+(vsList(sel.type,1)||'—')+'. Debole contro: '+(vsList(sel.type,0)||'—')+'. Danno '+Math.round(s.dmg)+' · Gittata '+Math.round(s.range)+' · '+(1/s.rate).toFixed(1)+' colpi/s · Vita '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
+    const rc=repCost(sel);$('rep').style.display=rc>0?'block':'none';$('rep').textContent='🔧 ✨'+rc;$('rep').disabled=G.gold<rc;
+    if(sel.lvl>=3){$('up').textContent='⬆ MAX';$('up').disabled=true}else{const c=upCost(sel);$('up').textContent='⬆ ✨'+c;$('up').disabled=G.gold<c}
+    $('sell').textContent='Vendi +'+sellVal(sel)}
   else p.style.display='none';
 }
 function buildBar(){
@@ -1487,6 +1487,7 @@ function volPop(k){initAudio();const pop=$('volPop'),b=$(k==='m'?'music':'mute')
     if(room>=150){pop.style.left=(r.right+6)+'px';pop.style.top=r.top+'px';pop.style.width=Math.min(240,room)+'px'}else{pop.style.width='230px';pop.style.left=Math.max(6,Math.min(innerWidth-236,b.getBoundingClientRect().left-90))+'px';pop.style.top=(r.bottom+6)+'px'}
     pop.style.height=r.height+'px';volUi()}
   clearTimeout(volT);volT=setTimeout(volHide,5000)}
+$('pi').onclick=()=>{const d=$('pd');d.style.display=d.style.display==='none'?'block':'none'};
 $('music').onclick=()=>volPop('m');$('mute').onclick=()=>volPop('s');
 $('volPr').oninput=()=>{clearTimeout(volT);volT=setTimeout(volHide,5000);if(volK)volSet(volK,+$('volPr').value)};$('volPr').onchange=()=>{saveP();if(volK==='s')S.coin()};
 document.addEventListener('pointerdown',e=>{if(volK&&!e.target.closest('#volPop,#music,#mute'))volHide()},true);
