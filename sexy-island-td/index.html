@@ -269,10 +269,11 @@ const LOOKOPT={
 };
 const CLS={
   res:{n:'Il Ciotto',i:'🛡️',tx:'Il biker. Grosso e duro a morire: +6 regali a ogni missione e torrette con il 20% di vita in più. Il suo tiro fa il 30% di danno in meno.',look:{body:0,sk:0,ht:1,bw:1,hc:0,hs:0,fh:0,top:0,tc:0,pn:0,gl:0}},
-  pic:{n:'Il Brasiliano',i:'🥊',tx:'Il pugile. Picchia fortissimo: tiro +70% di danno e mossa speciale +40%. Ma parte con 4 regali in meno.',look:{body:0,sk:2,ht:0,bw:0,hc:1,hs:1,fh:3,top:2,tc:1,pn:0,gl:1}},
+  pic:{n:'Il Brasiliano',i:'🥊',tx:'Il pugile, detto così perché a calcio è un fenomeno. Picchia fortissimo: tiro +70% di danno e mossa speciale +40%. Ma parte con 4 regali in meno.',look:{body:0,sk:2,ht:0,bw:0,hc:1,hs:1,fh:3,top:2,tc:1,pn:0,gl:1}},
   mec:{n:'Jessica la Sbullonatrice',i:'🔧',tx:'La meccanica. Non attacca: ogni secondo ripara la torretta messa peggio, ovunque sia sulla mappa.',look:{body:1,sk:0,ht:0,bw:0,hc:0,hs:0,fh:3,top:2,tc:2,pn:0,gl:1}},
-  tat:{n:'Il Mago',i:'🧙',tx:'Trasforma un mazzo di rose in bacchetta magica. I suoi tiri rallentano i nemici e le torrette vedono più lontano: +12% di gittata. Il suo tiro fa il 40% di danno in meno.',look:{body:0,sk:1,ht:0,bw:2,hc:1,hs:1,fh:1,top:1,tc:3,pn:1,gl:1}}
+  tat:{n:'Il Mago',i:'🧙',tx:'Trasforma un mazzo di rose in bacchetta magica. I suoi tiri rallentano i nemici e le torrette vedono più lontano: +12% di gittata. Il suo tiro fa il 40% di danno in meno.',look:{body:0,sk:3,ht:0,bw:2,hc:1,hs:1,fh:1,top:1,tc:3,pn:1,gl:1}}
 };
+const MOVE={res:['🦨','Puzza','Puzza letale: una nube che stordisce e ferisce i nemici nel punto che tocchi.'],pic:['🥊','Pugni','Scarica di pugni: un colpo durissimo in un punto piccolo.'],mec:['⛽','Pieno','Pieno!: con la pompa di benzina rimette a nuovo tutte le torrette.'],tat:['🌹','Magia','Pioggia di rose: tutti i nemici restano incantati e rallentati.']};
 const cls=()=>CLS[P.cls]?P.cls:'res',heroName=()=>CLS[cls()].n,LOOK0={body:0,sk:1,ht:0,bw:0,hc:0,hs:0,fh:0,top:0,tc:0,pn:0,gl:0};
 const STINK=['«Scusate, la doccia era occupata.»','«È profumo artigianale.»','«Il deodorante è per i deboli.»','«Tre giorni di moto, zero docce.»','«Alzo le braccia e si arrendono.»'];
 function saveP(){try{localStorage.setItem('sitd_p2',JSON.stringify(P))}catch(e){}}
@@ -406,7 +407,7 @@ const TUT=[[
   {tx:'Nel menu ☰ ci sono le schede Armi e Cattivi, con tutti i punti deboli e le mosse dei boss. Consultale quando un nemico non va giù.',ok:1,hl:'#menuB'},
   {tx:'Aggiungi anche una 🔥 Calza Petardi dove preferisci, poi premi ▶ Ondata.',hl:'#next',cond:()=>G.wave>=1},
   {tx:'🎆 Gran Finale: un colpo che danneggia TUTTI i nemici sullo schermo, poi si ricarica. Provalo adesso!',hl:'#finale',cond:()=>G.finCd>0||G.wave>=2},
-  {tx:'🦨 Ascella letale è la mossa speciale del tuo personaggio: premi il tasto, poi tocca un punto del sentiero pieno di nemici. Li stordisce e li ferisce.',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
+  {tx:'Il tasto in alto a destra è la mossa speciale del tuo personaggio e cambia con la classe: premilo quando il sentiero è pieno di nemici (con il biker e il pugile tocca poi il punto da colpire).',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
   {tx:'Le barre verdi sopra le torrette sono la loro vita. Boss e Krampus le attaccano: se una è danneggiata, toccala e premi 🔧 Ripara prima che venga distrutta.',ok:1},
   {tx:'Con 🔍 (o con due dita) ingrandisci la mappa; quando è ingrandita la sposti trascinando con un dito.',ok:1,hl:'#zoomB'},
   {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessun regalo perso, ⭐ nessuna torretta persa), monete 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu ☰ → Carte.',ok:1},
@@ -574,10 +575,14 @@ function endWave(){
 const heroK=()=>P.hero==='mamma'&&heroOk('mamma')?'mamma':'santa',HCD=32;
 function heroCast(x,y){
   G.aim=false;if(G.heroCd>0||G.over)return;const k=heroK(),hl=clv(k)-1;G.heroCd=HCD;uiDirty=true;S.hoho();
-  if(k==='santa'){const dmg=(60+diff()*20)*P.dmgMul*(1+.2*hl)*(cls()==='pic'?1.4:1);for(const e of G.enemies.slice())if(e.hp>0&&e.d>0&&Math.hypot(e.x-x,e.y-y)<125){e.frz=Math.max(e.frz||0,2+hl*.3);e.slow=4;hurt(e,dmg,true)}for(let i=0;i<40;i++){const a=rnd(0,TAU),d=rnd(0,120);part(x+Math.cos(a)*d,y+Math.sin(a)*d,rnd(-20,20),rnd(-60,-20),rnd(.6,1.4),pick(['#9bd13a','#c9e86a','#6b8f1f']),rnd(4,9))}G.shake=.2;info('🦨 Ascella letale! '+(cls()==='tat'&&Math.random()<.5?'«Guarda uno, guarda due, guarda tre… puff!»':pick(STINK)),2.6)}
+  if(k==='santa'){const ck=cls(),base=(60+diff()*20)*P.dmgMul*(1+.2*hl);
+    if(ck==='mec'){for(const t of G.towers)if(!t.dead){t.hp=t.max;t.stun=0;t.blind=0;burst(t.x,t.y,'#3bd27a',10,90);ftext(t.x,t.y-30,'⛽','#3bd27a')}info('⛽ Pieno! «Serve il pieno, ragazzi?» Torrette come nuove.',2.6)}
+    else if(ck==='tat'){for(const e of G.enemies.slice())if(e.hp>0&&e.d>0){e.frz=Math.max(e.frz||0,1.5+hl*.2);e.slow=6;hurt(e,base*.35,true);part(e.x,e.y-20,rnd(-20,20),rnd(-50,-20),1,'#d8142f',6)}for(let i=0;i<30;i++)part(rnd(0,W),rnd(0,200),rnd(-15,15),rnd(60,140),rnd(1.5,3),pick(['#d8142f','#ff6b8a','#2f8f3a']),rnd(4,7));info('🌹 Pioggia di rose! «Guarda uno, guarda due, guarda tre… puff!»',2.6)}
+    else if(ck==='pic'){for(const e of G.enemies.slice())if(e.hp>0&&e.d>0&&Math.hypot(e.x-x,e.y-y)<80)hurt(e,base*3.2,true);burst(x,y,'#d8142f',30,220);burst(x,y,'#fff',14,140);G.shake=.4;info('🥊 Scarica di pugni! «Destro, sinistro, buonanotte.»',2.4)}
+    else{for(const e of G.enemies.slice())if(e.hp>0&&e.d>0&&Math.hypot(e.x-x,e.y-y)<125){e.frz=Math.max(e.frz||0,2+hl*.3);e.slow=4;hurt(e,base,true)}for(let i=0;i<40;i++){const a=rnd(0,TAU),d=rnd(0,120);part(x+Math.cos(a)*d,y+Math.sin(a)*d,rnd(-20,20),rnd(-60,-20),rnd(.6,1.4),pick(['#9bd13a','#c9e86a','#6b8f1f']),rnd(4,9))}G.shake=.2;info('🦨 Puzza letale! '+pick(STINK),2.6)}}
   else{for(const e of G.enemies)if(e.d>0&&e.hp>0){e.frz=3+hl*.4;e.wet=4;burst(e.x,e.y,'#bfefff',8,90)}info('💋 Bacio gelido: tutti congelati!',1.8);S.fizz();G.shake=.2}
 }
-function heroBtn(){if(G.over)return;initAudio();if(G.heroCd>0){S.err();return}if(heroK()==='mamma'){heroCast(0,0);return}G.aim=!G.aim;info(G.aim?'🦨 Tocca il punto della mappa dove scatenare la puzza':'',G.aim?5:0);ui()}
+function heroBtn(){if(G.over)return;initAudio();if(G.heroCd>0){S.err();return}if(heroK()==='mamma'||cls()==='mec'||cls()==='tat'){heroCast(0,0);return}G.aim=!G.aim;info(G.aim?MOVE[cls()][0]+' Tocca il punto della mappa da colpire':'',G.aim?5:0);ui()}
 function finale(){
   if(G.finCd>0||G.over||!G.enemies.length)return;
   buzz([40,30,40]);G.finCd=P.finMax;const dmg=90+diff()*28;G.shake=.5;S.finale();
@@ -1223,7 +1228,7 @@ function canBuild(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!blocked[r][c]&&!tower
 function ui(){
   uiDirty=false;$('lives').textContent=G.lives;$('gold').textContent=G.gold;$('wave').textContent=G.wave+'/'+wl();$('lvl').textContent=G.endless?(G.level+1)+'-♾️':(G.level+1)+'-'+(G.mis+1);
   $('next').disabled=G.active;$('next').style.opacity=G.active?.4:1;$('next').classList.toggle('pulse',!G.active&&!G.over);
-  {const hb=$('heroB'),mk=heroK()==='mamma';hb.disabled=G.heroCd>0;hb.classList.toggle('on',!!G.aim);hb.textContent=G.heroCd>0?(mk?'💋 ':'🦨 ')+Math.ceil(G.heroCd)+'s':mk?'💋 Bacio':'🦨 Puzza'}
+  {const hb=$('heroB'),mk=heroK()==='mamma';hb.disabled=G.heroCd>0;hb.classList.toggle('on',!!G.aim);{const mv=MOVE[cls()];hb.textContent=G.heroCd>0?(mk?'💋 ':mv[0]+' ')+Math.ceil(G.heroCd)+'s':mk?'💋 Bacio':mv[0]+' '+mv[1]}}
   $('finale').disabled=G.finCd>0;$('finale').textContent=G.finCd>0?'🎆 '+Math.ceil(G.finCd)+'s':'🎆 Finale';
   $('auto').classList.toggle('on',G.auto);$('speed').textContent='x'+G.speed;$('pause').textContent=G.paused?'▶':'⏸';
   document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.classList.toggle('sel',build===k);b.classList.toggle('no',G.gold<TT[k].cost)});
@@ -1373,9 +1378,9 @@ function openProg(){
 function openLook(){
   $('ovLook').style.display='flex';const L=$('lookL');L.innerHTML='';
   {const h=document.createElement('b');h.textContent='Scegli la classe';h.style.display='block';h.style.margin='4px 0';L.append(h);
-   for(const k in CLS){const C=CLS[k],d=document.createElement('button');d.className='opt'+(cls()===k?' on':'');d.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;white-space:normal';const b=document.createElement('b');b.textContent=C.i+' '+C.n;const sm=document.createElement('div');sm.style.cssText='font-size:12.5px;font-weight:400;opacity:.9;margin-top:2px';sm.textContent=C.tx;d.append(b,sm);
+   for(const k in CLS){const C=CLS[k],d=document.createElement('button');d.className='opt'+(cls()===k?' on':'');d.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;white-space:normal';const b=document.createElement('b');b.textContent=C.i+' '+C.n;const sm=document.createElement('div');sm.style.cssText='font-size:12.5px;font-weight:400;opacity:.9;margin-top:2px';sm.textContent=C.tx+' Mossa speciale: '+MOVE[k][0]+' '+MOVE[k][2];d.append(b,sm);
      d.onclick=()=>{P.cls=k;P.look=Object.assign({},C.look);saveP();buildBar();openLook()};L.append(d)}
-   const n=document.createElement('div');n.className='tx';n.style.margin='4px 0 8px';n.textContent='La classe vale dalla prossima missione. Scegliendola prendi il suo aspetto, poi puoi cambiarlo qui sotto. Mossa speciale di tutti: 🦨 Ascella letale.';L.append(n)}
+   const n=document.createElement('div');n.className='tx';n.style.margin='4px 0 8px';n.textContent='La classe vale dalla prossima missione. Scegliendola prendi il suo aspetto, poi puoi cambiarlo qui sotto.';L.append(n)}
   for(const k in LOOKOPT){const row=document.createElement('div');row.className='optrow';const h=document.createElement('b');h.textContent=LOOKOPT[k].n;row.append(h);
     LOOKOPT[k].o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt'+((P.look[k]|0)===i?' on':'');b.textContent=o[0];if(o[1]){b.style.borderColor=o[1]}b.onclick=()=>{P.look[k]=i;saveP();openLook()};row.append(b)});L.append(row)}
 }
