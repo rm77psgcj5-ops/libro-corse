@@ -51,7 +51,8 @@ button{font:inherit;color:#fff;border:0;cursor:pointer}
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#0b1030}
 canvas#cv{display:block;touch-action:none;border-radius:6px}
 #bar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:5px 4px 7px;flex:1;min-width:0}
-#dock{display:flex;background:linear-gradient(#4d0716,#2a030b);border-top:2px solid #ffd76a}
+#dock{display:flex;flex-direction:column;background:linear-gradient(#4d0716,#2a030b);border-top:2px solid #ffd76a}
+#spec{display:none;margin:5px 5px 0;padding:5px 9px;background:#000a;border-left:4px solid var(--tc,#ffd23b);border-radius:8px;font-size:12.5px;line-height:1.3;text-align:left}#spec b{color:#ffd23b}
 .tb{position:relative;aspect-ratio:1;background:var(--tc,#555);border:2.5px solid #fff;border-radius:9px;padding:0;display:flex;flex-direction:column;align-items:stretch;font-size:8.5px;min-width:0;line-height:1;font-weight:900;overflow:hidden;box-shadow:0 3px 0 #0009}
 .tb .nm{flex:none;background:#fff;color:#1b1030;padding:2px 0 1.5px;white-space:nowrap;overflow:hidden;letter-spacing:-.3px;text-transform:uppercase}
 .tb .win{flex:1;min-height:0;margin:2px;border-radius:5px;background:radial-gradient(circle at 50% 35%,#fff8,#0002);box-shadow:inset 0 0 0 1px #fff8;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -99,7 +100,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 #app{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr)}
 #stage{grid-column:1;grid-row:1/3}
 #hud{grid-column:2;grid-row:1;border-bottom:2px solid #ffd76a;border-left:2px solid #ffd76a;padding:14px;gap:8px}
-#dock{grid-column:2;grid-row:2;flex-direction:column-reverse;border-top:none;border-left:2px solid #ffd76a;min-height:0}#bar{grid-template-columns:repeat(2,1fr);align-content:start;gap:10px;padding:14px;overflow:auto}
+#dock{grid-column:2;grid-row:2;flex-direction:column;border-top:none;border-left:2px solid #ffd76a;min-height:0}#bar{grid-template-columns:repeat(2,1fr);align-content:start;gap:10px;padding:14px;overflow:auto}
 .tb{font-size:13px}.tb canvas{height:100%;margin-top:-8%}.tb .c{font-size:17px}.tb .el{top:20px;font-size:15px}
 .hb{font-size:16px}
 .ov p,.card .tx{font-size:15px}.card .st,.card .mv{font-size:13.5px}.card{width:min(620px,96%)}.card canvas{width:110px;height:110px}.tiles{width:min(620px,96%)}.tile b{font-size:18px}.tile small{font-size:13px}
@@ -125,7 +126,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 <div id="app">
   <div id="hud">
     <span class="stat">❤️ <span id="lives">20</span></span>
-    <span class="stat">✨ <span id="gold">0</span></span>
+    <span class="stat">💵 <span id="gold">0</span></span>
     <span class="stat lv">🗺️ <span id="lvl">1</span></span>
     <span class="stat wv">🌊 <span id="wave">0/5</span></span>
     <span class="sp"></span>
@@ -222,7 +223,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <div><button class="big" id="again">Ricomincia</button><button class="big alt" id="cont" style="display:none">Modalità infinita</button></div>
     </div>
   </div>
-  <div id="dock"><div id="bar"></div></div>
+  <div id="dock"><div id="spec"></div><div id="bar"></div></div>
 </div>
 <div id="volPop" style="display:none;position:fixed;z-index:60;align-items:center;gap:6px;background:#1b0d3aee;border:2px solid #ffd23b;border-radius:12px;padding:0 10px;box-sizing:border-box;color:#fff;font-weight:800;font-size:13px"><span id="volPl"></span><input type="range" id="volPr" min="0" max="100" step="5" style="flex:1;min-width:0"><span id="volPv" style="min-width:36px;text-align:right"></span></div>
 <script>
@@ -245,7 +246,7 @@ const MAPS=[
 ];
 const WPL=5,MWAVES=[4,4,5,5,6],NMIS=5,TOT=35,isBM=(L,m)=>m>=2,wavesOf=(L,m)=>L===0&&m===2?3:MWAVES[m],bossTier=()=>G.endless||G.mis===4?1:G.mis===3?.72:.5;
 const MNAME=L=>L===0?['Primi passi (tutorial)','Punti deboli (tutorial)','','','']:['Sulle sue tracce','Alle porte del covo','','',''];
-const MODS=[{d:'Nemici più veloci del 20%, ma più fragili',sp:1.2,hp:.85},{d:'Parti con meno ✨, ma ogni nemico ne dà il 30% in più',gold:.75,rw:1.3},{d:'Flashback: rivivi la notte del colpo e incontri il boss per la prima volta (facile)'},{d:'Primo scontro con il boss: livello medio'},{d:'Resa dei conti con il boss: livello difficile'}],EASYB={d:'Primo assaggio del boss: livello facile'};
+const MODS=[{d:'Nemici più veloci del 20%, ma più fragili',sp:1.2,hp:.85},{d:'Parti con meno 💵, ma ogni nemico ne dà il 30% in più',gold:.75,rw:1.3},{d:'Flashback: rivivi la notte del colpo e incontri il boss per la prima volta (facile)'},{d:'Primo scontro con il boss: livello medio'},{d:'Resa dei conti con il boss: livello difficile'}],EASYB={d:'Primo assaggio del boss: livello facile'};
 const isBW=()=>G.endless?G.wave%5===0:(isBM(G.level,G.mis)&&G.wave===G.wpl),wl=()=>G.endless?'∞':G.wpl,buzz=n=>{try{if(!muted&&navigator.vibrate)navigator.vibrate(n)}catch(e){}};
 const TUTMOD={d:'Tutorial guidato'},modOf=(L,m)=>L===0&&m<2?TUTMOD:L===0&&m===2?EASYB:MODS[m],stOf=i=>(P.st&&P.st[i])||0,starStr=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
 const misName=(L,m)=>isBM(L,m)?'BOSS · '+BOSSES[L].n+['','',L>0?' · flashback (facile)':' (facile)',' (medio)',' (difficile)'][m]:MNAME(L)[m];
@@ -420,17 +421,17 @@ const tCell=n=>()=>{const b=bestCells()[n||0];return b?{c:b[1],r:b[2]}:null},tTo
 const TUT=[[
   {tx:'Benvenuto a Sexy Island! 🏍️ I cattivi sbarcano in alto e seguono il sentiero fino al cancello della fortezza, in basso. Il tuo compito: fermarli prima che entrino.',ok:1},
   {tx:'❤️ Queste sono le tue vite. Ogni nemico che entra nel cancello te ne ruba: se arrivano a zero, hai perso.',ok:1,hl:'#lives'},
-  {tx:'✨ Queste sono le scintille, la tua moneta in partita. Servono per comprare e potenziare le armi; ne guadagni una manciata per ogni nemico sconfitto.',ok:1,hl:'#gold'},
+  {tx:'💵 Questi sono i dollari, i soldi che usi in partita. Servono per comprare e potenziare le armi; ne guadagni una manciata per ogni nemico sconfitto.',ok:1,hl:'#gold'},
   {tx:'Tocca il 🔥 Borsone Petardi nella barra delle armi: è l\'arma base, economica, spara veloce a un nemico per volta.',hl:'#bar [data-k=pet]',cond:()=>build==='pet'||G.towers.length>0},
   {tx:'Ora tocca la casella che lampeggia. Le armi si piazzano sul terreno libero, mai sul sentiero.',cell:tCell(0),cond:()=>G.towers.length>=1},
   {tx:'Ottimo! Piazzane un\'altra sulla nuova casella che lampeggia: vicino alle curve i nemici restano a tiro più a lungo.',cell:tCell(0),hl:'#bar [data-k=pet]',cond:()=>G.towers.length>=2||G.wave>=1},
   {tx:'Tutto pronto! Premi ▶ Ondata: i nemici arrivano solo quando lo decidi tu, quindi hai tutto il tempo per prepararti.',hl:'#next',cond:()=>G.wave>=1},
-  {tx:'Guarda: le torrette mirano e sparano da sole. I numeri gialli sono le ✨ che guadagni a ogni nemico sconfitto.',cond:()=>!G.active&&G.wave>=1},
+  {tx:'Guarda: le torrette mirano e sparano da sole. I numeri gialli sono le 💵 che guadagni a ogni nemico sconfitto.',cond:()=>!G.active&&G.wave>=1},
   {tx:'Prima ondata superata! Adesso tocca una delle tue torrette per aprire il suo pannello.',cell:tTower,cond:()=>!!sel||G.towers.some(t=>t.lvl>1)||G.wave>=2},
   {tx:'Premi Potenzia: più danno, più gittata e più vita. Ogni arma può arrivare al livello 3 (le stelline sotto la torretta).',hl:'#up',cond:()=>G.towers.some(t=>t.lvl>1)||G.wave>=2},
   {tx:'Nello stesso pannello trovi Vendi (recuperi il 60% di quanto hai speso) e 🔧 Ripara, che serve quando i cattivi danneggiano una torretta.',ok:1},
   {tx:'Avvia la prossima ondata. Con il tasto x1 acceleri il gioco fino a x8; con AUTO le ondate partono da sole.',hl:'#next',cond:()=>G.wave>=2},
-  {tx:'Ora tocca a te: spendi le ✨ che guadagni in nuove armi o potenziamenti e resisti fino all\'ultima ondata!',cond:()=>false}],[
+  {tx:'Ora tocca a te: spendi le 💵 che guadagni in nuove armi o potenziamenti e resisti fino all\'ultima ondata!',cond:()=>false}],[
   {tx:'Seconda lezione: elementi, punti deboli e poteri speciali. Bastano due minuti.',ok:1},
   {tx:'Scegli la 💥 Cassa Razzi e mettila sulla casella che lampeggia: i suoi razzi esplodono ad area e colpiscono tutto il gruppo.',hl:'#bar [data-k=raz]',cell:tCell(0),cond:()=>G.towers.some(t=>t.type==='raz')},
   {tx:'Ogni arma ha un elemento: 🔥 Fuoco, 💥 Esplosione, ⚡ Elettro, ❄️ Ghiaccio. Ogni nemico è debole ad alcune armi e resiste ad altre: quando sopra un nemico leggi DEBOLE! stai usando l\'arma giusta, se leggi "resiste" cambia arma.',ok:1},
@@ -658,12 +659,12 @@ function endWave(){
     if(G.daily&&P.dch!==today()){P.dch=today();cw+=200;const k=pick(TK.filter(isUnl));P.cards[k]=(P.cards[k]||0)+2;xt+=' · 🎯 Sfida del giorno: +200 🪙 e 2 carte '+TT[k].name}
     {const tot=starTot();while((P.stR||0)<STARR.length&&tot>=STARR[P.stR||0]){P.stR=(P.stR||0)+1;cw+=300;const k=TK.filter(isUnl).sort((a,b)=>clv(a)-clv(b))[0];P.cards[k]=(P.cards[k]||0)+3;xt+=' · 🌟 '+STARR[P.stR-1]+' stelle: +300 🪙 e 3 carte '+TT[k].name}}
     {const sp=G.endless||!G.minSp||G.minSp>8?0:Math.min(4,G.minSp),had=(P.sp&&P.sp[idx0])||0;if(sp>=2&&sp>had){if(!P.sp)P.sp={};let g=0;for(let t=Math.max(2,had+1);t<=sp;t++)g+=SPR[t];P.sp[idx0]=sp;cw+=g;xt+=' · ⚡ Obiettivo velocità x'+sp+': +'+g+' 🪙';if(sp>=4){const k=pick(TK.filter(isUnl));P.cards[k]=(P.cards[k]||0)+1;xt+=' e 1 carta '+TT[k].name}}}
-    {const lg=Math.floor(G.gold/12);if(lg>0){cw+=lg;xt+=' · ✨ avanzate → +'+lg+' 🪙'}}
+    {const lg=Math.floor(G.gold/12);if(lg>0){cw+=lg;xt+=' · 💵 avanzate → +'+lg+' 🪙'}}
     P.coins=(P.coins||0)+cw;let unl=[];
     if(first&&fin)P.pend=L;if(first){P.prog++;P.cleared=Math.floor(P.prog/NMIS);P.bank=0;unl=TK.filter(k=>UNLOCK[k]===P.prog)}saveP();buildBar();ui();
     givePack(isB&&first?3:first?2:1,starStr(stars)+' '+(isB?(fin?'Boss sconfitto!':'Boss respinto: tornerà più forte!'):'Missione superata!')+' +'+cw+' 🪙'+(stars<3?' · '+(G.lives<G.lives0?'per la 2ª stella non perdere vite':'per la 3ª stella non perdere torrette'):'')+xt+(unl.length?' · 🔓 Nuova arma: '+unl.map(k=>TT[k].name).join(', ')+'!':''),()=>{if(first&&fin)bossStory(L);else if(first)openMaps('✅ Missione superata! Avanti con la prossima.');else showEnd(true,false)});return}
   const bonus=25+Math.round(diff()*5);G.gold+=bonus;saveRun();
-  S.waveDone();info('Ondata superata! +'+bonus+' ✨',2.5);for(let i=0;i<4;i++)firework(rnd(60,W-60),rnd(80,300),true);
+  S.waveDone();info('Ondata superata! +'+bonus+' 💵',2.5);for(let i=0;i<4;i++)firework(rnd(60,W-60),rnd(80,300),true);
   ui();
 }
 const heroK=()=>P.hero==='mamma'&&heroOk('mamma')?'mamma':'santa',HCD=32;
@@ -1017,7 +1018,7 @@ function showStory(pages,done,rec){
 const INTRO=[
   {k:'PROLOGO',title:'Ci devono dei soldi',art:art([{w:'santa',x:160}]),text:()=>'Sexy Island, una notte d\'estate. '+heroName()+' e la banda hanno un conto in sospeso con i sette boss della Famiglia: Gigio, Giacomino, Jacopino, Gianluca, Giulio, Leo e Lollo. Tanti soldi. E nessuno di loro risponde più al telefono.'},
   {k:'PROLOGO',title:'Sette boss, sette covi',art:art([{w:'boss',i:0,x:50},{w:'boss',i:3,x:105},{w:'boss',i:6,x:215,flip:1},{w:'boss',i:4,x:270,flip:1}]),text:'Cosa è successo davvero quella notte? I ricordi torneranno un pezzo alla volta. Per ora basta sapere una cosa: la banda rivuole la sua parte, e se la va a prendere covo per covo. Come si comincia?',choices:[
-    {label:'🛡️ Prima studio il piano',desc:'+60 ✨ sulla prima mappa',fn:()=>{P.bank+=60;return 'Piano studiato: 60 scintille in più.'}},
+    {label:'🛡️ Prima studio il piano',desc:'+60 💵 sulla prima mappa',fn:()=>{P.bank+=60;return 'Piano studiato: 60 dollari in più.'}},
     {label:'🔥 Subito all\'attacco!',desc:'Sgasata di rabbia: +8% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.08;P.honor++;return 'Sgasata di rabbia: +8% danno!'}}]}
 ];
 const fb=(i,title,text)=>[{k:'📼 FLASHBACK · LA NOTTE DEL COLPO',title,art:art([{w:'santa',x:95},{w:'boss',i,x:225,flip:1}]),text,end:'Torna al presente ▶'}];
@@ -1032,19 +1033,19 @@ const FLASH=[
 ];
 const AFTER=[
   {title:'Gigio è al tappeto',text:'Gigio il Siciliano, coperto di sugo, alza le mani: «La vostra parte? Ce l\'ho in cucina, giuro! Pigliatevi pure le polpette!»',choices:[
-    {label:'💰 Svuotagli la cassa',desc:'+120 ✨ sulla prossima mappa',fn:()=>{P.bank+=120;return '+120 scintille dalla cassa di Gigio.'}},
+    {label:'💰 Svuotagli la cassa',desc:'+120 💵 sulla prossima mappa',fn:()=>{P.bank+=120;return '+120 dollari dalla cassa di Gigio.'}},
     {label:'🍝 Accetta una polpetta in segno di pace',desc:'+3 ❤️ vite',fn:()=>{P.lives+=3;P.honor++;return 'Polpetta della pace: +3 vite.'}}]},
   {title:'Giacomino ha finito i drink',text:'Giacomino da Pescara barcolla dietro al suo bancone: «Un ultimo brindisi, soci? Offro io. Poi vi pago, giuro.»',choices:[
-    {label:'🍾 Confisca il bar',desc:'+160 ✨ sulla prossima mappa',fn:()=>{P.bank+=160;return 'Bar confiscato: +160 scintille.'}},
+    {label:'🍾 Confisca il bar',desc:'+160 💵 sulla prossima mappa',fn:()=>{P.bank+=160;return 'Bar confiscato: +160 dollari.'}},
     {label:'🥂 Brinda con lui',desc:'La mossa finale si ricarica in 30s invece di 45s',fn:()=>{P.finMax=30;P.honor++;return 'Brindisi fatto: mossa finale più veloce!'}}]},
   {title:'Jacopino resta senza micce',text:'Jacopino il Bombarolo si siede tra una nuvola di fumo: «Vabbè, fratè… col tunnel ho esagerato.»',choices:[
     {label:'💣 Prendi le sue granate',desc:'+10% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.1;return 'Arsenale di Jacopino: +10% danno.'}},
     {label:'🕊️ Fagli spegnere tutto e fate pace',desc:'+4 ❤️ vite',fn:()=>{P.lives+=4;P.honor++;return 'Pace fatta: +4 vite.'}}]},
   {title:'Il sorriso si spegne',text:'Gianluca detto il Bello si sistema il ciuffo. Dal taschino gli scivola una collana del colpo: «Questa? Mi stava bene col completo.»',choices:[
     {label:'🪞 Rubagli lo specchio',desc:'+8% gittata a tutte le torrette',fn:()=>{P.rngMul*=1.08;return 'Specchio magico: +8% gittata.'}},
-    {label:'😎 Fagli un complimento sincero',desc:'Lusingato, ti svela dove tiene il resto: +220 ✨ sulla prossima mappa',fn:()=>{P.bank+=220;P.honor++;return 'Gianluca arrossisce: +220 scintille.'}}]},
+    {label:'😎 Fagli un complimento sincero',desc:'Lusingato, ti svela dove tiene il resto: +220 💵 sulla prossima mappa',fn:()=>{P.bank+=220;P.honor++;return 'Gianluca arrossisce: +220 dollari.'}}]},
   {title:'Giulio chiuso fuori',text:'Giulio di Leonessa fruga nelle tasche: ha perso le chiavi del covo nel suo stesso buco nero. «Mi fate rientrare voi?»',choices:[
-    {label:'🚪 Lascialo fuori al freddo',desc:'Vi tenete la sua parte: +260 ✨ sulla prossima mappa',fn:()=>{P.bank+=260;return 'La parte di Giulio: +260 scintille.'}},
+    {label:'🚪 Lascialo fuori al freddo',desc:'Vi tenete la sua parte: +260 💵 sulla prossima mappa',fn:()=>{P.bank+=260;return 'La parte di Giulio: +260 dollari.'}},
     {label:'🔑 Ridagli le chiavi',desc:'Riconoscente, vi lascia 5 ❤️ vite',fn:()=>{P.lives+=5;P.honor++;return 'Giulio ringrazia: +5 vite.'}}]},
   {title:'Leo posa gli attrezzi',text:'Dai ricci di Leo di Velletri cadono chiavi inglesi, bulloni e le ruote del furgone. «Oh, se volete vi sistemo due cose, eh.»',choices:[
     {label:'🧰 Prendi la cassetta degli attrezzi',desc:'Tutte le tue torrette avranno +35% vita',fn:()=>{P.hpMul*=1.35;return 'Cassetta di Leo: torrette più resistenti.'}},
@@ -1096,13 +1097,13 @@ function openGuide(tab){
     for(const tx of['Combinazione ❄️+⚡ Corto circuito: un nemico bagnato dallo Spumante prende il 50% di danno in più dall\'Albero Tesla.','Combinazione ❄️+💥 In frantumi: un nemico bagnato prende il 35% in più dalle esplosioni (e si asciuga).','Combinazione 🔥+💥 Deflagrazione: un nemico che brucia prende il 25% in più dalle esplosioni.','Attenzione: il fuoco asciuga i nemici bagnati e il ghiaccio spegne quelli che bruciano.']){const q=document.createElement('div');q.className='mv';q.textContent=tx;d.append(q)}
     const q=document.createElement('div');q.className='tx';q.style.marginTop='6px';q.textContent='Ogni boss è debole a un elemento (danno x'+BW+') e resiste a un altro (danno x'+BR+'): lo trovi nella scheda Boss e nell\'avviso quando arriva.';d.append(q);L.append(d)}
   if(tab==='armi')for(const k of TK){const b=TT[k],I=WINFO[k],f={type:k,lvl:1},f3={type:k,lvl:3},s1=stat(f),s3=stat(f3);
-    L.append(guideCard(x=>{x.translate(42,50);x.scale(1.45,1.45);drawTower(x,k,3,-Math.PI/2,0,0)},b.name+' · ✨'+b.cost,
-      (k==='off'?'Cura ':'Danno ')+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,[(isUnl(k)?'✅ Sbloccata':'🔒 Si sblocca completando '+unlTxt(k)),'Abilità (con le carte): liv. 3 '+ABIL[k][0][0]+' — '+ABIL[k][0][1]+' · liv. 5 '+ABIL[k][1][0]+' — '+ABIL[k][1][1],'Elemento: '+elTag(k)+' — '+EL[WEL[k]].tx,'Tiro: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(k,1)||'—'),'Debole contro: '+(vsList(k,0)||'—'),'Potenziamenti: liv. 2 ✨'+Math.round(b.cost*.75)+', liv. 3 ✨'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
+    L.append(guideCard(x=>{x.translate(42,50);x.scale(1.45,1.45);drawTower(x,k,3,-Math.PI/2,0,0)},b.name+' · 💵'+b.cost,
+      (k==='off'?'Cura ':'Danno ')+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,[(isUnl(k)?'✅ Sbloccata':'🔒 Si sblocca completando '+unlTxt(k)),'Abilità (con le carte): liv. 3 '+ABIL[k][0][0]+' — '+ABIL[k][0][1]+' · liv. 5 '+ABIL[k][1][0]+' — '+ABIL[k][1][1],'Elemento: '+elTag(k)+' — '+EL[WEL[k]].tx,'Tiro: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(k,1)||'—'),'Debole contro: '+(vsList(k,0)||'—'),'Potenziamenti: liv. 2 💵'+Math.round(b.cost*.75)+', liv. 3 💵'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
   else if(tab==='cattivi')for(const k of ['elfo','ping','pupa','zenz','kramp']){const b=ET[k],I=EINFO[k];
     L.append(guideCard(x=>{const sc=k==='kramp'?1.25:1.9;x.translate(42,k==='kramp'?56:52);x.scale(sc,sc);drawEnemy(x,{t:k,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},b.name,
-      'Vita base '+b.hp+' · Velocità '+b.sp+' · Ricompensa ✨'+b.rw+' · Regali persi '+b.life+(b.armor?' · Corazza '+b.armor:''),I.tx,[I.sp,vsTxt(b.vs)]))}
+      'Vita base '+b.hp+' · Velocità '+b.sp+' · Ricompensa 💵'+b.rw+' · Regali persi '+b.life+(b.armor?' · Corazza '+b.armor:''),I.tx,[I.sp,vsTxt(b.vs)]))}
   if(tab==='cattivi')SCAG.forEach((g,i)=>{const b=ET.scag;L.append(guideCard(x=>{x.translate(42,62);x.scale(1.9,1.9);drawEnemy(x,{t:'scag',mn:i,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},g.n+' · scagnozzo di '+BOSSES[i].n,
-      'Solo nella mappa '+(i+1)+' · Vita base '+b.hp+' · Velocità '+(g.sp||b.sp)+' · Ricompensa ✨'+b.rw+(g.armor?' · Corazza '+g.armor:'')+(g.noslow?' · Non si può rallentare':''),g.tx,[vsTxt(g.vs)]))});
+      'Solo nella mappa '+(i+1)+' · Vita base '+b.hp+' · Velocità '+(g.sp||b.sp)+' · Ricompensa 💵'+b.rw+(g.armor?' · Corazza '+g.armor:'')+(g.noslow?' · Non si può rallentare':''),g.tx,[vsTxt(g.vs)]))});
   else BOSSES.forEach((B,i)=>{L.append(guideCard(x=>{x.translate(42,54);x.scale(1.45,1.45);drawGnome(x,i,0)},B.n+' '+B.from,
       'Boss della mappa '+(i+1)+': '+MAPS[i].n+' · arriva all\'ondata 5 · toglie 6 vite',BLORE[i],['DEBOLE a '+EL[BEL[i][0]].i+' '+EL[BEL[i][0]].n+' (x'+BW+'): usa '+elW(BEL[i][0]),'RESISTE a '+EL[BEL[i][1]].i+' '+EL[BEL[i][1]].n+' (x'+BR+'): evita '+elW(BEL[i][1]),BEL[i][2],'Attacco base: ogni '+BAT+'s tira un colpo alla torretta più vicina (entro 190 di distanza).','Mosse speciali: una ogni '+BCD+' secondi, alternate (la prima dopo 6s). Ogni mossa torna quindi ogni '+BCD*2+'s. Il conto alla rovescia è nella barra del boss.'].concat(B.m.map((m,j)=>'Mossa '+(j+1)+' · '+m[0].replace(/!$/,'')+': '+MVTX[m[1]]+(m[2]?' per '+m[2]+'s':'')+'.'))))});
   $('ovGuide').scrollTop=0;
@@ -1410,12 +1411,13 @@ function ui(){
     hb.querySelector('b').textContent=G.heroCd>0?Math.ceil(G.heroCd)+'s':mv[0];hb.querySelector('small').textContent=mv[1];
     const fb=$('finale');fb.disabled=G.finCd>0;fb.style.setProperty('--c1',fm[3][0]);fb.style.setProperty('--c2',fm[3][1]);fb.style.setProperty('--p',G.finCd>0?Math.min(1,G.finCd/(P.finMax||45)):0);fb.querySelector('b').textContent=G.finCd>0?Math.ceil(G.finCd)+'s':fm[0];fb.querySelector('small').textContent=fm[1]}
   $('auto').classList.toggle('on',G.auto);$('speed').textContent='x'+G.speed;$('pause').textContent=G.paused?'▶':'⏸';
+  {const sp=$('spec'),k=build;if(k&&TT[k]){sp.style.display='block';sp.style.setProperty('--tc',TT[k].col);sp.innerHTML='<b>'+elTag(k)+' '+TT[k].name+'</b> · 💵'+TT[k].cost+' · '+TT[k].mode+' · '+TT[k].dt+(vsList(k,1)?' · forte contro '+vsList(k,1):'')}else sp.style.display='none'}
   document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.classList.toggle('sel',build===k);b.classList.toggle('no',G.gold<TT[k].cost)});
   const p=$('panel');
   if(sel){const s=stat(sel),b=TT[sel.type];p.style.display='block';$('pt').textContent=EL[WEL[sel.type]]?EL[WEL[sel.type]].i+' '+b.name+' · Liv. '+sel.lvl+' · ❤ '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max:b.name+' · Liv. '+sel.lvl+' · ❤ '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
     $('pd').textContent=b.mode+' · '+b.dt+'. Forte contro: '+(vsList(sel.type,1)||'—')+'. Debole contro: '+(vsList(sel.type,0)||'—')+'. Danno '+Math.round(s.dmg)+' · Gittata '+Math.round(s.range)+' · '+(1/s.rate).toFixed(1)+' colpi/s · Vita '+Math.max(0,Math.ceil(sel.hp))+'/'+sel.max;
-    const rc=repCost(sel);$('rep').style.display=rc>0?'block':'none';$('rep').textContent='🔧 ✨'+rc;$('rep').disabled=G.gold<rc;
-    if(sel.lvl>=3){$('up').textContent='⬆ MAX';$('up').disabled=true}else{const c=upCost(sel);$('up').textContent='⬆ ✨'+c;$('up').disabled=G.gold<c}
+    const rc=repCost(sel);$('rep').style.display=rc>0?'block':'none';$('rep').textContent='🔧 💵'+rc;$('rep').disabled=G.gold<rc;
+    if(sel.lvl>=3){$('up').textContent='⬆ MAX';$('up').disabled=true}else{const c=upCost(sel);$('up').textContent='⬆ 💵'+c;$('up').disabled=G.gold<c}
     $('sell').textContent='Vendi +'+sellVal(sel)}
   else p.style.display='none';
 }
@@ -1429,9 +1431,9 @@ function buildBar(){
   const bar=$('bar');bar.innerHTML='';
   for(const k of TK){const b=document.createElement('button');b.className='tb';b.dataset.k=k;const lk=!isUnl(k);
     const c=document.createElement('canvas');c.width=c.height=88;const x=c.getContext('2d');x.setTransform(1.72,0,0,1.72,44,55);drawTower(x,k,0,-Math.PI/2,0,0);
-    const n=document.createElement('span');n.className='nm';n.textContent=innerWidth<900?{pet:'Petardi',raz:'Razzi',tes:'Tesla',spu:'Spumante',gir:'Roulette',mor:'Cassaforte',off:'Officina'}[k]:TT[k].name;const eb=document.createElement('span');eb.className='el';eb.textContent=EL[WEL[k]].i;b.append(eb);const co=document.createElement('span');co.className='c';co.textContent=lk?'🔒 '+unlTxt(k).replace('Cap. ','').replace(' · Missione ','-'):'✨'+TT[k].cost;if(lk){b.dataset.lk=1;b.style.filter='grayscale(1)'}
+    const n=document.createElement('span');n.className='nm';n.textContent=innerWidth<900?{pet:'Petardi',raz:'Razzi',tes:'Tesla',spu:'Spumante',gir:'Roulette',mor:'Cassaforte',off:'Officina'}[k]:TT[k].name;const eb=document.createElement('span');eb.className='el';eb.textContent=EL[WEL[k]].i;b.append(eb);const co=document.createElement('span');co.className='c';co.textContent=lk?'🔒 '+unlTxt(k).replace('Cap. ','').replace(' · Missione ','-'):'💵'+TT[k].cost;if(lk){b.dataset.lk=1;b.style.filter='grayscale(1)'}
     b.style.setProperty('--tc',TT[k].col);const wn=document.createElement('span');wn.className='win';wn.append(c);b.append(n,wn,co);b.style.touchAction='none';b.onpointerdown=ev=>{if(lk||!G||G.over||G.gold<TT[k].cost)return;DR={k,id:ev.pointerId,sx:ev.clientX,sy:ev.clientY,on:false,touch:ev.pointerType!=='mouse'};try{b.setPointerCapture(ev.pointerId)}catch(e){}};b.onpointermove=dragMove;b.onpointerup=dragEnd;b.onpointercancel=()=>{if(DR&&DR.on){build=null;hover=null;ui()}DR=null};
-    b.onclick=()=>{if(skipClick){skipClick=false;return}initAudio();if(lk){S.err();info('🔒 '+TT[k].name+': si sblocca completando '+unlTxt(k),3);return}build=build===k?null:k;sel=null;hover=null;info(build?elTag(k)+' · '+TT[k].name+' · '+TT[k].mode+' · '+TT[k].dt+(vsList(k,1)?' · forte contro '+vsList(k,1):''):'',build?6:0);ui()};bar.append(b)}
+    b.onclick=()=>{if(skipClick){skipClick=false;return}initAudio();if(lk){S.err();info('🔒 '+TT[k].name+': si sblocca completando '+unlTxt(k),3);return}build=build===k?null:k;sel=null;hover=null;info('');ui()};bar.append(b)}
 }
 function showEnd(win,final){
   if(P.run){delete P.run;saveP()}
@@ -1445,7 +1447,7 @@ function showEnd(win,final){
 let resetArm=false;
 function openMaps(msg){
   $('ovEnd').style.display='none';$('ovStart').style.display='none';$('ovMap').style.display='flex';resetArm=false;$('resetP').textContent='🗑️ Ricomincia tutto da capo';
-  $('mapMsg').textContent=(msg?msg+' · ':'')+'⭐ '+starTot()+'/'+TOT*3+((P.stR||0)<STARR.length?' (premio a '+STARR[P.stR||0]+')':'')+(msg?'':' · Missioni completate: '+P.prog+'/'+TOT+' · Vite: '+Math.max(12,P.lives)+' ❤️'+(P.bank?' · Bottino da spendere: +'+P.bank+' ✨':''));
+  $('mapMsg').textContent=(msg?msg+' · ':'')+'⭐ '+starTot()+'/'+TOT*3+((P.stR||0)<STARR.length?' (premio a '+STARR[P.stR||0]+')':'')+(msg?'':' · Missioni completate: '+P.prog+'/'+TOT+' · Vite: '+Math.max(12,P.lives)+' ❤️'+(P.bank?' · Bottino da spendere: +'+P.bank+' 💵':''));
   const box=$('mapL');box.innerHTML='';let cur=null;
   MAPS.forEach((M,i)=>{const open=i*NMIS<=P.prog,md=Math.min(NMIS,Math.max(0,P.prog-i*NMIS)),d=document.createElement('div');d.className='card';d.style.opacity=open?1:.5;if(open&&md<NMIS){d.style.borderColor='#ffd23b';cur=d}
     const c=mapThumb(M);c.style.width='56px';c.style.height='75px';const r=document.createElement('div');r.style.flex='1';
@@ -1474,7 +1476,7 @@ function tapAt(ev){
   if(tw){sel=sel===tw?null:tw;build=null;hover=null;info('');ui();return}
   if(build){
     if(!canBuild(c,r)){info('Qui non si può costruire!',1.5);S.err();return}
-    if(G.gold<TT[build].cost){info('Scintille insufficienti ✨',1.5);S.err();return}
+    if(G.gold<TT[build].cost){info('Dollari insufficienti 💵',1.5);S.err();return}
     G.gold-=TT[build].cost;G.towers.push(mkTower(c,r,build));burst(c*CS+30,r*CS+30,'#fff',14,120);S.place();
     if(G.gold<TT[build].cost){build=null;hover=null}ui();return;
   }
@@ -1527,7 +1529,7 @@ function chip(box,t){const d=document.createElement('span');d.className='chip';d
 function bonusChips(box){
   chip(box,'🪙 '+(P.coins||0));chip(box,'📖 Capitoli '+P.cleared+'/7');chip(box,'🎯 Missioni '+P.prog+'/'+TOT);chip(box,'⭐ '+Object.values(P.st||{}).reduce((a,b)=>a+b,0)+'/'+TOT*3);chip(box,'❤️ Vite '+Math.max(12,P.lives));chip(box,'🤝 Onore '+P.honor);
   if(P.dmgMul>1)chip(box,'💥 Danno +'+Math.round((P.dmgMul-1)*100)+'%');if(P.rngMul>1)chip(box,'🎯 Gittata +'+Math.round((P.rngMul-1)*100)+'%');
-  if(P.hpMul>1)chip(box,'🛡️ Vita torrette +'+Math.round((P.hpMul-1)*100)+'%');if(P.finMax<45)chip(box,'🎆 Mossa finale ogni '+P.finMax+'s');if(P.bank)chip(box,'✨ Bottino +'+P.bank);
+  if(P.hpMul>1)chip(box,'🛡️ Vita torrette +'+Math.round((P.hpMul-1)*100)+'%');if(P.finMax<45)chip(box,'🎆 Mossa finale ogni '+P.finMax+'s');if(P.bank)chip(box,'💵 Bottino +'+P.bank);
 }
 function dailyCh(){const b=$('dailyCh'),q=dailyPick();if(!q||P.dch===today()){b.style.display='none';return}b.style.display='inline-block';b.textContent='🎯 Sfida del giorno: Cap. '+(q.L+1)+'-'+(q.m+1)+' · premio 200 🪙 + 2 carte';b.onclick=()=>{initAudio();$('ovStart').style.display='none';startLevel(q.L,q.m,false,true)}}
 function dailyBonus(){
