@@ -17,7 +17,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b1030;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;max-width:760px;margin:0 auto}
-#hud{display:flex;align-items:center;gap:6px;padding:6px 8px;background:linear-gradient(#7a0f24,#4d0716);border-bottom:2px solid #ffd76a;flex-wrap:wrap}
+#hud{display:flex;align-items:center;gap:5px;padding:5px 6px;background:linear-gradient(#7a0f24,#4d0716);border-bottom:2px solid #ffd76a;flex-wrap:wrap}
 .stat{background:#0006;border-radius:999px;padding:4px 10px;font-weight:700;font-size:15px;white-space:nowrap}
 .sp{flex:1}
 button{font:inherit;color:#fff;border:0;cursor:pointer}
@@ -81,6 +81,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .ov p,.card .tx{font-size:15px}.card .st,.card .mv{font-size:13.5px}.card{width:min(620px,96%)}.card canvas{width:110px;height:110px}.tiles{width:min(620px,96%)}.tile b{font-size:18px}.tile small{font-size:13px}
 #panel{font-size:15px;min-width:360px}#info{font-size:16px}
 }
+@media (max-width:520px){#hud .hb{padding:5px 5px;font-size:12px;min-width:0;border-width:1.5px}#hud{gap:3px}}
 #ovCards,#ovProg,#ovLook,#ovGuide,#ovPack{background:linear-gradient(#1d0d3d,#120726)}
 .gift{font-size:96px;background:none;border:none;display:flex;flex-direction:column;align-items:center;animation:wig .9s infinite;filter:drop-shadow(0 0 18px #ffd23b)}
 .gift small{font-size:14px;font-weight:700;color:#fff}
@@ -102,13 +103,13 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
     <span class="stat">🗺️ <span id="lvl">1</span></span>
     <span class="stat">🌊 <span id="wave">0/5</span></span>
     <span class="sp"></span>
-    <button class="hb" id="finale" title="Gran Finale">🎆 Gran Finale</button>
+    <button class="hb" id="finale" title="Gran Finale">🎆 Finale</button>
     <button class="hb" id="heroB" title="Abilità dell'eroe">🎁</button>
     <button class="hb" id="next">▶ Ondata</button>
     <button class="hb" id="auto" title="Ondate automatiche">AUTO</button>
     <button class="hb" id="speed">x1</button>
     <button class="hb" id="pause">⏸</button>
-    <button class="hb" id="zoomB" title="Zoom">🔍 x1</button>
+    <button class="hb" id="zoomB" title="Zoom">🔍</button>
     <button class="hb" id="menuB" title="Menu">☰</button>
     <button class="hb on" id="music" title="Musica">🎵</button>
     <button class="hb" id="mute">🔊</button>
@@ -126,6 +127,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <h2>Difesa di Capodanno · Lapponia</h2>
       <canvas id="hero" width="300" height="300" style="width:170px;height:170px"></canvas>
       <div id="chips" class="chips"></div>
+      <div id="daily" style="display:none;background:linear-gradient(#ffd23b,#f0a800);color:#3a1500;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px;margin:4px 0"></div>
       <button class="big" id="resume" style="display:none">▶ RIPRENDI PARTITA</button>
       <button class="big" id="play">GIOCA 🎆</button>
       <div class="tiles">
@@ -135,6 +137,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
         <button class="tile" id="mArmi"><span>🧨</span><b>Armi</b><small>Statistiche e punti forti</small></button>
         <button class="tile" id="mCatt"><span>👹</span><b>Cattivi e boss</b><small>Debolezze e mosse</small></button>
         <button class="tile" id="mLook"><span>🎅</span><b>Personaggio</b><small>Personalizza Babbo Natale</small></button>
+        <button class="tile" id="mShare"><span>📤</span><b>Sfida un amico</b><small>Condividi il tuo punteggio</small></button>
         <button class="tile" id="mHelp"><span>❓</span><b>Come si gioca</b><small>Regole in breve</small></button>
       </div>
       <div style="margin:4px 0 8px"><button class="hb" id="rMis" style="display:none">🔄 Ricomincia la missione</button> <button class="hb" id="rAll">🗑️ Ricomincia tutto da capo</button></div>
@@ -212,6 +215,7 @@ const MAPS=[
 const WPL=5,MWAVES=[3,3,4,4,4,5],NMIS=6;
 const MNAME=L=>L===0?['Primi passi (tutorial)','Punti deboli (tutorial)','Pattuglia','Assalto','Ultima difesa']:['Ricognizione','Imboscata','Pattuglia','Assalto','Ultima difesa'];
 const MODS=[{d:'Nemici più veloci del 20%, ma più fragili',sp:1.2,hp:.85},{d:'Parti con meno ✨, ma ogni nemico ne dà il 30% in più',gold:.75,rw:1.3},{d:'Missione classica'},{d:'Orda: il 40% di nemici in più, ma più deboli',cnt:1.4,hp:.8},{d:'Fortezza fragile: hai solo 10 regali',lives:10},{d:'Cinque ondate e il boss alla fine'}];
+const isBW=()=>G.endless?G.wave%5===0:(G.mis===5&&G.wave===G.wpl),wl=()=>G.endless?'∞':G.wpl,buzz=n=>{try{if(!muted&&navigator.vibrate)navigator.vibrate(n)}catch(e){}};
 const TUTMOD={d:'Tutorial guidato'},modOf=(L,m)=>L===0&&m<2?TUTMOD:MODS[m],stOf=i=>(P.st&&P.st[i])||0,starStr=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
 const misName=(L,m)=>m===5?'BOSS · '+BOSSES[L].n:MNAME(L)[m];
 const UNLOCK={pet:0,raz:0,spu:2,tes:6,off:9,gir:12,mor:18};
@@ -263,7 +267,7 @@ const towerMax=t=>Math.round((70+TT[t.type].cost*.5)*Math.pow(1.45,t.lvl-1)*P.hp
 const repCost=t=>Math.ceil(t.spent*.4*(1-t.hp/t.max));
 function hurtTower(t,d){
   if(t.dead)return;t.hp-=d;t.hitT=.15;ftext(t.x,t.y-32,'-'+Math.round(d),'#ff6b6b');uiDirty=true;S.clang();
-  if(t.hp<=0){t.dead=true;G.lost=(G.lost||0)+1;firework(t.x,t.y,true);burst(t.x,t.y,'#555555',20,150);S.crash();G.shake=.35;info('💥 '+TT[t.type].name+' distrutta!',2);if(sel===t)sel=null}
+  if(t.hp<=0){t.dead=true;buzz(80);G.lost=(G.lost||0)+1;firework(t.x,t.y,true);burst(t.x,t.y,'#555555',20,150);S.crash();G.shake=.35;info('💥 '+TT[t.type].name+' distrutta!',2);if(sel===t)sel=null}
 }
 
 /* ---------- dati ---------- */
@@ -338,7 +342,7 @@ function makeWave(d,w,L,boss){
   if(d>=2)add('ping',2+d,.45,3);
   if(d>=4)add('pupa',1+(d>>1),1.5,5);
   if(d>=6)add('zenz',2+(d>>1),1,8);
-  if(d>=8&&(w===3||w===4))add('kramp',1+(d>13?1:0),5,9);
+  if(d>=6&&w>=3&&!boss)add('kramp',1+(d>14?1:0),5,9);
   {const cn=G.mod&&G.mod.cnt;if(cn){const n0=q.length;for(let i=0;i<n0;i++)if((i*cn)%1<cn-1)q.push(Object.assign({},q[i],{at:q[i].at+.35}))}}
   if(boss)q.push({t:'gnomo',at:6,boss:L});
   return q.sort((a,b)=>a.at-b.at);
@@ -353,14 +357,14 @@ const sellVal=t=>Math.round(t.spent*.6);
 
 /* ---------- stato ---------- */
 let G;
-function startLevel(L,m){
-  if(m==null)m=L===Math.floor(P.prog/6)?P.prog%6:5;
+function startLevel(L,m,endless){
+  if(endless)m=2;if(m==null)m=L===Math.floor(P.prog/6)?P.prog%6:5;
   if(MAPI!==L)setMap(L);
   const md=modOf(L,m),lv0=md.lives||Math.max(12,P.lives);
-  G={level:L,mis:m,mod:md,wpl:MWAVES[m],gold:Math.round(startGold(L,m)*(md.gold||1))+P.bank,lives:lv0,lives0:lv0,heroCd:0,aim:false,wave:0,active:false,queue:[],wt:0,enemies:[],towers:[],shots:[],parts:[],bolts:[],texts:[],
-     over:false,won:false,paused:false,speed:G?G.speed:1,auto:G?G.auto:false,finCd:0,time:0,breakT:0,shake:0,santaCd:0,tut:L===0&&m<2&&m===P.prog?0:null};
+  G={level:L,mis:m,mod:md,endless:!!endless,wpl:endless?1e9:MWAVES[m],gold:Math.round(startGold(L,m)*(md.gold||1))+P.bank,lives:lv0,lives0:lv0,heroCd:0,aim:false,wave:0,active:false,queue:[],wt:0,enemies:[],towers:[],shots:[],parts:[],bolts:[],texts:[],
+     over:false,won:false,paused:false,speed:G?G.speed:1,auto:G?G.auto:false,finCd:0,time:0,breakT:0,shake:0,santaCd:0,tut:!endless&&L===0&&m<2&&m===P.prog?0:null};
   sel=null;build=null;hover=null;$('ovMap').style.display='none';$('ovEnd').style.display='none';
-  Z.k=1;clampZ();info('Cap. '+(L+1)+' · Missione '+(m+1)+': '+misName(L,m)+' · '+md.d,6);buildBar();ui();
+  Z.k=1;clampZ();info(endless?'♾️ Sopravvivenza · '+MAPS[L].n+': resisti più ondate che puoi! Boss ogni 5 ondate.':'Cap. '+(L+1)+' · Missione '+(m+1)+': '+misName(L,m)+' · '+md.d,6);buildBar();ui();
 }
 function bestCells(){const o=[];for(let r=1;r<14;r++)for(let c=0;c<12;c++)if(canBuild(c,r)){let sc=0;for(let d=0;d<PLEN;d+=20){const q=pathPos(d);if(Math.hypot(q.x-(c*60+30),q.y-(r*60+30))<125)sc++}o.push([sc-r*.3,c,r])}return o.sort((a,b)=>b[0]-a[0])}
 const tCell=n=>()=>{const b=bestCells()[n||0];return b?{c:b[1],r:b[2]}:null},tTower=()=>G.towers[0]?{c:G.towers[0].c,r:G.towers[0].r}:null;
@@ -473,7 +477,7 @@ let mI=0,mT=0,mBeat=0;
 function musicTick(){
   if(!AC||muted||!musicOn||AC.state!=='running'){mT=0;return}
   if(mT<AC.currentTime)mT=AC.currentTime+.05;
-  const boss=G&&G.active&&G.mis===5&&G.wave===G.wpl&&!G.over,bt=boss?.27:.34;
+  const boss=G&&G.active&&isBW()&&!G.over,bt=boss?.27:.34;
   while(mT<AC.currentTime+.25){
     const [n,d]=MEL[mI],semi=boss&&(n===4||n===9)?n-1:n,f=261.63*Math.pow(2,semi/12)*(boss?1:2),dl=mT-AC.currentTime;
     tone(f,Math.min(.5,d*bt*.95),'triangle',.05,0,dl,MUS);tone(f*2,.12,'sine',.018,0,dl,MUS);
@@ -498,7 +502,7 @@ function ftext(x,y,s,col){G.texts.push({x,y,s,col:col||'#ffd23b',life:1})}
 
 /* ---------- logica ---------- */
 function spawn(t,boss,mn){
-  if(t==='scag'&&mn==null)mn=G.level;const sg=t==='scag'?SCAG[mn]:null,b=sg?Object.assign({},ET.scag,sg.sp?{sp:sg.sp}:{},sg.armor?{armor:sg.armor}:{}):ET[t],m=hpMult(diff())*(boss==null&&G.mod&&G.mod.hp||1),hp=b.hp*m*(boss!=null?1+boss*.3:1);
+  if(t==='scag'&&mn==null)mn=G.level;const sg=t==='scag'?SCAG[mn]:null,b=sg?Object.assign({},ET.scag,sg.sp?{sp:sg.sp}:{},sg.armor?{armor:sg.armor}:{}):ET[t],m=hpMult(diff())*(boss==null&&G.mod&&G.mod.hp||1)*(1+.03*Math.min(G.level,5)),hp=b.hp*m*(boss!=null?1+boss*.36:1);
   G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06)*(boss==null&&G.mod&&G.mod.sp||1),slow:0,r:b.r,armor:(b.armor||0)*(1+diff()*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mn:mn,wt:0,mv:0,ab:6,at:1.5});if(boss!=null)S.bossIn();
 }
 function hurt(e,dmg,pierce,src){
@@ -523,8 +527,8 @@ function splash(x,y,r,dmg,slow,src){
 }
 function startWave(){
   if(G.active||G.over)return;
-  G.wave++;G.queue=makeWave(diff(),G.wave,G.level,G.mis===5&&G.wave===G.wpl);G.wt=0;G.active=true;G.breakT=0;
-  const B=BOSSES[G.level],bw=G.mis===5&&G.wave===G.wpl;info(bw?'⚠️ BOSS: '+B.n+'! Debole: '+EL[BEL[G.level][0]].i+' '+EL[BEL[G.level][0]].n+' · Resiste: '+EL[BEL[G.level][1]].i+' '+EL[BEL[G.level][1]].n:'Ondata '+G.wave+' di '+G.wpl,bw?7:2.2);S.wave(bw);ui();
+  G.wave++;G.queue=makeWave(diff(),G.wave,G.level,isBW());G.wt=0;G.active=true;G.breakT=0;
+  const B=BOSSES[G.level],bw=isBW();info(bw?'⚠️ BOSS: '+B.n+'! Debole: '+EL[BEL[G.level][0]].i+' '+EL[BEL[G.level][0]].n+' · Resiste: '+EL[BEL[G.level][1]].i+' '+EL[BEL[G.level][1]].n:'Ondata '+G.wave+(G.endless?'':' di '+G.wpl),bw?7:2.2);S.wave(bw);ui();
 }
 function endWave(){
   G.active=false;
@@ -548,7 +552,7 @@ function heroCast(x,y){
 function heroBtn(){if(G.over)return;initAudio();if(G.heroCd>0){S.err();return}if(heroK()==='mamma'){heroCast(0,0);return}G.aim=!G.aim;info(G.aim?'🎁 Tocca il punto della mappa dove far piovere i regali':'',G.aim?5:0);ui()}
 function finale(){
   if(G.finCd>0||G.over||!G.enemies.length)return;
-  G.finCd=P.finMax;const dmg=90+diff()*28;G.shake=.5;S.finale();
+  buzz([40,30,40]);G.finCd=P.finMax;const dmg=90+diff()*28;G.shake=.5;S.finale();
   for(const e of G.enemies){if(e.d>0){firework(e.x,e.y,true);hurt(e,dmg,true)}}
   for(let i=0;i<14;i++)firework(rnd(40,680),rnd(60,820),true);
   ui();
@@ -1170,10 +1174,10 @@ function info(s,d){$('info').textContent=s;$('info').style.display=s?'block':'no
 function towerAt(c,r){return G.towers.find(t=>t.c===c&&t.r===r)}
 function canBuild(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!blocked[r][c]&&!towerAt(c,r)}
 function ui(){
-  uiDirty=false;$('lives').textContent=G.lives;$('gold').textContent=G.gold;$('wave').textContent=G.wave+'/'+G.wpl;$('lvl').textContent=(G.level+1)+'-'+(G.mis+1);
+  uiDirty=false;$('lives').textContent=G.lives;$('gold').textContent=G.gold;$('wave').textContent=G.wave+'/'+wl();$('lvl').textContent=G.endless?(G.level+1)+'-♾️':(G.level+1)+'-'+(G.mis+1);
   $('next').disabled=G.active;$('next').style.opacity=G.active?.4:1;$('next').classList.toggle('pulse',!G.active&&!G.over);
-  {const hb=$('heroB'),mk=heroK()==='mamma';hb.disabled=G.heroCd>0;hb.classList.toggle('on',!!G.aim);hb.textContent=G.heroCd>0?(mk?'💋 ':'🎁 ')+Math.ceil(G.heroCd)+'s':mk?'💋 Bacio gelido':'🎁 Pioggia regali'}
-  $('finale').disabled=G.finCd>0;$('finale').textContent=G.finCd>0?'🎆 '+Math.ceil(G.finCd)+'s':'🎆 Gran Finale';
+  {const hb=$('heroB'),mk=heroK()==='mamma';hb.disabled=G.heroCd>0;hb.classList.toggle('on',!!G.aim);hb.textContent=G.heroCd>0?(mk?'💋 ':'🎁 ')+Math.ceil(G.heroCd)+'s':mk?'💋 Bacio':'🎁 Regali'}
+  $('finale').disabled=G.finCd>0;$('finale').textContent=G.finCd>0?'🎆 '+Math.ceil(G.finCd)+'s':'🎆 Finale';
   $('auto').classList.toggle('on',G.auto);$('speed').textContent='x'+G.speed;$('pause').textContent=G.paused?'▶':'⏸';
   document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.classList.toggle('sel',build===k);b.classList.toggle('no',G.gold<TT[k].cost)});
   const p=$('panel');
@@ -1194,7 +1198,8 @@ function buildBar(){
 function showEnd(win,final){
   $('ovEnd').style.display='flex';$('et').textContent=win?(final?'VITTORIA! 🎆':'MAPPA SUPERATA!'):'FORTEZZA INVASA!';
   $('ep').textContent=win?(final?(P.honor>=4?'Finale «Capodanno in Famiglia»: Mamma Natale è salva, la Stella brilla e gli gnomi pentiti fanno festa con voi.':'Finale «La fuga in gommone»: Mamma Natale è salva e la Stella brilla, ma gli gnomi sono scappati giurando vendetta…'):(G.mis===5?'Hai battuto di nuovo '+BOSSES[G.level].n+' in '+MAPS[G.level].n+'.':'Hai rigiocato la missione '+(G.mis+1)+' del capitolo '+(G.level+1)+'.')):'I cattivi si sono imbucati alla festa all\'ondata '+G.wave+' di '+MAPS[G.level].n+'. Babbo Natale conta su di te: riprova!';
-  if(!win){const cc=15*G.wave;P.coins=(P.coins||0)+cc;saveP();$('ep').textContent+=' Premio di consolazione: +'+cc+' 🪙.'}
+  if(!win&&G.endless){const w=Math.max(0,G.wave-1),cc=w*14;if(!P.rec)P.rec={};const old=P.rec[G.level]||0,nr=w>old;if(nr)P.rec[G.level]=w;P.coins=(P.coins||0)+cc;saveP();$('et').textContent=nr?'NUOVO RECORD! 🏆':'FINE DELLA CORSA';$('ep').textContent='Sopravvivenza in '+MAPS[G.level].n+': hai superato '+w+' ondate'+(nr?' (prima '+old+')':' · record '+old)+'. Premio: +'+cc+' 🪙.'}
+  else if(!win){const cc=15*G.wave;P.coins=(P.coins||0)+cc;saveP();$('ep').textContent+=' Premio di consolazione: +'+cc+' 🪙.'}
   if(!win)S.lose();else if(final){lastK.jingle=0;S.jingle()}
   $('again').textContent=win?'Rigioca':'Riprova';$('cont').style.display='inline-block';$('cont').textContent='🗺️ Mappe';ui();
 }
@@ -1211,12 +1216,13 @@ function openMaps(msg){
     const row=document.createElement('div');row.style.marginTop='6px';
     for(let m=0;m<6;m++){const idx=i*6+m,ok=idx<=P.prog,dn=idx<P.prog,q=document.createElement('button');q.className='opt'+(ok&&!dn?' on':'');q.style.minWidth='40px';q.textContent=(m===5?'👑':m+1)+(dn?' '+'⭐'.repeat(stOf(idx)):'');q.title=misName(i,m);
       if(!ok){q.disabled=true;q.style.opacity=.4}else q.onclick=()=>{initAudio();startLevel(i,m)};row.append(q)}
+    if(md>=6){const e=document.createElement('button');e.className='opt';e.style.marginTop='6px';e.textContent='♾️ Sopravvivenza'+((P.rec&&P.rec[i])?' · record '+P.rec[i]+' ondate':'');e.onclick=()=>{initAudio();startLevel(i,2,true)};row.append(document.createElement('br'),e)}
     r.append(row);if(open&&md<6){const t=document.createElement('div');t.className='tx';t.textContent='Prossima: missione '+(md+1)+' · '+misName(i,md)+' · '+modOf(i,md).d+' · '+MWAVES[md]+' ondate';r.append(t)}
     d.append(c,r);box.append(d)});
   $('ovMap').scrollTop=0;if(cur)cur.scrollIntoView({block:'center'});
 }
 const Z={k:1,x:0,y:0};
-function clampZ(){Z.k=Math.max(1,Math.min(2.6,Z.k));Z.x=Math.max(0,Math.min(W-W/Z.k,Z.x));Z.y=Math.max(0,Math.min(H-H/Z.k,Z.y));const b=$('zoomB');if(b){b.textContent='🔍 x'+(Math.round(Z.k*10)/10);b.classList.toggle('on',Z.k>1.01)}}
+function clampZ(){Z.k=Math.max(1,Math.min(2.6,Z.k));Z.x=Math.max(0,Math.min(W-W/Z.k,Z.x));Z.y=Math.max(0,Math.min(H-H/Z.k,Z.y));const b=$('zoomB');if(b){b.textContent=Z.k>1.01?'🔍x'+(Math.round(Z.k*10)/10):'🔍';b.classList.toggle('on',Z.k>1.01)}}
 function lp(ev){const r=cv.getBoundingClientRect();return{x:(ev.clientX-r.left)/r.width*W,y:(ev.clientY-r.top)/r.height*H}}
 function wp(ev){const q=lp(ev);return{x:Z.x+q.x/Z.k,y:Z.y+q.y/Z.k}}
 function zoomAt(q,k){const wx=Z.x+q.x/Z.k,wy=Z.y+q.y/Z.k;Z.k=k;clampZ();Z.x=wx-q.x/Z.k;Z.y=wy-q.y/Z.k;clampZ()}
@@ -1283,11 +1289,21 @@ function bonusChips(box){
   if(P.dmgMul>1)chip(box,'💥 Danno +'+Math.round((P.dmgMul-1)*100)+'%');if(P.rngMul>1)chip(box,'🎯 Gittata +'+Math.round((P.rngMul-1)*100)+'%');
   if(P.hpMul>1)chip(box,'🛡️ Vita torrette +'+Math.round((P.hpMul-1)*100)+'%');if(P.finMax<45)chip(box,'🎆 Gran Finale ogni '+P.finMax+'s');if(P.bank)chip(box,'✨ Bottino +'+P.bank);
 }
+function dailyBonus(){
+  if(!P.intro)return;const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(P.day===day)return;
+  const y=new Date(d.getTime()-864e5),yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();P.streak=P.day===yd?(P.streak||0)+1:1;P.day=day;
+  const c=Math.min(250,50+(P.streak-1)*30);P.coins=(P.coins||0)+c;let ex='';if(P.streak%7===0){const k=pick(TK.filter(isUnl));P.cards[k]=(P.cards[k]||0)+2;ex=' + 2 carte '+TT[k].name}saveP();
+  const el=$('daily');el.style.display='block';el.textContent='🎁 Bonus giornaliero: +'+c+' 🪙'+ex+' · giorno '+P.streak+' di fila'+(P.streak%7?' (al 7° giorno: carte in regalo)':'');
+}
+function shareGame(){const stars=Object.values(P.st||{}).reduce((a,b)=>a+b,0),txt='Su Sexy Island ho completato '+P.prog+'/42 missioni con '+stars+' ⭐ difendendo la fortezza di Babbo Natale a colpi di botti. Riesci a battermi?',url=/^https?:/.test(location.href)?location.href:'';
+  const fb=()=>{try{navigator.clipboard.writeText(txt+(url?' '+url:'')).then(()=>info('📋 Testo copiato: incollalo dove vuoi!',3),()=>info(txt,6))}catch(e){info(txt,6)}};
+  try{if(navigator.share)navigator.share(url?{title:'Sexy Island',text:txt,url}:{title:'Sexy Island',text:txt}).catch(()=>{});else fb()}catch(e){fb()}}
 function openMenu(){
+  dailyBonus();
   {const up=['santa','mamma',...TK].filter(k=>clv(k)<CMAX&&(P.cards[k]||0)>=CNEED[clv(k)-1]&&P.coins>=CCOST[clv(k)-1]&&(HEROES[k]?heroOk(k):isUnl(k))).length;$('cardsSub').textContent=up?'⬆ '+up+(up===1?' potenziamento pronto!':' potenziamenti pronti!'):'Fai salire di livello eroi e armi'}
   for(const id of['ovMap','ovProg','ovLook','ovGuide','ovEnd','ovCards'])$(id).style.display='none';$('ovStart').style.display='flex';$('ovStart').scrollTop=0;
   allArm=false;$('rAll').textContent='🗑️ Ricomincia tutto da capo';$('rMis').style.display=G&&(G.wave>0||G.towers.length)?'inline-block':'none';$('rMis').textContent='🔄 Ricomincia la missione '+(G.level+1)+'-'+(G.mis+1);
-  const inGame=G&&G.wave>0&&!G.over;$('resume').style.display=inGame?'inline-block':'none';$('resume').textContent='▶ RIPRENDI · Cap. '+(G.level+1)+'-'+(G.mis+1)+', ondata '+G.wave+'/'+G.wpl;
+  const inGame=G&&G.wave>0&&!G.over;$('resume').style.display=inGame?'inline-block':'none';$('resume').textContent='▶ RIPRENDI · Cap. '+(G.level+1)+'-'+(G.mis+1)+', ondata '+G.wave+'/'+wl();
   $('play').textContent=P.cleared>=7?'RIGIOCA 🎆':P.intro?'CONTINUA · Cap. '+(P.cleared+1)+' Missione '+(P.prog%6+1)+' 🎆':'GIOCA 🎆';
   const c=$('chips');c.innerHTML='';bonusChips(c);
 }
@@ -1311,7 +1327,7 @@ function openLook(){
 }
 $('menuB').onclick=()=>openMenu();$('resume').onclick=()=>{$('ovStart').style.display='none'};
 $('mMaps').onclick=()=>{if(!P.intro){$('play').click();return}openMaps()};$('mapBack').onclick=()=>openMenu();
-$('mCards').onclick=()=>openCards();$('mProg').onclick=()=>openProg();$('mArmi').onclick=()=>openGuide('armi');$('mCatt').onclick=()=>openGuide('cattivi');$('mLook').onclick=()=>openLook();
+$('mCards').onclick=()=>openCards();$('mShare').onclick=shareGame;$('mProg').onclick=()=>openProg();$('mArmi').onclick=()=>openGuide('armi');$('mCatt').onclick=()=>openGuide('cattivi');$('mLook').onclick=()=>openLook();
 $('mHelp').onclick=()=>{const h=$('helpTx');h.style.display=h.style.display==='none'?'block':'none';h.textContent='1) Scegli un\'arma in basso e tocca la neve per piazzarla. 2) Premi ▶ Ondata. 3) Tocca una torretta per potenziarla, ripararla o venderla. 4) Ogni mappa ha 5 ondate: alla quinta arriva il boss, che può distruggerti le torrette. 5) Ogni nemico ha armi che lo distruggono e armi a cui resiste: guardale in Armi e Cattivi. 6) Il Gran Finale colpisce tutti i nemici. 7) Batti il boss per sbloccare la mappa successiva e proseguire la storia.'};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).style.display='none';openMenu()});
 $('gClose').onclick=()=>{$('ovGuide').style.display='none'};
@@ -1327,12 +1343,12 @@ $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if
 $('music').onclick=()=>{musicOn=!musicOn;$('music').classList.toggle('on',musicOn);if(MUS)MUS.gain.value=musicOn?.7:0};
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button')){initAudio();S.click()}},true);
 $('play').onclick=()=>{initAudio();$('ovStart').style.display='none';if(!P.intro)showStory(INTRO,()=>{P.intro=1;saveP();openMaps('Ogni capitolo ha 6 missioni: l\'ultima è il boss. Si parte dal tutorial!')},'intro');else openMaps()};
-function wipeAll(){P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:0,stats:{},ch:{},look:P.look,coins:0,cards:{},clv:{},hero:'santa',prog:0,st:{}};saveP();buildBar();startLevel(0,0);openMenu();info('Progressi azzerati: si riparte dal capitolo 1.',4)}
+function wipeAll(){P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:0,stats:{},ch:{},look:P.look,coins:0,cards:{},clv:{},hero:'santa',prog:0,st:{},rec:{},day:P.day,streak:P.streak};saveP();buildBar();startLevel(0,0);openMenu();info('Progressi azzerati: si riparte dal capitolo 1.',4)}
 let allArm=false;
 $('resetP').onclick=()=>{if(!resetArm){resetArm=true;$('resetP').textContent='Sicuro? Perdi tutto: tocca di nuovo';return}wipeAll()};
 $('rAll').onclick=()=>{if(!allArm){allArm=true;$('rAll').textContent='⚠️ Sicuro? Perdi capitoli, carte e monete: tocca di nuovo';return}wipeAll()};
-$('rMis').onclick=()=>{initAudio();$('ovStart').style.display='none';startLevel(G.level,G.mis)};
-$('again').onclick=()=>startLevel(G.level,G.mis);
+$('rMis').onclick=()=>{initAudio();$('ovStart').style.display='none';startLevel(G.level,G.mis,G.endless)};
+$('again').onclick=()=>startLevel(G.level,G.mis,G.endless);
 $('cont').onclick=()=>openMaps();
 
 function resize(){
@@ -1365,7 +1381,7 @@ function start(d){
 }
 window.claude?.hot?.snapshot?.(()=>({P}));
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-window.__td={drawSanta,drawEnemy,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
+window.__td={drawSanta,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 </script>
 </body>
