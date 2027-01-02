@@ -110,12 +110,12 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"14:10",
+  aggiornato:"14:20",
   fase:2,
-  nota:"Nuovo giro: bilanciamento delle statistiche. L'allenatore ha consegnato i comandi; gli specialisti lavorano su colpo critico, boss, soldi in partita e scritte, ognuno su una copia del gioco. Il supervisore aspetta i rapporti. Le modifiche al gioco vero le applica Chicco dopo averle ricontrollate.",
+  nota:"Nuovo giro: bilanciamento delle statistiche. De Rossi, l'allenatore, ha consegnato i comandi e gira tra le scrivanie; gli specialisti lavorano su colpo critico, boss, soldi in partita e scritte, ognuno su una copia del gioco. Il supervisore aspetta i rapporti. Le modifiche al gioco vero le applica Chicco dopo averle ricontrollate.",
   agenti:[
-    {id:"allenatore",nome:"L'allenatore",ruolo:"motiva e prepara",reparto:"guida",stato:"finito",
-     ora:"Ha finito: ha studiato il colpo critico e consegnato gli otto comandi.",
+    {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva e controlla",reparto:"guida",stato:"lavoro",
+     ora:"Ha consegnato i comandi e adesso gira tra le scrivanie: chiede a ognuno come va e ascolta la risposta.",
      rapporto:"Mappa del codice del critico, dei nemici e dei boss, più un comando su misura per ognuno degli otto.",consegna:"Otto comandi su misura."},
     {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"lavoro",
      ora:"Conta migliaia di colpi per verificare che probabilità e danno critico siano quelli della formula, contro ogni tipo di nemico.",
@@ -123,10 +123,10 @@ const SQUADRA={
     {id:"collaudatore2",nome:"Collaudatore 2",ruolo:"critico e difficoltà",reparto:"collaudo",stato:"lavoro",
      ora:"Gioca le stesse partite con e senza critico nei capitoli 5-7 per misurare quanto è cambiata la difficoltà.",
      rapporto:"",consegna:""},
-    {id:"analista1",nome:"Analista 1",ruolo:"statistiche delle armi",reparto:"dinamiche",stato:"lavoro",
+    {id:"analista1",nome:"Franchino",ruolo:"analista: statistiche delle armi",reparto:"dinamiche",stato:"lavoro",
      ora:"Calcola danno per dollaro delle 30 armi con e senza critico e prepara la tabella finale di probabilità e danno critico.",
      rapporto:"",consegna:""},
-    {id:"analista2",nome:"Analista 2",ruolo:"nemici e boss",reparto:"dinamiche",stato:"lavoro",
+    {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"lavoro",
      ora:"Assegna resistenza e difesa dal critico a nemici, scagnozzi e boss secondo il capitolo, con una peculiarità per ogni boss e il finale più forte.",
      rapporto:"",consegna:""},
     {id:"analista3",nome:"Analista 3",ruolo:"soldi in partita",reparto:"dinamiche",ospite:true,stato:"lavoro",
@@ -291,7 +291,7 @@ function disegnaSfondo(g){
   /* lavagna con l'organigramma */
   box(g,484,22,184,60,3,"#f9faf7",INK,1.8);box(g,484,78,184,5,2,"#c9ccc6",INK,1.1);
   const caso2=(x,y,w,t,c)=>{box(g,x,y,w,11,2,c||"#fff",INK,1);testo(g,t,x+w/2,y+6,5.6,"#25332c")};
-  caso2(490,45,18,"TU","#ffe7a8");caso2(514,45,30,"CHICCO","#bfe5dc");caso2(550,45,24,"ALLEN.","#f4e9c1");caso2(634,45,28,"SUPERV.","#f4e9c1");
+  caso2(490,45,18,"TU","#ffe7a8");caso2(514,45,30,"CHICCO","#bfe5dc");caso2(550,45,24,"DE ROSSI","#f4e9c1");caso2(634,45,28,"SUPERV.","#f4e9c1");
   [[508,514],[544,550],[574,580],[626,634]].forEach(p=>lin(g,p[0],50.5,p[1],50.5,INK,1));
   ["collaudo","dinamiche","grafica","ricerca"].forEach((k,i)=>{for(let j=0;j<2;j++)box(g,581+i*11.5,39+j*13,10,10,2,REPARTI[k].col,INK,1)});
   testo(g,"SQUADRA G1",576,31,6,"#6a7a72");lin(g,492,70,560,70,"#c9575a",1.2);lin(g,492,74,540,74,"#5d7a96",1.2);
@@ -403,6 +403,7 @@ function sedia(g,x,Y0){ell(g,x,Y0+61,13,4.2,"rgba(40,30,15,.2)");lin(g,x,Y0+55,x
 function disegnaAgente(g,o,t){
   const x=o.cx,Y=o.Y0,s=o.d.stato,c=o.c;
   sedia(g,x,Y);
+  if(o.d.id==="allenatore"){box(g,x-11.5,Y+31,23,25,6,c,INK,1.5);lin(g,x-7,Y+34.5,x+7,Y+34.5,"rgba(255,255,255,.45)",1.4);return}
   if(s==="lavoro"){
     const bob=Math.sin(t*3.1+o.fase)*.7,sg=Math.sin(t*.45+o.fase*2)>.93?1.6:0;
     const l1=Math.sin(t*19+o.fase)>0?1.4:0,l2=Math.sin(t*23+o.fase*2)>0?1.4:0;
@@ -494,19 +495,21 @@ function disegnaPoltrona(g){
   box(g,x-14,y-10,28,30,8,"#7a4b32",INK,1.6);cer(g,x-5,y,1.2,"#4d2e1e",false);cer(g,x+5,y,1.2,"#4d2e1e",false);cer(g,x,y+8,1.2,"#4d2e1e",false);
   box(g,x-12,y+14,24,14,5,"#94603f",INK,1.5);box(g,x-17,y+8,6,20,3,"#7a4b32",INK,1.4);box(g,x+11,y+8,6,20,3,"#7a4b32",INK,1.4);
 }
-function disegnaBoss(g,x,y,dir,passo){
-  const a=Math.sin(passo*9),su=Math.abs(a)*1.2*(mov?1:0),g1=mov?a*3:0;
-  g.beginPath();g.ellipse(x,y+1,11,4.2,0,0,6.2832);g.fillStyle="rgba(40,30,15,.22)";g.fill();g.strokeStyle="#ffd166";g.lineWidth=1.8;g.stroke();
+function disegnaBoss(g,x,y,dir,passo,st){
+  const M=st?st.mov:mov,GI=st?st.giacca:"#2f456b",PE=st?st.pelle:"#e6b58c",CA=st?st.capelli:"#2b2320",AN=st?st.anello:"#ffd166";
+  const a=Math.sin(passo*9),su=Math.abs(a)*1.2*(M?1:0),g1=M?a*3:0;
+  g.beginPath();g.ellipse(x,y+1,11,4.2,0,0,6.2832);g.fillStyle="rgba(40,30,15,.22)";g.fill();g.strokeStyle=AN;g.lineWidth=1.8;g.stroke();
   const lat=dir===1||dir===3;
   box(g,x-5.5+(lat?g1*.6:0),y-9+(lat?0:Math.max(0,g1)*.5),4.6,9-(lat?0:Math.max(0,g1)*.5),1.8,"#27303d",INK,1.1);
   box(g,x+.9-(lat?g1*.6:0),y-9+(lat?0:Math.max(0,-g1)*.5),4.6,9-(lat?0:Math.max(0,-g1)*.5),1.8,"#27303d",INK,1.1);
   const by=y-23-su;
-  if(!lat){lin(g,x-8.5,by+4,x-9.5,by+11+g1*.5,INK,5.6);lin(g,x-8.5,by+4,x-9.5,by+11+g1*.5,"#2f456b",3.4);cer(g,x-9.5,by+12.5+g1*.5,2.2,"#e6b58c",INK,1);
-    lin(g,x+8.5,by+4,x+9.5,by+11-g1*.5,INK,5.6);lin(g,x+8.5,by+4,x+9.5,by+11-g1*.5,"#2f456b",3.4);cer(g,x+9.5,by+12.5-g1*.5,2.2,"#e6b58c",INK,1)}
-  box(g,x-8,by,16,16,5,"#2f456b",INK,1.5);
-  if(dir===0){g.beginPath();g.moveTo(x-3.5,by+.8);g.lineTo(x,by+6);g.lineTo(x+3.5,by+.8);g.closePath();g.fillStyle="#f6f3ea";g.fill();g.beginPath();g.moveTo(x-1.5,by+2);g.lineTo(x+1.5,by+2);g.lineTo(x+1,by+10);g.lineTo(x,by+11.5);g.lineTo(x-1,by+10);g.closePath();g.fillStyle="#e3b23c";g.fill();g.strokeStyle=INK;g.lineWidth=.8;g.stroke()}
-  if(lat){const d=dir===1?1:-1;lin(g,x,by+4,x+d*g1*1.2,by+12,INK,5.6);lin(g,x,by+4,x+d*g1*1.2,by+12,"#2f456b",3.4);cer(g,x+d*g1*1.3,by+13.4,2.2,"#e6b58c",INK,1)}
-  const hy=by-6.5,o={pelle:"#e6b58c",capelli:"#2b2320",stile:0,c:"#f4e9c1"};
+  if(!lat){lin(g,x-8.5,by+4,x-9.5,by+11+g1*.5,INK,5.6);lin(g,x-8.5,by+4,x-9.5,by+11+g1*.5,GI,3.4);cer(g,x-9.5,by+12.5+g1*.5,2.2,PE,INK,1);
+    lin(g,x+8.5,by+4,x+9.5,by+11-g1*.5,INK,5.6);lin(g,x+8.5,by+4,x+9.5,by+11-g1*.5,GI,3.4);cer(g,x+9.5,by+12.5-g1*.5,2.2,PE,INK,1)}
+  box(g,x-8,by,16,16,5,GI,INK,1.5);
+  if(dir===0&&st){lin(g,x-3,by+1,x,by+5,"#f4f1e6",1.2);lin(g,x+3,by+1,x,by+5,"#f4f1e6",1.2);cer(g,x,by+7,2.6,"#f4f1e6",INK,1)}
+  if(dir===0&&!st){g.beginPath();g.moveTo(x-3.5,by+.8);g.lineTo(x,by+6);g.lineTo(x+3.5,by+.8);g.closePath();g.fillStyle="#f6f3ea";g.fill();g.beginPath();g.moveTo(x-1.5,by+2);g.lineTo(x+1.5,by+2);g.lineTo(x+1,by+10);g.lineTo(x,by+11.5);g.lineTo(x-1,by+10);g.closePath();g.fillStyle="#e3b23c";g.fill();g.strokeStyle=INK;g.lineWidth=.8;g.stroke()}
+  if(lat){const d=dir===1?1:-1;lin(g,x,by+4,x+d*g1*1.2,by+12,INK,5.6);lin(g,x,by+4,x+d*g1*1.2,by+12,GI,3.4);cer(g,x+d*g1*1.3,by+13.4,2.2,PE,INK,1)}
+  const hy=by-6.5,o={pelle:PE,capelli:CA,stile:0,c:"#f4e9c1"};
   if(dir===2)testaDietro(g,x,hy,o);
   else if(dir===0)testaDavanti(g,x,hy,o,"aperti");
   else{const d=dir===1?1:-1;cer(g,x-d*7,hy+1,2,o.pelle,INK,1);cer(g,x,hy,7.6,o.pelle,INK,1.4);
@@ -644,6 +647,32 @@ dinamici.push({y:190,x:176,f:g=>disegnaPoltrona(g)});
 [0,1,2].forEach(i=>dinamici.push({y:203,x:CHX[i],f:(g,t)=>schermoChicco(g,i,t,chicco.i===i&&chicco.da===chicco.a)}));
 const voceChicco={y:252,x:640,f:(g,t)=>disegnaChicco(g,chicco.x,t,distPunto(punti[punti.length-2])<2.1)};
 const voceBoss={y:0,x:0,f:g=>disegnaBoss(g,boss.x,boss.y,boss.dir,boss.passo)};
+/* l'allenatore fa il giro delle scrivanie: chiede, ascolta la risposta, passa al prossimo */
+const coachO=agenti.find(o=>o.d.id==="allenatore");
+const DOMANDE=["Come procede?","Fammi vedere a che punto sei.","Tutto sotto controllo?","Dai che ci siamo: novità?","Hai bisogno di qualcosa?","Occhio ai dettagli: com'è?","Mi dai un aggiornamento?","Stai verificando tutto due volte?"];
+const RISPOSTE={lavoro:["Ci sto lavorando, mister.","Sto finendo le misure.","A buon punto, mister.","Ancora un giro di prove.","Quasi fatto, ricontrollo."],attesa:["Pronto, aspetto i rapporti.","Appena arrivano, parto."],finito:["Consegnato, mister!","Fatto e verificato."],bloccato:["Sono fermo, mi serve una mano.","C'è un intoppo, mister."]};
+const LODI={lavoro:["Bene così, avanti!","Ottimo ritmo.","Bravo, non mollare.","Perfetto, continua."],attesa:["Tieniti pronto.","Bene, resta carico."],finito:["Grande lavoro!","Bravissimo."],bloccato:["Ci penso io, lo dico a Chicco.","Tranquillo, lo risolviamo."]};
+const coach=coachO?{x:(coachO.col+1.5)*T,y:(coachO.riga+2.5)*T,dir:0,passo:0,mov:false,via:null,k:0,pausa:1.5,dice:null,fino:0,fase:0,verso:null,giro:agenti.filter(o=>o!==coachO),st:{mov:false,giacca:"#c9575a",pelle:coachO.pelle,capelli:coachO.capelli,anello:"#6fe3a1"}}:null;
+window.coach=coach;
+function giraCoach(dt){const c=coach;if(!c||ridotto)return;
+  if(c.fase>0){c.mov=false;c.pausa-=dt;if(c.pausa>0)return;const o=c.verso,st=STATI[o.d.stato]?o.d.stato:"attesa";
+    if(c.fase===1){c.fase=2;c.pausa=2.5;const r=RISPOSTE[st];fumetto={o,inizio:tempo,fine:tempo+2.4,t:r[(c.k+o.i)%r.length]};prossimoFumetto=tempo+6;return}
+    if(c.fase===2){c.fase=3;c.pausa=1.9;const l=LODI[st];c.dice=l[(c.k*2+o.i)%l.length];c.fino=tempo+1.8;return}
+    c.fase=0;c.pausa=.01}
+  if(c.pausa>0){c.pausa-=dt;c.mov=false;if(c.pausa>0)return;
+    for(let n=0;n<c.giro.length&&!c.via;n++){const o=c.giro[c.k%c.giro.length];c.k++;let p=trova(Math.floor(c.x/T),Math.floor(c.y/T),o.col+2,o.riga+1),lato=3;if(!p||!p.length){p=trova(Math.floor(c.x/T),Math.floor(c.y/T),o.col,o.riga+1);lato=1}if(p&&p.length){c.via=p;c.verso=o;c.lato=lato}}
+    if(!c.via){c.pausa=3;return}}
+  c.mov=true;let resto=78*dt;
+  while(resto>0&&c.via&&c.via.length){const q=c.via[0],dx=q[0]-c.x,dy=q[1]-c.y,d=Math.hypot(dx,dy);
+    if(d<=resto){c.x=q[0];c.y=q[1];resto-=d;c.via.shift()}else{c.x+=dx/d*resto;c.y+=dy/d*resto;resto=0;c.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?0:2)}}
+  c.passo+=dt;
+  if(c.via&&!c.via.length){c.via=null;c.mov=false;c.dir=c.lato;c.fase=1;c.pausa=2.3;c.dice=DOMANDE[(c.k*3+1)%DOMANDE.length];c.fino=tempo+2.2}}
+const voceCoach={y:0,x:0,f:g=>{const c=coach;c.st.mov=c.mov;disegnaBoss(g,c.x,c.y,c.dir,c.passo,c.st);
+  g.font='600 7.5px "IBM Plex Mono",monospace';const nw=g.measureText("De Rossi").width+10;box(g,c.x-nw/2,c.y+6,nw,12,6,"#25332c",false);testo(g,"De Rossi",c.x,c.y+12.5,7.5,"#eef3ea");
+  if(c.dice&&tempo<c.fino){g.font='600 8.5px "IBM Plex Mono",monospace';const w=g.measureText(c.dice).width+14,h=17,bx=c.x-w/2,by=c.y-62;
+    g.beginPath();g.moveTo(c.x-4,by+h-1);g.lineTo(c.x,by+h+6);g.lineTo(c.x+4,by+h-1);g.closePath();g.fillStyle="#fff3d6";g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
+    box(g,bx,by,w,h,7,"#fff3d6",INK,1.3);g.fillStyle="#fff3d6";g.fillRect(c.x-3.2,by+h-2.2,6.4,2.4);testo(g,c.dice,c.x,by+h/2+.5,8.5,"#25332c")}}};
+if(coach)dinamici.push(voceCoach);
 dinamici.push(voceChicco,voceBoss);
 
 function disegna(){
@@ -654,7 +683,7 @@ function disegna(){
   const y0=cam.y-50,y1=cam.y+vh/zoom+70,x0=cam.x-60,x1=cam.x+vw/zoom+60;
   if(attivo&&attivo.tipo==="agente"){const o=attivo.o;ctx.setLineDash([4,3]);ctx.beginPath();ctx.ellipse(o.cx,o.Y0+60,19,7,0,0,6.2832);ctx.strokeStyle="#25332c";ctx.lineWidth=1.6;ctx.stroke();ctx.setLineDash([])}
   if(meta&&percorso){const k=ridotto?0:(tempo*1.6)%1;ctx.globalAlpha=.8-k*.5;ctx.beginPath();ctx.ellipse(meta[0],meta[1],6+k*5,2.6+k*2,0,0,6.2832);ctx.strokeStyle="#25332c";ctx.lineWidth=1.8;ctx.stroke();ctx.globalAlpha=1}
-  voceBoss.y=boss.y;voceBoss.x=boss.x;voceChicco.x=chicco.x;
+  voceBoss.y=boss.y;voceBoss.x=boss.x;voceChicco.x=chicco.x;if(coach){voceCoach.y=coach.y;voceCoach.x=coach.x}
   dinamici.sort((a,b)=>a.y-b.y);
   for(const d of dinamici)if(d.y>y0&&d.y<y1&&d.x>x0&&d.x<x1)d.f(ctx,t);
   /* vapore del caffè */
@@ -677,7 +706,7 @@ function giro(ora){
   requestAnimationFrame(giro);
   if(!ultimo){ultimo=ora;return}
   const grezzo=ora-ultimo,dt=Math.min(.1,grezzo/1000);ultimo=ora;tempo+=dt;
-  const a=performance.now();aggiorna(dt);disegna();const b=performance.now()-a;
+  const a=performance.now();aggiorna(dt);giraCoach(dt);disegna();const b=performance.now()-a;
   perf.n++;perf.disegno+=(b-perf.disegno)/Math.min(perf.n,120);perf.intervallo+=(grezzo-perf.intervallo)/Math.min(perf.n,120);
 }
 
