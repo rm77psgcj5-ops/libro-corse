@@ -110,9 +110,9 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"17:30",
+  aggiornato:"17:50",
   fase:2,
-  nota:"Ordini nuovi del capo: gioco più difficile e cattivi con abilità (Svelti, Incendiari, Velenosi, Elettrici) che arrivano andando avanti. Chicco le ha scritte nel gioco e le sta misurando; il Fancazzista ha consegnato la taratura dei boss. Le grafiche aspettano la scelta dello stile.",
+  nota:"Spompilova è stata promossa responsabile di grafica e design e ha assunto tre grafici: obiettivo, uno stile a vignette da fumetto in tema con la storia (rapine, gioielli), senza cuciture, uguale in tutto il gioco. Intanto Chicco ha messo nel gioco le famiglie dei cattivi, la taratura dei boss del Fancazzista e la conferma sul tasto Vendi.",
   agenti:[
     {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva e controlla",reparto:"guida",stato:"lavoro",
      ora:"Ha consegnato i comandi e adesso gira tra le scrivanie: chiede a ognuno come va e ascolta la risposta.",
@@ -132,9 +132,18 @@ const SQUADRA={
     {id:"analista3",nome:"Fancazzista",ruolo:"jolly: dà una mano a chi serve",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"finito",
      ora:"Ha consegnato la taratura dei boss: tre ritocchi che portano il giocatore medio a 100 / 97 / 94 / 85 / 83 / 69 / 60% dal capitolo 1 al finale.",
      rapporto:"8.520 partite sulla copia nuova. Vita dei boss per capitolo e sangue iniziale dei capitoli 4 e 6. Non rispettabile: il giocatore scarso nel finale resta al 5%.",consegna:"Taratura dei boss: applicata, da ritoccare dopo le famiglie."},
-    {id:"grafico1",nome:"Spompilova",ruolo:"grafica: i sette boss",reparto:"grafica",stato:"attesa",
-     ora:"Ha consegnato i sette boss ridisegnati nello stile degli eroi. Aspetta la scelta dello stile prima di metterli nel gioco.",
+    {id:"grafico1",nome:"Spompilova",ruolo:"responsabile di grafica e design (promossa)",reparto:"grafica",stato:"lavoro",
+     ora:"Promossa responsabile. Ha assunto tre grafici e guida il cambio di stile: tutto a vignette da fumetto, in tema rapina e gioielli, senza più cuciture, e con colori nuovi (due palette tra cui scegliere). Prepara un paio di esempi per il capo.",
      rapporto:"Sette boss ridisegnati, provati in guida, storia, partita e Capitoli senza errori. Tre punti aperti: costano fino al doppio da disegnare, in campo restano più bassi degli eroi, nella lista della guida la testa è tagliata.",consegna:"Boss disegnati: in anteprima."},
+    {id:"grafico4",nome:"Grafico 4",ruolo:"nuovo assunto: menu a vignette",reparto:"grafica",stato:"lavoro",
+     ora:"Assunto da Spompilova. Ridisegna la schermata del menu come una pagina di fumetto di rapina.",
+     rapporto:"",consegna:""},
+    {id:"grafico5",nome:"Grafico 5",ruolo:"nuovo assunto: partita a fumetto",reparto:"grafica",stato:"lavoro",
+     ora:"Assunto da Spompilova. Prova lo stile fumetto dentro la partita: barra in alto, carte delle armi, scritte ed effetti.",
+     rapporto:"",consegna:""},
+    {id:"grafico6",nome:"Grafico 6",ruolo:"nuovo assunto: storia e premi a fumetto",reparto:"grafica",stato:"lavoro",
+     ora:"Assunto da Spompilova. Prova lo stile fumetto su scena di storia, premio di fine missione e carta di un personaggio.",
+     rapporto:"",consegna:""},
     {id:"grafico2",nome:"Spompinei",ruolo:"grafica: nemici e scagnozzi",reparto:"grafica",stato:"attesa",
      ora:"Ha consegnato 5 nemici e 7 scagnozzi ridisegnati, senza più barbe e cappelli da gnomo. Aspetta la scelta dello stile prima di metterli nel gioco.",
      rapporto:"Dodici personaggi ridisegnati; in partita il disegno dei nemici costa meno di prima (2,8 ms contro 5,0 per 40 nemici). Provato solo al computer, a fotogrammi fermi.",consegna:"Nemici e scagnozzi disegnati: in anteprima."},
@@ -181,7 +190,7 @@ libera(13,8,1,2);libera(6,12,2,3);libera(20,12,2,3);
 
 /* posti a sedere: colonna di sinistra della scrivania (larga 3) e riga */
 const POSTI={allenatore:[12,16],collaudatore1:[3,19],collaudatore2:[6,19],analista1:[19,19],analista2:[22,19],
-  grafico1:[3,24],grafico2:[6,24],ricercatore3:[9,24],analista3:[15,24],ricercatore1:[19,24],ricercatore2:[22,24],supervisore:[12,29]};
+  grafico1:[3,24],grafico2:[6,24],ricercatore3:[9,24],analista3:[15,24],ricercatore1:[19,24],ricercatore2:[22,24],supervisore:[12,29],grafico4:[3,29],grafico5:[6,29],grafico6:[9,29]};
 const LIBERI=[[11,24],[11,20]];
 const PELLI=["#f2c9a5","#dca57c","#c48a5f","#8d5a3b","#f6d7bd","#a86f4a"];
 const CAPELLI=["#2b2320","#5a3a22","#8a5a2b","#d6ad5c","#a8442f","#3d3d4a","#d9d4c8"];
