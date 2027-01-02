@@ -199,6 +199,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
   </div>
   <div id="bar"></div>
 </div>
+<div id="volPop" style="display:none;position:fixed;z-index:60;align-items:center;gap:6px;background:#1b0d3aee;border:2px solid #ffd23b;border-radius:12px;padding:0 10px;box-sizing:border-box;color:#fff;font-weight:800;font-size:13px"><span id="volPl"></span><input type="range" id="volPr" min="0" max="100" step="5" style="flex:1;min-width:0"><span id="volPv" style="min-width:36px;text-align:right"></span></div>
 <script>
 'use strict';
 const W=720,H=960,CS=60,COLS=12,ROWS=16,MAXW=35;
@@ -436,9 +437,9 @@ function mkTower(c,r,type,lvl,spent){const t={c,r,x:c*CS+30,y:r*CS+30,type,lvl:l
 let sel=null,build=null,hover=null;
 
 /* ---------- audio ---------- */
-let AC=null,muted=false,musicOn=true,MG=null,MUS=null,SX=null,NB=null;const vM=()=>(P.vm==null?70:P.vm)/100,vS=()=>(P.vs==null?80:P.vs)/100,setVol=()=>{if(!AC)return;MUS.gain.value=musicOn?vM():0;SX.gain.value=vS()/.8};const lastK={};
+let AC=null,muted=false,musicOn=true,MG=null,MUS=null,SX=null,NB=null;const vM=()=>(P.vm==null?70:P.vm)/100,vS=()=>(P.vs==null?80:P.vs)/100,setVol=()=>{if(!AC)return;MG.gain.value=2.4;MUS.gain.value=musicOn?vM():0;SX.gain.value=vS()/.8};const lastK={};
 function initAudio(){
-  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const cp=AC.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=8;cp.attack.value=.003;cp.release.value=.15;MG=AC.createGain();MG.gain.value=muted?0:2.4;MG.connect(cp);cp.connect(AC.destination);MG.cpOut=cp;
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const cp=AC.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=8;cp.attack.value=.003;cp.release.value=.15;MG=AC.createGain();MG.gain.value=2.4;MG.connect(cp);cp.connect(AC.destination);MG.cpOut=cp;
     MUS=AC.createGain();MUS.connect(MG);SX=AC.createGain();SX.connect(MG);setVol();
     NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let k=0;k<a.length;k++)a[k]=Math.random()*2-1;
     musicFx();setInterval(musicTick,90)}catch(e){AC=null}}
@@ -560,7 +561,7 @@ function muStep(T,st,t0,sd,lv,lofi){
   if(lofi===1&&(st*7919%13)<2)mnz(t,.012,.02,'highpass',3000,1);
 }
 function musicTick(){
-  if(!AC||muted||!musicOn||AC.state!=='running'||!MB){mu.t=0;return}
+  if(!AC||!musicOn||AC.state!=='running'||!MB){mu.t=0;return}
   if(!OVS)OVS=[...document.querySelectorAll('.ov')];
   const menu=!G||OVS.some(o=>getComputedStyle(o).display!=='none'),boss=!menu&&G.active&&isBW()&&!G.over;
   const th=menu?7:G.level%7,lv=menu?1:boss?2:G.active?1:0,lofi=menu?(flashOn?1:0):(!G.endless&&G.mis===2&&!boss?.5:0);
@@ -1475,11 +1476,22 @@ $('finale').onclick=()=>{initAudio();if(!G.enemies.length){info('Nessun nemico i
 $('auto').onclick=()=>{G.auto=!G.auto;ui()};
 $('speed').onclick=()=>{const v=[1,2,4,8];G.speed=v[(v.indexOf(G.speed)+1)%4];ui()};
 $('pause').onclick=()=>{G.paused=!G.paused;ui()};
-$('mute').onclick=()=>{muted=!muted;P.mute=muted?1:0;saveP();$('mute').textContent=muted?'🔇':'🔊';if(MG)MG.gain.value=muted?0:2.4};
-$('music').onclick=()=>{musicOn=!musicOn;P.mus=musicOn?1:0;saveP();$('music').classList.toggle('on',musicOn);setVol()};
-function volUi(){$('volM').value=Math.round(vM()*100);$('volS').value=Math.round(vS()*100);$('volMv').textContent=$('volM').value+'%';$('volSv').textContent=$('volS').value+'%'}
-$('volM').oninput=()=>{initAudio();P.vm=+$('volM').value;if(P.vm>0&&!musicOn){musicOn=true;P.mus=1;$('music').classList.add('on')}setVol();volUi()};$('volM').onchange=()=>saveP();
-$('volS').oninput=()=>{initAudio();P.vs=+$('volS').value;setVol();volUi()};$('volS').onchange=()=>{saveP();S.coin()};
+function volSet(k,v,fin){if(k==='m'){P.vm=v;musicOn=v>0;P.mus=musicOn?1:0}else{P.vs=v;muted=v===0;P.mute=muted?1:0}setVol();volUi();if(fin)saveP()}
+function volUi(){const m=musicOn?Math.round(vM()*100):0,e=Math.round(vS()*100);$('volM').value=m;$('volS').value=e;$('volMv').textContent=m+'%';$('volSv').textContent=e+'%';$('music').classList.toggle('on',m>0);$('mute').textContent=e>0?'🔊':'🔇';
+  if(volK){const v=volK==='m'?m:e;$('volPr').value=v;$('volPv').textContent=v+'%';$('volPl').textContent=volK==='m'?'🎵':'🔊'}}
+let volK=null,volT=0;
+function volHide(){$('volPop').style.display='none';volK=null}
+function volPop(k){initAudio();const pop=$('volPop'),b=$(k==='m'?'music':'mute');
+  if(volK===k&&pop.style.display==='flex'){const cur=k==='m'?(musicOn?vM():0):vS();volSet(k,cur>0?0:100,1)}
+  else{volK=k;pop.style.display='flex';const r=$('mute').getBoundingClientRect(),room=innerWidth-r.right-12;
+    if(room>=150){pop.style.left=(r.right+6)+'px';pop.style.top=r.top+'px';pop.style.width=Math.min(240,room)+'px'}else{pop.style.width='230px';pop.style.left=Math.max(6,Math.min(innerWidth-236,b.getBoundingClientRect().left-90))+'px';pop.style.top=(r.bottom+6)+'px'}
+    pop.style.height=r.height+'px';volUi()}
+  clearTimeout(volT);volT=setTimeout(volHide,5000)}
+$('music').onclick=()=>volPop('m');$('mute').onclick=()=>volPop('s');
+$('volPr').oninput=()=>{clearTimeout(volT);volT=setTimeout(volHide,5000);if(volK)volSet(volK,+$('volPr').value)};$('volPr').onchange=()=>{saveP();if(volK==='s')S.coin()};
+document.addEventListener('pointerdown',e=>{if(volK&&!e.target.closest('#volPop,#music,#mute'))volHide()},true);
+$('volM').oninput=()=>{initAudio();volSet('m',+$('volM').value)};$('volM').onchange=()=>saveP();
+$('volS').oninput=()=>{initAudio();volSet('s',+$('volS').value)};$('volS').onchange=()=>{saveP();S.coin()};
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button')){initAudio();S.click()}},true);
 $('play').onclick=()=>{initAudio();$('ovStart').style.display='none';if(!P.intro)showStory(INTRO,()=>{P.intro=1;saveP();openMaps('Sette boss, sette capitoli da 5 missioni. Si parte dal tutorial!')},'intro');else openMaps()};
 function wipeAll(){P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:0,stats:{},ch:{},look:P.look,coins:0,cards:{},clv:{},hero:'santa',prog:0,v:2,cls:P.cls,st:{},rec:{},day:P.day,streak:P.streak};saveP();buildBar();startLevel(0,0);openMenu();info('Progressi azzerati: si riparte dal capitolo 1.',4)}
@@ -1513,7 +1525,7 @@ function frame(ts){
   requestAnimationFrame(frame);
 }
 function start(d){
-  loadP(d);syncP();if(!P.look||P.look.hc==null)P.look=Object.assign({},LOOK0);if(!P.stats)P.stats={};if(!P.ch)P.ch={};if(!P.cards)P.cards={};if(!P.clv)P.clv={};if(!P.coins)P.coins=0;if(!P.hero)P.hero='santa';muted=!!P.mute;musicOn=P.mus!==0;setTimeout(volUi,0);$('mute').textContent=muted?'🔇':'🔊';$('music').classList.toggle('on',musicOn);buildBar();if(!loadRun())startLevel(Math.min(P.cleared,6));info('');resize();openMenu();
+  loadP(d);syncP();if(!P.look||P.look.hc==null)P.look=Object.assign({},LOOK0);if(!P.stats)P.stats={};if(!P.ch)P.ch={};if(!P.cards)P.cards={};if(!P.clv)P.clv={};if(!P.coins)P.coins=0;if(!P.hero)P.hero='santa';if(P.mute&&P.vs==null)P.vs=0;if(P.mus===0&&P.vm==null)P.vm=0;muted=vS()===0;musicOn=vM()>0;setTimeout(volUi,0);$('mute').textContent=muted?'🔇':'🔊';$('music').classList.toggle('on',musicOn);buildBar();if(!loadRun())startLevel(Math.min(P.cleared,6));info('');resize();openMenu();
   if(P.pend!=null&&BOSSES[P.pend]){$('ovStart').style.display='none';bossStory(P.pend)}
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G&&G.active&&!G.over){G.paused=true;uiDirty=true}try{AC&&AC.suspend()}catch(e){}}else{try{AC&&AC.resume()}catch(e){}}});
   if(d&&d.P){$('ovStart').style.display='none';openMaps()}
