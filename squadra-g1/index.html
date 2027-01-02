@@ -110,27 +110,27 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"19:15",
+  aggiornato:"19:25",
   fase:2,
-  nota:"Ripartiti alle 19 dopo la pausa per il limite. Spompilova e i suoi tre grafici preparano la tavola a fumetto (tema rapina e gioielli, due palette nuove). Il supervisore cerca idee di sviluppo, soprattutto per l'online; poi De Rossi nomina un responsabile per ogni reparto e assegna i compiti.",
+  nota:"Squadra ridotta per consumare meno senza perdere qualità: chi non ha un compito vero è a riposo, in cassa integrazione, e rientra quando il suo caporeparto lo chiama. Al lavoro adesso: Spompilova con i tre grafici sulla tavola a fumetto, il supervisore sulle idee, De Rossi sul piano.",
   agenti:[
     {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva e controlla",reparto:"guida",stato:"lavoro",
-     ora:"Aspetta le idee del supervisore: poi nomina un responsabile per ogni reparto (ognuno potrà assumere tre persone) e assegna i compiti a tutti.",
+     ora:"Aspetta le idee del supervisore per scrivere il piano: responsabili di reparto e compiti. Poi resta a chiamata: interviene solo quando c'è un pacco nuovo di lavoro da distribuire.",
      rapporto:"Mappa del codice del critico, dei nemici e dei boss, più un comando su misura per ognuno degli otto.",consegna:"Otto comandi su misura."},
-    {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"finito",
-     ora:"Ha consegnato: cinque difetti del critico trovati, quattro confermati dal supervisore.",
+    {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Fionda con due critici, secondo botto della Dinamite col critico sbagliato, critico calcolato prima della corazza, armi comuni che non facevano mai critico ai boss.",consegna:"Difetti del critico: corretti nel gioco."},
-    {id:"collaudatore2",nome:"Collaudatore 2",ruolo:"critico e difficoltà",reparto:"collaudo",stato:"finito",
-     ora:"Ha consegnato: il critico non sposta la difficoltà dei capitoli 5-7.",
+    {id:"collaudatore2",nome:"Collaudatore 2",ruolo:"critico e difficoltà",reparto:"collaudo",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Stesse partite con critico acceso e spento: differenza dentro il margine (7-5 al 75% spento, 80% acceso su 120 partite).",consegna:"Prova che i valori dei boss si possono scegliere per carattere."},
-    {id:"analista1",nome:"Franchino",ruolo:"analista: statistiche delle armi",reparto:"dinamiche",stato:"finito",
-     ora:"Ha consegnato la tabella del critico arma per arma. Ora rivede i conti col Fancazzista.",
+    {id:"analista1",nome:"Franchino",ruolo:"analista: statistiche delle armi",reparto:"dinamiche",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Tabella di 27 armi provata su 760 partite: non sposta le vittorie e dà un'identità a ogni arma. Il Laser resta la leggendaria più debole: serve un ritocco di base.",consegna:"Tabella del critico: nel gioco."},
-    {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"finito",
-     ora:"Ha consegnato resistenze e peculiarità dei sette boss. Ora rivede la curva dei boss col Fancazzista.",
+    {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Sette peculiarità provate in partita; scala crescente dal 15% del primo boss al 50% del finale.",consegna:"Regole dei boss: nel gioco."},
-    {id:"analista3",nome:"Fancazzista",ruolo:"jolly: dà una mano a chi serve",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"finito",
-     ora:"Ha consegnato la taratura dei boss: tre ritocchi che portano il giocatore medio a 100 / 97 / 94 / 85 / 83 / 69 / 60% dal capitolo 1 al finale.",
+    {id:"analista3",nome:"Fancazzista",ruolo:"jolly: dà una mano a chi serve",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"attesa",
+     ora:"Fermo per ordine del capo: è il jolly, entra solo quando tutti gli altri sono già al lavoro e serve davvero un paio di mani in più.",
      rapporto:"8.520 partite sulla copia nuova. Vita dei boss per capitolo e sangue iniziale dei capitoli 4 e 6. Non rispettabile: il giocatore scarso nel finale resta al 5%.",consegna:"Taratura dei boss: applicata, da ritoccare dopo le famiglie."},
     {id:"grafico1",nome:"Spompilova",ruolo:"responsabile di grafica e design (promossa)",reparto:"grafica",stato:"lavoro",
      ora:"Promossa responsabile. Ha assunto tre grafici e guida il cambio di stile: tutto a vignette da fumetto, in tema rapina e gioielli, senza più cuciture, e con colori nuovi (due palette tra cui scegliere). Prepara un paio di esempi per il capo.",
@@ -145,19 +145,19 @@ const SQUADRA={
      ora:"Assunto da Spompilova. Prova lo stile fumetto su scena di storia, premio di fine missione e carta di un personaggio.",
      rapporto:"",consegna:""},
     {id:"grafico2",nome:"Spompinei",ruolo:"grafica: nemici e scagnozzi",reparto:"grafica",stato:"attesa",
-     ora:"Ha consegnato 5 nemici e 7 scagnozzi ridisegnati, senza più barbe e cappelli da gnomo. Aspetta la scelta dello stile prima di metterli nel gioco.",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Dodici personaggi ridisegnati; in partita il disegno dei nemici costa meno di prima (2,8 ms contro 5,0 per 40 nemici). Provato solo al computer, a fotogrammi fermi.",consegna:"Nemici e scagnozzi disegnati: in anteprima."},
     {id:"ricercatore3",nome:"Sboccolina",ruolo:"grafica: stile dei personaggi · viene dall'Est",reparto:"grafica",stato:"attesa",
-     ora:"Ha consegnato la tavola con tre proposte di stile (fumetto americano, cartone premium, adesivo/toppa). Aspetta la scelta del capo.",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Scritte a schermo da 7-46 di media a 2-6, tetto di 8; effetto dedicato solo per le tre combinazioni; 77 partite identiche prima e dopo.",consegna:"Scritte sfoltite: applicate al gioco."},
-    {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: come si animano i personaggi",reparto:"ricerca",stato:"finito",
-     ora:"Ha consegnato la ricerca su come dare carattere ai personaggi.",
+    {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: come si animano i personaggi",reparto:"ricerca",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Dodici regole pratiche: gesto al tocco in tre pose sotto il secondo, battute di una frase, pausa di 10 secondi, interruttore per spegnerle. Le pagine web non si aprivano: ha lavorato dai riassunti.",consegna:"Ricerca sulle animazioni."},
-    {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"finito",
-     ora:"Ha consegnato le schede dei sette: un gesto-firma a testa e 56 esclamazioni nuove.",
+    {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Sette gesti da 0,7-0,85 secondi provati su copia a fotogrammi fermi, 56 esclamazioni, piano tecnico. Non visto in movimento né su telefono.",consegna:"Schede dei gesti e delle battute."},
     {id:"supervisore",nome:"Il supervisore",ruolo:"controlla, tira le somme e cerca idee nuove",reparto:"guida",stato:"lavoro",
-     ora:"Nuovo incarico fisso dal capo: cerca sempre idee e sviluppi per il gioco, soprattutto per l'online. Sta studiando il codice e scrive l'elenco delle idee da passare a De Rossi.",
+     ora:"Sta chiudendo il primo elenco di idee (online in testa). Da qui in poi lavora a turni brevi: 5 minuti ogni 15, e solo mentre si lavora al progetto.",
      rapporto:"1.636 partite per versione con gli stessi semi: 93% di vittorie prima e dopo, nessun errore. Tre scelte: resistenza in percentuale, critico a contatore, critico dopo la corazza. Resta fuori obiettivo la 6-5 (58%).",consegna:"Rapporto finale e 24 sostituzioni: applicate da Chicco."}
   ]
 };
@@ -171,7 +171,7 @@ const REPARTI={
   grafica:{nome:"Grafica",col:"#ff8fb1"},
   ricerca:{nome:"Ricerca",col:"#c9f27a"}
 };
-const STATI={lavoro:{nome:"Al lavoro",col:"#ffd166"},attesa:{nome:"In attesa",col:"#9aaba2"},finito:{nome:"Finito",col:"#6fe3a1"},bloccato:{nome:"Bloccato",col:"#ff7b6b"}};
+const STATI={lavoro:{nome:"Al lavoro",col:"#ffd166"},attesa:{nome:"A riposo",col:"#9aaba2"},finito:{nome:"Finito",col:"#6fe3a1"},bloccato:{nome:"Bloccato",col:"#ff7b6b"}};
 const FASI=["Allenatore","Specialisti","Supervisore"];
 const rep=a=>REPARTI[a.reparto]||{nome:a.reparto||"Squadra",col:"#cfd8d2"};
 const sta=a=>STATI[a.stato]||STATI.attesa;
@@ -294,7 +294,7 @@ function disegnaSfondo(g){
   testo(g,"IL COLPO:",225,45,6.8,"#25332c",'"Bricolage Grotesque",sans-serif',"center",800);
   testo(g,"AMERICA",225,55,8.2,"#a13a2f",'"Bricolage Grotesque",sans-serif',"center",800);
   lin(g,210,64,240,64,"rgba(40,30,20,.35)",1);lin(g,210,68,232,68,"rgba(40,30,20,.35)",1);
-  const fogli=[["lavoro","al lavoro","#ffd166"],["attesa","in attesa","#dfe6e1"],["finito","finiti","#8ee8b5"]];
+  const fogli=[["lavoro","al lavoro","#ffd166"],["attesa","a riposo","#dfe6e1"],["finito","finiti","#8ee8b5"]];
   if(n.bloccato)fogli.push(["bloccato","bloccati","#ff9d8f"]);
   const fw=(92-(fogli.length-1)*2)/fogli.length;
   fogli.forEach((f,i)=>{const x=251+i*(fw+2);box(g,x,33+(i%2)*3,fw,38,1,f[2],"rgba(40,30,20,.5)",1);cer(g,x+fw/2,35+(i%2)*3,1.8,"#3f5566",INK,.7);
