@@ -49,7 +49,7 @@ button{font:inherit;color:#fff;border:0;cursor:pointer}
 
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#0b1030}
 canvas#cv{display:block;touch-action:none;border-radius:6px}
-#bar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:5px 4px 7px;flex:1;min-width:0}
+#bar{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/6.6);gap:4px;padding:5px 4px 7px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}#bar::-webkit-scrollbar{display:none}
 #dock{position:relative;display:flex;flex-direction:column;background:linear-gradient(#4d0716,#2a030b);border-top:2px solid #ffd76a}
 #spec{display:none;position:absolute;left:8px;right:27.5%;bottom:calc(100% + 7px);z-index:6;pointer-events:none;align-items:stretch;color:#2a1a10;background:repeating-linear-gradient(0deg,#0000 0 11px,#2a1a1010 11px 12px),linear-gradient(#f8eed2,#ecdcb0);border-radius:5px;box-shadow:0 3px 0 #0008,0 0 0 1.5px #2a1a1030 inset;transform:rotate(-.7deg);animation:specIn .22s cubic-bezier(.2,1.5,.5,1)}
 .coin{display:inline-block;text-indent:-9em;white-space:nowrap;width:1.08em;height:1.08em;margin:0 .06em;vertical-align:-.2em;border-radius:50%;position:relative;overflow:hidden;font-style:normal;background:radial-gradient(circle at 34% 28%,#fff6b8 0 12%,#ffd84a 30%,#f0a818 62%,#b8720a 100%);box-shadow:inset 0 0 0 .09em #a96a08,inset 0 0 0 .17em #ffe680,0 .08em 0 #7a4a04,0 .12em .18em #0007}
@@ -122,7 +122,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 #app{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr)}
 #stage{grid-column:1;grid-row:1/3}
 #hud{grid-column:2;grid-row:1;border-bottom:2px solid #ffd76a;border-left:2px solid #ffd76a;padding:14px;gap:8px}
-#spec{position:relative;left:auto;right:auto;bottom:auto;margin:12px 14px 0}#dock{grid-column:2;grid-row:2;flex-direction:column;border-top:none;border-left:2px solid #ffd76a;min-height:0}#bar{grid-template-columns:repeat(2,1fr);align-content:start;gap:10px;padding:14px;overflow:auto}
+#spec{position:relative;left:auto;right:auto;bottom:auto;margin:12px 14px 0}#dock{grid-column:2;grid-row:2;flex-direction:column;border-top:none;border-left:2px solid #ffd76a;min-height:0}#bar{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,1fr);align-content:start;gap:10px;padding:14px;overflow:auto}
 .tb{font-size:13px}.tb canvas{height:100%;margin-top:-8%}.tb .c{font-size:17px}.tb .el{top:20px;font-size:15px}
 .hb{font-size:16px}
 .ov p,.card .tx{font-size:15px}.card .st,.card .mv{font-size:13.5px}.card{width:min(620px,96%)}.card canvas{width:110px;height:110px}.tiles{width:min(620px,96%)}.tile b{font-size:18px}.tile small{font-size:13px}
@@ -169,13 +169,19 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .opt.on{background:linear-gradient(#ffe56a,#f5a800);color:#3a1500;border-color:var(--ink)}
 .card{border:3px solid var(--ink);box-shadow:inset 0 2px 0 #ffffff22,0 5px 0 #0007;background:linear-gradient(#2c1650,#180a30)}.card b{font-family:var(--LF);font-weight:400;font-size:18px;letter-spacing:.3px}
 .ch{border:3px solid var(--ink);box-shadow:inset 0 3px 0 #ffffff50,0 5px 0 var(--ink);font-size:17px}.ch small{font-family:'Fredoka',system-ui,sans-serif}
+.ov .back,#mapBack{position:sticky;top:0;align-self:flex-start;z-index:6;flex:none;order:-1;height:36px;font-size:17px;padding:0 14px;margin:0 0 6px -6px}
 #ovStart{padding:0;overflow:hidden;justify-content:flex-start;background:radial-gradient(120% 70% at 50% 0,#6a1a8a 0,#3a0b5d 45%,#150a35 100%)}
-.mtop{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:8px 12px 2px;flex:none}
+.mtop{position:absolute;right:10px;top:8px;z-index:3}
+.stage{position:relative;width:100%;flex:none;display:flex;flex-direction:column;align-items:center;margin-top:-4px}
+.bigt{font:400 min(31vw,150px)/.8 var(--LF);color:#ffd23b;-webkit-text-stroke:min(3.2vw,15px) var(--ink);paint-order:stroke fill;text-shadow:0 min(1.6vw,8px) 0 var(--ink),0 min(3vw,14px) 0 #0005;transform:rotate(-4deg);display:flex;flex-direction:column;align-items:center;letter-spacing:1px;padding-top:min(5vw,24px)}
+.bigt span:first-child{font-size:.62em;align-self:flex-start;margin-left:6%}
+.bigt i{font:400 min(7.5vw,36px)/1 var(--LF);font-style:normal;letter-spacing:4px;color:#fff;-webkit-text-stroke:min(1.1vw,5px) var(--ink);background:linear-gradient(#ff5a83,#c4154a);border:3px solid var(--ink);border-radius:8px;padding:3px 16px 4px;position:absolute;right:5%;top:min(11vw,52px);transform:rotate(7deg);box-shadow:inset 0 2px 0 #ffffff60,0 4px 0 var(--ink);text-shadow:none}
+.stage #hero{margin-top:max(-31vw,-150px)!important;width:min(270px,62vw);height:min(270px,62vw);position:relative;filter:drop-shadow(0 6px 0 #0005)}
 .logo{position:relative;text-align:left;padding-bottom:6px}.logo h1{font-size:clamp(34px,10vw,50px);transform:rotate(-3deg);padding:0}
 .logo i{position:absolute;left:34%;bottom:-7px;font:400 15px var(--LF);font-style:normal;letter-spacing:2px;background:#e0245e;border:2.500px solid var(--ink);border-radius:6px;padding:1px 9px;transform:rotate(-3deg);box-shadow:0 3px 0 var(--ink);white-space:nowrap}
-#pages{flex:1;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}#pages::-webkit-scrollbar{display:none}
+#pages{touch-action:pan-x pan-y;flex:1;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}#pages::-webkit-scrollbar{display:none}
 .pg{flex:none;width:100%;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:12px 12px 16px}
-.pg #hero{width:min(200px,48vw);height:min(200px,48vw);flex:none;margin:-6px 0 -10px}
+.pg #hero{width:min(230px,54vw);height:min(230px,54vw);flex:none;margin:0 0 -10px}
 .rib{font:400 22px var(--LF);letter-spacing:1px;background:linear-gradient(#ff5a83,#c4154a);border:3px solid var(--ink);border-radius:8px;padding:3px 22px 4px;margin:4px 0 10px;box-shadow:inset 0 2px 0 #ffffff60,0 4px 0 var(--ink);-webkit-text-stroke:3.500px var(--ink);paint-order:stroke fill;position:relative;flex:none}
 .rib::before,.rib::after{content:'';position:absolute;top:7px;width:16px;height:100%;background:#8a0f35;border:3px solid var(--ink);z-index:-1;box-sizing:border-box}.rib::before{left:-13px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,45% 50%)}.rib::after{right:-13px;clip-path:polygon(0 0,100% 0,55% 50%,100% 100%,0 100%)}
 .rib.sm{font-size:17px;margin:0 0 12px;background:linear-gradient(#5a78f0,#27358f)}.rib.sm::before,.rib.sm::after{background:#141b52}
@@ -218,7 +224,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <div class="row"><button id="up"></button><button id="rep"></button><button id="sell"></button><button id="pi" style="flex:none;width:38px;color:#14082e;font-size:17px" title="Dettagli">ⓘ</button><button id="cl" style="flex:none;width:38px">✕</button></div>
     </div>
     <div class="ov" id="ovStart">
-      <div class="mtop"><div class="logo"><h1>IL COLPO</h1><i>AMERICA</i></div><span class="chip" id="coinsTop"></span></div>
+      <div class="mtop"><span class="chip" id="coinsTop"></span></div>
       <div id="pages">
         <section class="pg">
           <div class="rib">BANDA E ARMI</div>
@@ -231,7 +237,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
           </div>
         </section>
         <section class="pg">
-          <canvas id="hero" width="300" height="300"></canvas>
+          <div class="stage"><div class="bigt"><span>IL</span><span>COLPO</span><i>AMERICA</i></div><canvas id="hero" width="300" height="300"></canvas></div>
           <div class="rib sm">Riprenditi il malloppo</div>
           <button class="big" id="resume" style="display:none">RIPRENDI PARTITA</button>
           <button class="big play" id="play">GIOCA</button>
@@ -349,7 +355,7 @@ const MODS=[{d:'Nemici più veloci del 20%, ma più fragili',sp:1.2,hp:.85},{d:'
 const isBW=()=>G.endless?G.wave%5===0:(isBM(G.level,G.mis)&&G.wave===G.wpl),wl=()=>G.endless?'∞':G.wpl,buzz=n=>{try{if(!muted&&P.vib!==0&&navigator.vibrate)navigator.vibrate(n)}catch(e){}};
 const TUTMOD={d:'Tutorial guidato'},modOf=(L,m)=>L===0&&m<2?TUTMOD:L===0&&m===2?EASYB:MODS[m],stOf=i=>(P.st&&P.st[i])||0,starStr=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
 const misName=(L,m)=>isBM(L,m)?'BOSS · '+BOSSES[L].n+['','',L>0?' · flashback (facile)':' (facile)',' (medio)',' (difficile)'][m]:MNAME(L)[m];
-const UNLOCK={pet:0,raz:0,spu:2,tes:5,off:8,gir:10,mor:15};
+const UNLOCK={pet:0,raz:0,spu:2,tes:5,off:8,gir:10,idr:12,mor:15,slt:20};
 const isUnl=k=>(P.prog||0)>=UNLOCK[k],unlTxt=k=>{const q=UNLOCK[k];return 'Cap. '+(Math.floor((q-1)/NMIS)+1)+' · Missione '+((q-1)%NMIS+1)};
 function syncP(){if(P.v!==2){const o=P.prog==null?(P.cleared||0)*6:P.prog;P.prog=Math.min(TOT,Math.floor(o/6)*5+Math.min(o%6,4));const ns={};for(const k in (P.st||{})){const n=Math.floor(k/6)*5+Math.min(k%6,4);ns[n]=Math.max(ns[n]||0,P.st[k])}P.st=ns;delete P.run;delete P.pend;P.v=2}P.cleared=Math.floor(P.prog/NMIS)}
 const ABIL={pet:[['Doppia miccia','spara due petardi per volta'],['Petardi perforanti','i colpi ignorano le corazze']],
@@ -358,6 +364,8 @@ const ABIL={pet:[['Doppia miccia','spara due petardi per volta'],['Petardi perfo
   spu:[['Schiuma densa','il rallentamento dura il doppio'],['Spumante ghiacciato','danno triplo']],
   gir:[['Girandola grande','gittata +25%'],['Fiamma viva','brucia il 30% più in fretta']],
   mor:[['Canna doppia','ricarica il 25% più veloce'],['Pacco stordente','rallenta tutti i nemici nell\'esplosione']],
+  idr:[['Pressione alta','gittata +20%'],['Getto gelato','danno doppio']],
+  slt:[['Leva veloce','ricarica il 25% più in fretta'],['Jackpot','danno +50%']],
   off:[['Squadra doppia','ripara due torrette per volta'],['Mastri meccanici','raggio +30% e cura +50%']]};
 const ab=(k,n)=>clv(k)>=(n?5:3);
 let WP,PTS,SEG,PLEN=0,blocked,PALMS,BIG,TH,MAPI=-1;
@@ -430,6 +438,8 @@ const TT={
   spu:{mode:'Semiautomatico',dt:'Area + rallentamento',name:'Spumante',cost:90,range:130,rate:1.1,dmg:10,splash:58,slow:.5,col:'#f2b90c',desc:'Il secchiello del ghiaccio: tappi e schiuma che rallentano.'},
   gir:{mode:'Raffica continua',dt:'Area intorno a sé',name:'Roulette di Fuoco',cost:180,range:98,rate:.25,dmg:5.5,col:'#ff8a3b',desc:'La roulette del casinò con la girandola accesa: scintille tutto intorno.'},
   mor:{mode:'Colpo singolo',dt:'Area pesante',name:'Cassaforte',cost:260,range:300,rate:3,dmg:100,splash:85,col:'#444b66',desc:'Una cassaforte trasformata in mortaio: colpi devastanti.'},
+  idr:{mode:'Automatico',dt:'Singolo + rallentamento',name:'Idrante',cost:110,range:150,rate:.5,dmg:9,col:'#19a7c9',desc:'L\'idrante rosso del marciapiede: un getto continuo che frena chi colpisce.'},
+  slt:{mode:'Colpo singolo',dt:'Perforante a lunga gittata',name:'Slot Machine',cost:210,range:230,rate:1.9,dmg:70,col:'#b3267a',desc:'La slot del casinò: spara gettoni pesanti che bucano le corazze.'},
   off:{mode:'Automatico',dt:'Ripara le torrette vicine',name:'Officina',cost:140,range:150,rate:1,dmg:16,col:'#2fd27a',desc:'I meccanici della banda riparano da soli le torrette vicine.'}
 };
 const TK=Object.keys(TT);
@@ -448,7 +458,7 @@ const SCAG=[
 ];
 /* elementi: ogni arma ne ha uno, ogni boss ne teme uno e resiste a un altro */
 const EL={fire:{n:'Fuoco',i:'🔥',c:'#ff6a2b',tx:'Brucia in fretta: tanti colpi piccoli e veloci.'},boom:{n:'Esplosione',i:'💥',c:'#ffb400',tx:'Scoppia ad area: colpisce i gruppi.'},elec:{n:'Elettro',i:'⚡',c:'#a78bff',tx:'Salta da un nemico all\'altro e ignora le corazze.'},ice:{n:'Ghiaccio',i:'❄️',c:'#6fd8ff',tx:'Fa poco danno ma rallenta.'},heal:{n:'Cura',i:'💚',c:'#2fd27a',tx:'Non attacca: ripara le torrette.'}};
-const WEL={pet:'fire',raz:'boom',tes:'elec',spu:'ice',gir:'fire',mor:'boom',off:'heal'};
+const WEL={pet:'fire',raz:'boom',tes:'elec',spu:'ice',gir:'fire',mor:'boom',off:'heal',idr:'ice',slt:'elec'};
 const BEL=[['ice','fire','Abituato ai fornelli, ma surgelato non vale niente.'],['elec','ice','È sempre fradicio di drink: la corrente lo frigge, il ghiaccio è casa sua.'],['fire','boom','Gira pieno di polvere da sparo: basta una scintilla. Ai botti ci è abituato.'],['boom','elec','I botti gli rovinano la piega. Ai flash ci è abituato.'],['elec','fire','La porta blindata conduce benissimo la corrente, ma non brucia.'],['boom','fire','Tuta ignifuga da officina, ma le esplosioni gli smontano tutto.'],['ice','boom','Sul ghiaccio scivola e non balla più. Le esplosioni le schiva a tempo.']];
 const BW=1.8,BR=.55,BVS=BEL.map(b=>{const o={};for(const k in WEL){if(WEL[k]===b[0])o[k]=BW;else if(WEL[k]===b[1])o[k]=BR}return o});
 const elTag=k=>EL[WEL[k]].i+' '+EL[WEL[k]].n,elW=el=>Object.keys(WEL).filter(k=>WEL[k]===el).map(k=>TT[k].name).join(', ');
@@ -503,8 +513,8 @@ function makeWave(d,w,L,boss){
 }
 const hpMult=w=>1+.3*(w-1)+.05*(w-1)*(w-1);
 function stat(t){const b=TT[t.type],l=t.lvl-1,k=t.type,o={dmg:b.dmg*Math.pow(1.65,l)*P.dmgMul*(has('art')?1.08:1)*(1+.1*(clv(t.type)-1)),range:b.range*(1+.12*l)*P.rngMul*(has('tat')?1.12:1),rate:b.rate*Math.pow(.87,l),splash:b.splash?b.splash*(1+.1*l):0,chain:b.chain?b.chain+l:0};
-  if(ab(k,0)){if(k==='raz')o.splash*=1.25;if(k==='tes')o.chain+=2;if(k==='gir')o.range*=1.25;if(k==='mor')o.rate*=.75}
-  if(ab(k,1)){if(k==='gir')o.rate*=.7;if(k==='spu')o.dmg*=3;if(k==='off'){o.range*=1.3;o.dmg*=1.5}}
+  if(ab(k,0)){if(k==='raz')o.splash*=1.25;if(k==='tes')o.chain+=2;if(k==='gir')o.range*=1.25;if(k==='mor')o.rate*=.75;if(k==='idr')o.range*=1.2;if(k==='slt')o.rate*=.75}
+  if(ab(k,1)){if(k==='gir')o.rate*=.7;if(k==='spu')o.dmg*=3;if(k==='off'){o.range*=1.3;o.dmg*=1.5}if(k==='idr')o.dmg*=2;if(k==='slt')o.dmg*=1.5}
   return o}
 const upCost=t=>Math.round(TT[t.type].cost*.75*t.lvl);
 const sellVal=t=>Math.round(t.spent*.6);
@@ -840,6 +850,8 @@ function update(dt){
     else if(t.type==='raz'){G.shots.push({k:'raz',x:mx,y:my,tg:best,tx:best.x,ty:best.y,sp:300,dmg:s.dmg,spl:s.splash,col:pick(FW)});S.rocket()}
     else if(t.type==='spu'){G.shots.push({k:'spu',x:mx,y:my,tg:best,tx:best.x,ty:best.y,sp:380,dmg:s.dmg,spl:s.splash});S.cork()}
     else if(t.type==='mor'){const lead=pathPos(best.d+best.sp*.55);G.shots.push({k:'mor',sx:t.x,sy:t.y-8,x:t.x,y:t.y,tx:lead.x,ty:lead.y,t:0,dur:.7,dmg:s.dmg,spl:s.splash});S.mortar()}
+    else if(t.type==='idr'){G.shots.push({k:'pet',x:mx,y:my,tg:best,sp:560,dmg:s.dmg,src:'idr',sl:true,w:1})}
+    else if(t.type==='slt'){G.shots.push({k:'pet',x:mx,y:my,tg:best,sp:640,dmg:s.dmg,src:'slt',pc:true,w:2});S.coin()}
     else if(t.type==='tes'){
       const hit=[best];let cur=best,dmg=s.dmg;const pts=[{x:t.x,y:t.y-26},{x:best.x,y:best.y}];hurt(best,dmg,true,'tes');if(ab('tes',1))best.slow=Math.max(best.slow,1.2);
       for(let i=1;i<s.chain;i++){
@@ -1063,7 +1075,7 @@ function drawSanta(c,x,y,s,t){
   c.restore();c.restore();
   // testa grande
   c.save();c.translate(0,-24);c.scale(1.62,1.55);c.translate(0,38);
-  circ(c,-12.2,-37,2.4,SK);circ(c,12.2,-37,2.4,SK);circ(c,0,-38,W?11.4:12,SK);
+  circ(c,-12.2,-37,2.6,SK);circ(c,12.2,-37,2.6,SK);circ(c,-12.2,-37,1.2,SD);circ(c,12.2,-37,1.2,SD);{const hr=W?11.4:12;circ(c,0,-38,hr,SK);const hg=c.createRadialGradient(-4,-43,1,0,-38,hr);hg.addColorStop(0,'#ffffff38');hg.addColorStop(.55,'#ffffff00');hg.addColorStop(1,'#0000002e');c.fillStyle=hg;c.beginPath();c.arc(0,-38,hr,0,TAU);c.fill();c.strokeStyle=SD;c.lineWidth=.7;c.beginPath();c.arc(0,-38,hr-.3,0,TAU);c.stroke()}
   c.fillStyle=HC;
   if(hs===0){c.beginPath();c.arc(0,-40,12.6,Math.PI,0);c.lineTo(12.6,-34);c.quadraticCurveTo(6,-44,0,-44);c.quadraticCurveTo(-6,-44,-12.6,-34);c.closePath();c.fill()}
   else if(hs===1){c.beginPath();c.arc(0,-40,12.4,Math.PI*1.02,-.06);c.quadraticCurveTo(0,-45,-12,-40);c.closePath();c.fill()}
@@ -1073,7 +1085,10 @@ function drawSanta(c,x,y,s,t){
   else if(fh===2){c.beginPath();c.moveTo(-12,-37);c.quadraticCurveTo(-12,-24,0,-23);c.quadraticCurveTo(12,-24,12,-37);c.quadraticCurveTo(0,-30,-12,-37);c.fill()}
   if(CK==='tat'){c.fillStyle='#16161c';rr(c,-9,-66,18,18,2);c.fill();rr(c,-15,-50,30,4.5,2);c.fill();c.fillStyle='#8a5bff';c.fillRect(-9,-55,18,3.5)}
   c.fillStyle=SD;c.beginPath();c.moveTo(0,-36.5);c.lineTo(1.5,-33.6);c.lineTo(-1.5,-33.6);c.closePath();c.fill();
-  if(W){c.fillStyle='#d6456a';c.beginPath();c.ellipse(0,-30.2,2.6,1.2,0,0,TAU);c.fill()}
+  circ(c,-7.6,-33.2,2.3,'#ff6f6f40');circ(c,7.6,-33.2,2.3,'#ff6f6f40');
+  {const my=fh===1?-30.4:-31.4;c.fillStyle='#4a1414';c.beginPath();c.moveTo(-3.7,my);c.quadraticCurveTo(0,my+5.6,3.7,my);c.quadraticCurveTo(0,my+1.1,-3.7,my);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(-2.9,my+.45);c.quadraticCurveTo(0,my+1.5,2.9,my+.45);c.quadraticCurveTo(0,my+2.5,-2.9,my+.45);c.fill();
+   c.strokeStyle=W?'#d6456a':'#7a3520';c.lineWidth=W?1.1:.75;c.lineCap='round';c.beginPath();c.moveTo(-4.1,my-.35);c.quadraticCurveTo(0,my+6.2,4.1,my-.35);c.stroke()}
+  if(hs<2){c.globalAlpha=.35;c.strokeStyle='#fff';c.lineWidth=1.3;c.lineCap='round';c.beginPath();c.arc(0,-40,10.4,Math.PI*1.18,Math.PI*1.42);c.stroke();c.globalAlpha=1}
   if((LK.gl|0)===0){c.fillStyle='#111';rr(c,-11,-43,10,6.5,2.5);c.fill();rr(c,1,-43,10,6.5,2.5);c.fill();c.fillRect(-2,-42,4,1.8);c.fillStyle='#ffffff77';c.fillRect(-9,-42,3,1.6);c.fillRect(3,-42,3,1.6)}
   else{circ(c,-5.2,-38.6,2.9,'#0b0b10');circ(c,5.2,-38.6,2.9,'#0b0b10');circ(c,-6.1,-39.6,.8,'#ffffffcc');circ(c,4.3,-39.6,.8,'#ffffffcc');c.strokeStyle=hs===3?'#6b4a2a':HC;c.lineWidth=W?1.3:2;c.beginPath();c.moveTo(-9,-44);c.lineTo(-2.5,-43.4);c.moveTo(9,-44);c.lineTo(2.5,-43.4);c.stroke()}
   c.globalAlpha=.22;c.strokeStyle='#fff';c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.arc(0,-38,9.4,Math.PI*1.12,Math.PI*1.38);c.stroke();c.globalAlpha=1;
@@ -1128,9 +1143,7 @@ function showStory(pages,done,rec){
 }
 const INTRO=[
   {k:'PROLOGO',title:'Ci devono dei soldi',art:art([{w:'santa',x:160}]),text:()=>'New York, una notte d\'estate. '+heroName()+' e la banda hanno un conto in sospeso con i sette boss della Famiglia: Gigio, Giacomino, Jacopino, Gianluca, Giulio, Leo e Lollo. Tanti soldi. E nessuno di loro risponde più al telefono.'},
-  {k:'PROLOGO',title:'Sette boss, sette covi',art:art([{w:'boss',i:0,x:50},{w:'boss',i:3,x:105},{w:'boss',i:6,x:215,flip:1},{w:'boss',i:4,x:270,flip:1}]),text:'Cosa è successo davvero quella notte? I ricordi torneranno un pezzo alla volta. Per ora basta sapere una cosa: la banda rivuole la sua parte, e se la va a prendere covo per covo. Come si comincia?',choices:[
-    {label:'🛡️ Prima studio il piano',desc:'+60 💵 sulla prima mappa',fn:()=>{P.bank+=60;return 'Piano studiato: 60 dollari in più.'}},
-    {label:'🔥 Subito all\'attacco!',desc:'Sgasata di rabbia: +8% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.08;P.honor++;return 'Sgasata di rabbia: +8% danno!'}}]}
+  {k:'PROLOGO',title:'Sette boss, sette covi',art:art([{w:'boss',i:0,x:50},{w:'boss',i:3,x:105},{w:'boss',i:6,x:215,flip:1},{w:'boss',i:4,x:270,flip:1}]),text:'Cosa è successo davvero quella notte? I ricordi torneranno un pezzo alla volta. Per ora basta sapere una cosa: la banda rivuole la sua parte, e se la va a prendere covo per covo.'}
 ];
 const fb=(i,title,text)=>[{k:'📼 FLASHBACK · LA NOTTE DEL COLPO',title,art:art([{w:'santa',x:95},{w:'boss',i,x:225,flip:1}]),text,end:'Torna al presente ▶'}];
 const FLASH=[
@@ -1143,35 +1156,27 @@ const FLASH=[
   fb(6,'La mente','Ora è tutto chiaro. Il piano era di Lollo fin dall\'inizio: ha ballato tra i laser, ha preso il pezzo più grosso e sul posto ha lasciato una cosa sola. Le impronte della banda. La fregatura l\'aveva scritta lui.')
 ];
 const AFTER=[
-  {title:'Gigio è al tappeto',text:'Gigio il Siciliano, coperto di sugo, alza le mani: «La vostra parte? Ce l\'ho in cucina, giuro! Pigliatevi pure le polpette!»',choices:[
-    {label:'💰 Svuotagli la cassa',desc:'+120 💵 sulla prossima mappa',fn:()=>{P.bank+=120;return '+120 dollari dalla cassa di Gigio.'}},
-    {label:'🍝 Accetta una polpetta in segno di pace',desc:'+3 ❤️ vite',fn:()=>{P.lives+=3;P.honor++;return 'Polpetta della pace: +3 vite.'}}]},
-  {title:'Giacomino ha finito i drink',text:'Giacomino da Pescara barcolla dietro al suo bancone: «Un ultimo brindisi, soci? Offro io. Poi vi pago, giuro.»',choices:[
-    {label:'🍾 Confisca il bar',desc:'+160 💵 sulla prossima mappa',fn:()=>{P.bank+=160;return 'Bar confiscato: +160 dollari.'}},
-    {label:'🥂 Brinda con lui',desc:'La mossa finale si ricarica in 30s invece di 45s',fn:()=>{P.finMax=30;P.honor++;return 'Brindisi fatto: mossa finale più veloce!'}}]},
-  {title:'Jacopino resta senza micce',text:'Jacopino il Bombarolo si siede tra una nuvola di fumo: «Vabbè, fratè… col tunnel ho esagerato.»',choices:[
-    {label:'💣 Prendi le sue granate',desc:'+10% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.1;return 'Arsenale di Jacopino: +10% danno.'}},
-    {label:'🕊️ Fagli spegnere tutto e fate pace',desc:'+4 ❤️ vite',fn:()=>{P.lives+=4;P.honor++;return 'Pace fatta: +4 vite.'}}]},
-  {title:'Il sorriso si spegne',text:'Gianluca detto il Bello si sistema il ciuffo. Dal taschino gli scivola una collana del colpo: «Questa? Mi stava bene col completo.»',choices:[
-    {label:'🪞 Rubagli lo specchio',desc:'+8% gittata a tutte le torrette',fn:()=>{P.rngMul*=1.08;return 'Specchio magico: +8% gittata.'}},
-    {label:'😎 Fagli un complimento sincero',desc:'Lusingato, ti svela dove tiene il resto: +220 💵 sulla prossima mappa',fn:()=>{P.bank+=220;P.honor++;return 'Gianluca arrossisce: +220 dollari.'}}]},
-  {title:'Giulio chiuso fuori',text:'Giulio di Leonessa fruga nelle tasche: ha perso le chiavi del covo nel suo stesso buco nero. «Mi fate rientrare voi?»',choices:[
-    {label:'🚪 Lascialo fuori al freddo',desc:'Vi tenete la sua parte: +260 💵 sulla prossima mappa',fn:()=>{P.bank+=260;return 'La parte di Giulio: +260 dollari.'}},
-    {label:'🔑 Ridagli le chiavi',desc:'Riconoscente, vi lascia 5 ❤️ vite',fn:()=>{P.lives+=5;P.honor++;return 'Giulio ringrazia: +5 vite.'}}]},
-  {title:'Leo posa gli attrezzi',text:'Dai ricci di Leo di Velletri cadono chiavi inglesi, bulloni e le ruote del furgone. «Oh, se volete vi sistemo due cose, eh.»',choices:[
-    {label:'🧰 Prendi la cassetta degli attrezzi',desc:'Tutte le tue torrette avranno +35% vita',fn:()=>{P.hpMul*=1.35;return 'Cassetta di Leo: torrette più resistenti.'}},
-    {label:'🔧 Fatti riparare il covo',desc:'Le vite tornano almeno a 20',fn:()=>{P.lives=Math.max(P.lives,20);P.honor++;return 'Covo riparato: vite a '+P.lives+'.'}}]}
+  {title:'Gigio è al tappeto',text:'Gigio il Siciliano, coperto di sugo, alza le mani: «La vostra parte? Ce l\'ho in cucina, giuro! Pigliatevi pure le polpette!»'},
+  {title:'Giacomino ha finito i drink',text:'Giacomino da Pescara barcolla dietro al suo bancone: «Un ultimo brindisi, soci? Offro io. Poi vi pago, giuro.»'},
+  {title:'Jacopino resta senza micce',text:'Jacopino il Bombarolo si siede tra una nuvola di fumo: «Vabbè, fratè… col tunnel ho esagerato.»'},
+  {title:'Il sorriso si spegne',text:'Gianluca detto il Bello si sistema il ciuffo. Dal taschino gli scivola una collana del colpo: «Questa? Mi stava bene col completo.»'},
+  {title:'Giulio chiuso fuori',text:'Giulio di Leonessa fruga nelle tasche: ha perso le chiavi del covo nel suo stesso buco nero. «Mi fate rientrare voi?»'},
+  {title:'Leo posa gli attrezzi',text:'Dai ricci di Leo di Velletri cadono chiavi inglesi, bulloni e le ruote del furgone. «Oh, se volete vi sistemo due cose, eh.»'}
 ];
+function prizePage(i,st){const n=250+100*i;return {k:'PREMIO DEL CAPITOLO '+(i+1),title:'Scegli il tuo premio',art:art([{w:'fire'},{w:'santa',x:160}]),text:'Il boss ha pagato. Come vuoi la tua parte?',choices:[
+  {label:'Monete d\'oro',desc:'+'+n+' monete d\'oro, subito e sicure',fn:()=>{P.coins+=n;return '+'+n+' monete d\'oro!'}},
+  {label:'Pacchetto a sorpresa',desc:'4 carte da aprire: può andarti meglio o peggio',fn:()=>{st.pack=1}}]}}
 function bossStory(i){
-  const B=BOSSES[i],k='CAPITOLO '+(i+1)+' · '+B.n.toUpperCase()+' SCONFITTO';
-  if(i<6){const sc=AFTER[i];showStory([{k,title:sc.title,text:sc.text,choices:sc.choices,art:art([{w:'santa',x:95},{w:'boss',i,x:225,flip:1}])}],()=>{delete P.pend;saveP();openMaps('📖 Nuovo capitolo sbloccato: '+MAPS[i+1].n+'!')},i);return}
-  const good=()=>P.honor>=4;
+  const B=BOSSES[i],k='CAPITOLO '+(i+1)+' · '+B.n.toUpperCase()+' SCONFITTO',st={};
+  const fin=after=>{delete P.pend;saveP();if(st.pack)givePack(4,'Premio del capitolo '+(i+1),after);else after()};
+  if(i<6){const sc=AFTER[i];showStory([{k,title:sc.title,text:sc.text,art:art([{w:'santa',x:95},{w:'boss',i,x:225,flip:1}])},prizePage(i,st)],()=>fin(()=>openMaps('Nuovo capitolo sbloccato: '+MAPS[i+1].n+'!')),i);return}
   showStory([
     {k,title:'La gara di ballo',art:art([{w:'santa',x:95},{w:'boss',i:6,x:225,flip:1}]),text:'Lollo il Breakdancer tenta un ultimo calcio in volo… e atterra nella jacuzzi. «Ok, ok! Avete vinto voi. Il malloppo è nella stanza dei botti!»'},
-    {k:'EPILOGO',title:'Il malloppo',art:art([{w:'fire'},{w:'star',x:160,y:46},{w:'santa',x:160}]),text:()=>heroName()+' sfonda la porta: sette sacchi di gioielli, uno per boss. La banda si guarda in silenzio. Poi '+(cls()==='mec'?'il Mago':'Jessica')+': «Ci hai messo un po\'. E fatti una doccia.»'},
-    {k:'EPILOGO',title:()=>'',art:art([{w:'fire'},{w:'boss',i:0,x:35,s:1.6,y:126},{w:'boss',i:1,x:80,s:1.6,y:126},{w:'santa',x:160},{w:'boss',i:5,x:250,s:1.6,y:126,flip:1},{w:'boss',i:6,x:292,s:1.6,y:126,flip:1}]),
-     text:()=>good()?'Avete trattato la Famiglia con onore: i boss pagano fino all\'ultimo gioiello, chiedono scusa e propongono un nuovo colpo. Stavolta soci alla pari. Si festeggia tutti insieme a New York!':'Spennati e umiliati, i sette boss scappano in gommone giurando vendetta. La banda si tiene tutto il malloppo. E stanotte si festeggia.',end:'Fine 🎆'}
-  ].map(p=>({...p,title:typeof p.title==='function'?(good()?'Soci alla pari':'Tutto il malloppo'):p.title})),()=>{delete P.pend;saveP();showEnd(true,true)});
+    {k:'EPILOGO',title:'Il malloppo',art:art([{w:'fire'},{w:'star',x:160,y:46},{w:'santa',x:160}]),text:()=>heroName()+' sfonda la porta: sette sacchi di gioielli, uno per boss. La banda al completo si guarda in silenzio. Poi qualcuno dal fondo: «Ci hai messo un po\'. E fatti una doccia.»'},
+    {k:'EPILOGO',title:'Tutto il malloppo',art:art([{w:'fire'},{w:'boss',i:0,x:35,s:1.6,y:126},{w:'boss',i:1,x:80,s:1.6,y:126},{w:'santa',x:160},{w:'boss',i:5,x:250,s:1.6,y:126,flip:1},{w:'boss',i:6,x:292,s:1.6,y:126,flip:1}]),
+     text:'Spennati e umiliati, i sette boss scappano in gommone giurando vendetta. La banda si riprende la sua parte, con gli interessi. E stanotte si festeggia.'},
+    prizePage(6,st)
+  ],()=>fin(()=>showEnd(true,true)),6);
 }
 
 /* ---------- guida ---------- */
@@ -1182,6 +1187,8 @@ const WINFO={
   spu:{sp:'Rallenta del 50% ad area',tx:'Il secchiello del ghiaccio con la bottiglia sempre pronta. Il tappo fa poco danno, ma la schiuma rallenta tutti i nemici colpiti: mettilo prima delle armi pesanti.'},
   gir:{sp:'Colpisce tutti i nemici intorno',tx:'Una roulette portata via dal casinò dei boss, con una girandola accesa al centro. Gittata corta, ma brucia in continuazione chiunque le passi accanto: rende al massimo negli angoli, dove il sentiero le gira intorno.'},
   mor:{sp:'Colpo enorme ad area, lentissimo',tx:'La cassaforte dei boss, svuotata e trasformata in mortaio. Gittata enorme e danno devastante, ma ricarica lenta: è l\'arma contro boss e Spaccaossa. È anche la torretta più robusta.'},
+  idr:{sp:'Getto rapido che rallenta il bersaglio',tx:'Un idrante da marciapiede, di quelli rossi che in America trovi a ogni angolo, con la manichetta sempre aperta. Fa poco danno ma non smette mai, e ogni nemico colpito rallenta: tienilo vicino alle armi lente.'},
+  slt:{sp:'Colpo pesante che ignora le corazze',tx:'Una slot machine portata via da Las Vegas. Tira la leva e spara un gettone d\'oro a lunghissima distanza: un colpo solo, lento, ma passa attraverso qualsiasi corazza. È l\'arma contro blindati e boss.'},
   off:{sp:'Non attacca: ripara ogni secondo la torretta più danneggiata nel raggio',tx:'Il garage dei meccanici della banda. Non spara: aggiusta da sola le torrette vicine, partendo da quella messa peggio, così non devi più toccare Ripara. Mettila al centro delle tue difese; non ripara sé stessa.'}
 };
 const EINFO={
@@ -1411,6 +1418,24 @@ function drawTower(c,type,lvl,ang,t,fl){
     circ(c,0,-6,8.5,L3?'#7a1f24':'#14703b');{const a=t*3;circ(c,Math.cos(a)*13,-6+Math.sin(a)*13,1.8,'#fff')}
     if(L3){c.save();c.translate(0,-6);c.rotate(-t*5);for(let i=0;i<4;i++){c.rotate(TAU/4);circ(c,21,0,2.6,'#ff8a3b');circ(c,21,0,1.2,'#fff')}c.restore()}
     const na=L3?9:L2?7:5;c.save();c.translate(0,-6);c.rotate(t*(7+lvl));for(let i=0;i<na;i++){c.rotate(TAU/na);c.strokeStyle=i%2?'#fff':'#ffd23b';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(6,-5,10,1);c.stroke();circ(c,10,1,2,'#fff')}circ(c,0,0,3,'#7a3b00');c.restore()}
+  else if(type==='idr'){ // idrante da marciapiede
+    c.fillStyle='#5b5f6e';rr(c,-13,13,26,6,2);c.fill();
+    const R1=L3?'#c21f2c':'#d8332f',R2='#8f1620';
+    c.fillStyle=R2;rr(c,-15,-6,6,9,2);c.fill();rr(c,9,-6,6,9,2);c.fill();circ(c,-15,-1.5,3.2,L2?GD:'#c9ced9');circ(c,15,-1.5,3.2,L2?GD:'#c9ced9');
+    c.fillStyle=R1;rr(c,-10,-14,20,28,4);c.fill();c.fillStyle='#ffffff30';rr(c,-8,-12,4,24,2);c.fill();c.fillStyle=R2;c.fillRect(-11,8,22,3);c.fillRect(-11,-9,22,2.5);
+    c.fillStyle=L2?GD:R1;c.beginPath();c.arc(0,-14,9,Math.PI,0);c.closePath();c.fill();c.fillStyle=L3?GD:'#c9ced9';rr(c,-3,-27,6,5,1.5);c.fill();
+    if(L3){c.strokeStyle=GD;c.lineWidth=1.4;c.beginPath();c.moveTo(-10,2);c.lineTo(10,2);c.stroke()}
+    c.save();c.translate(0,-3);c.rotate(ang);c.fillStyle='#2b2f3a';rr(c,4,-3.5,13,7,2);c.fill();c.fillStyle=L2?GD:'#c9ced9';rr(c,15,-4.5,5,9,1.5);c.fill();
+    {const ph=(t*6)%1;c.globalAlpha=.8*(1-ph);circ(c,22+ph*7,Math.sin(t*20)*1.5,2.2,'#5ad1ff');c.globalAlpha=1}c.restore()}
+  else if(type==='slt'){ // slot machine del casinò
+    c.fillStyle='#3a2313';rr(c,-15,13,30,6,2);c.fill();
+    c.strokeStyle='#8f96ad';c.lineWidth=2.4;c.lineCap='round';{const lv=Math.sin(t*2.2)*.35;c.beginPath();c.moveTo(14,-2);c.lineTo(20,-12-lv*8);c.stroke();circ(c,20,-13-lv*8,3.4,'#e0245e');circ(c,19,-14-lv*8,1.1,'#fff')}
+    c.fillStyle=L3?'#7a1560':'#9c1f6a';rr(c,-14,-26,28,40,5);c.fill();c.fillStyle='#ffffff26';rr(c,-12,-24,5,36,2);c.fill();
+    c.fillStyle=L2?GD:'#ffd23b';rr(c,-11,-24,22,7,2);c.fill();c.fillStyle='#7a1560';c.font="6px 'Lilita One',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(L3?'JACKPOT':'SLOT',0,-20.3);
+    c.fillStyle='#fff';rr(c,-11,-14,22,12,2);c.fill();c.strokeStyle='#23252e';c.lineWidth=1;c.beginPath();c.moveTo(-3.7,-14);c.lineTo(-3.7,-2);c.moveTo(3.7,-14);c.lineTo(3.7,-2);c.stroke();
+    for(let i=-1;i<=1;i++){if(L3){c.fillStyle='#d8142f';c.font="9px 'Lilita One',sans-serif";c.fillText('7',i*7.3,-7.6)}else circ(c,i*7.3,-8,2.6,['#d8142f','#1f9d55','#ffd23b'][(i+1+Math.floor(t*(L2?3:2)))%3])}
+    c.fillStyle='#23252e';rr(c,-9,2,18,6,2);c.fill();for(let i=-1;i<=1;i++)circ(c,i*5,8.5-Math.abs(i),2.2,GD);
+    {const bl=Math.sin(t*8)>0;circ(c,0,-28,3.2,bl?'#ffd23b':'#e0245e');circ(c,-1,-29,1,'#fff')}}
   else if(type==='off'){ // officina degli elfi
     c.fillStyle=L3?'#f3e3b0':'#d5dae2';rr(c,-17,-6,34,24,3);c.fill();c.fillStyle='#2b2d35';rr(c,-9,1,18,17,2);c.fill();c.fillStyle='#8f96a3';for(let y=2;y<10;y+=3)c.fillRect(-9,y,18,2);c.fillStyle='#ffc95c';c.globalAlpha=.55;c.fillRect(-9,11,18,7);c.globalAlpha=1;
     if(L2){c.fillStyle='#8a4b3a';c.fillRect(8,-22,6,12);c.fillStyle='#fff';c.fillRect(7,-24,8,3);for(let k=0;k<3;k++){const ph=(t*.7+k/3)%1;c.globalAlpha=.5*(1-ph);circ(c,11+Math.sin(t*2+k)*2,-26-ph*14,2.5+ph*3,'#fff');c.globalAlpha=1}}
@@ -1520,7 +1545,9 @@ function render(){
   ctx.save();heroAnimPre();drawSanta(ctx,HX,FY+64,1.25,t);ctx.restore();heroAnimPost();
   // proiettili
   for(const p of G.shots){ctx.save();ctx.translate(p.x,p.y);
-    if(p.k==='pet'){ctx.rotate(p.ang||0);ctx.fillStyle='#d8142f';rr(ctx,-6,-2.5,12,5,2);ctx.fill();circ(ctx,-7,0,3,'#ffd23b')}
+    if(p.k==='pet'&&p.w===1){circ(ctx,0,0,4.2,'#5ad1ff');circ(ctx,-1.2,-1.2,1.5,'#fff')}
+    else if(p.k==='pet'&&p.w===2){circ(ctx,0,0,5.5,'#b8860b');circ(ctx,0,0,4.3,'#ffd23b');ctx.fillStyle='#8a5a04';ctx.fillRect(-.8,-2.6,1.6,5.2)}
+    else if(p.k==='pet'){ctx.rotate(p.ang||0);ctx.fillStyle='#d8142f';rr(ctx,-6,-2.5,12,5,2);ctx.fill();circ(ctx,-7,0,3,'#ffd23b')}
     else if(p.k==='raz'){ctx.rotate(p.ang||0);ctx.fillStyle='#c9a36a';ctx.fillRect(-16,-1,14,2);ctx.fillStyle='#fff';rr(ctx,-6,-4,14,8,3);ctx.fill();ctx.fillStyle=p.col;ctx.fillRect(-3,-4,3,8);ctx.fillRect(3,-4,3,8);ctx.fillStyle='#d8142f';ctx.beginPath();ctx.moveTo(8,-5);ctx.lineTo(16,0);ctx.lineTo(8,5);ctx.fill()}
     else if(p.k==='spu'){ctx.rotate(t*14);ctx.fillStyle='#c9a36a';rr(ctx,-5,-4,10,8,2);ctx.fill();ctx.fillStyle='#e8d3a6';ctx.fillRect(-5,-4,4,8)}
     else if(p.k==='e'){circ(ctx,0,0,8,p.col);ctx.strokeStyle='#000a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,8,0,TAU);ctx.stroke()}
@@ -1579,14 +1606,14 @@ function buildBar(){
   const bar=$('bar');bar.innerHTML='';
   for(const k of TK){const b=document.createElement('button');b.className='tb';b.dataset.k=k;const lk=!isUnl(k);
     const c=document.createElement('canvas');c.width=c.height=88;const x=c.getContext('2d');x.setTransform(1.72,0,0,1.72,44,55);drawTower(x,k,0,-Math.PI/2,0,0);
-    const n=document.createElement('span');n.className='nm';n.textContent=innerWidth<900?{pet:'Petardi',raz:'Razzi',tes:'Tesla',spu:'Spumante',gir:'Roulette',mor:'Cassaforte',off:'Officina'}[k]:TT[k].name;const eb=document.createElement('span');eb.className='el';eb.textContent=EL[WEL[k]].i;b.append(eb);const co=document.createElement('span');co.className='c';co.textContent=lk?'🔒 '+unlTxt(k).replace('Cap. ','').replace(' · Missione ','-'):'💵'+TT[k].cost;if(lk){b.dataset.lk=1;b.style.filter='grayscale(1)'}
-    b.style.setProperty('--tc',TT[k].col);const wn=document.createElement('span');wn.className='win';wn.append(c);b.append(n,wn,co);b.style.touchAction='none';b.onpointerdown=ev=>{if(lk||!G||G.over||G.gold<TT[k].cost)return;DR={k,id:ev.pointerId,sx:ev.clientX,sy:ev.clientY,on:false,touch:ev.pointerType!=='mouse'};try{b.setPointerCapture(ev.pointerId)}catch(e){}};b.onpointermove=dragMove;b.onpointerup=dragEnd;b.onpointercancel=()=>{if(DR&&DR.on){build=null;hover=null;ui()}DR=null};
+    const n=document.createElement('span');n.className='nm';n.textContent=innerWidth<900?{pet:'Petardi',raz:'Razzi',tes:'Tesla',spu:'Spumante',gir:'Roulette',mor:'Cassaforte',off:'Officina',idr:'Idrante',slt:'Slot'}[k]:TT[k].name;const eb=document.createElement('span');eb.className='el';eb.textContent=EL[WEL[k]].i;b.append(eb);const co=document.createElement('span');co.className='c';co.textContent=lk?'🔒 '+unlTxt(k).replace('Cap. ','').replace(' · Missione ','-'):'💵'+TT[k].cost;if(lk){b.dataset.lk=1;b.style.filter='grayscale(1)'}
+    b.style.setProperty('--tc',TT[k].col);const wn=document.createElement('span');wn.className='win';wn.append(c);b.append(n,wn,co);b.style.touchAction='pan-x';b.onpointerdown=ev=>{if(lk||!G||G.over||G.gold<TT[k].cost)return;DR={k,id:ev.pointerId,sx:ev.clientX,sy:ev.clientY,on:false,touch:ev.pointerType!=='mouse'};try{b.setPointerCapture(ev.pointerId)}catch(e){}};b.onpointermove=dragMove;b.onpointerup=dragEnd;b.onpointercancel=()=>{if(DR&&DR.on){build=null;hover=null;ui()}DR=null};
     b.onclick=()=>{if(skipClick){skipClick=false;return}initAudio();if(lk){S.err();info('🔒 '+TT[k].name+': si sblocca completando '+unlTxt(k),3);return}build=build===k?null:k;sel=null;hover=null;info('');ui()};bar.append(b)}
 }
 function showEnd(win,final){
   if(P.run){delete P.run;saveP()}
   $('ovEnd').style.display='flex';$('et').textContent=win?(final?'VITTORIA! 🎆':'MAPPA SUPERATA!'):'FORTEZZA INVASA!';
-  $('ep').textContent=win?(final?(P.honor>=4?'Finale «Soci alla pari»: la banda ha riavuto la sua parte e i boss, pentiti, fanno festa con voi.':'Finale «Tutto il malloppo»: la banda si è presa tutto e i boss sono scappati giurando vendetta…'):(isBM(G.level,G.mis)?'Hai battuto di nuovo '+BOSSES[G.level].n+' in '+MAPS[G.level].n+'.':'Hai rigiocato la missione '+(G.mis+1)+' del capitolo '+(G.level+1)+'.')):'I cattivi si sono imbucati alla festa all\'ondata '+G.wave+' di '+MAPS[G.level].n+'. La banda conta su di te: riprova!';
+  $('ep').textContent=win?(final?'La banda si è ripresa tutto il malloppo e i boss sono scappati giurando vendetta…':(isBM(G.level,G.mis)?'Hai battuto di nuovo '+BOSSES[G.level].n+' in '+MAPS[G.level].n+'.':'Hai rigiocato la missione '+(G.mis+1)+' del capitolo '+(G.level+1)+'.')):'I cattivi si sono imbucati alla festa all\'ondata '+G.wave+' di '+MAPS[G.level].n+'. La banda conta su di te: riprova!';
   if(!win&&G.endless){const w=Math.max(0,G.wave-1),cc=w*14;if(!P.rec)P.rec={};const old=P.rec[G.level]||0,nr=w>old;if(nr)P.rec[G.level]=w;P.coins=(P.coins||0)+cc;saveP();$('et').textContent=nr?'NUOVO RECORD! 🏆':'FINE DELLA CORSA';$('ep').textContent='Sopravvivenza in '+MAPS[G.level].n+': hai superato '+w+' ondate'+(nr?' (prima '+old+')':' · record '+old)+'. Premio: +'+cc+' 🪙.'}
   else if(!win){const cc=15*G.wave;P.coins=(P.coins||0)+cc;saveP();$('ep').textContent+=' Premio di consolazione: +'+cc+' 🪙.'}
   if(!win)S.lose();else if(final){lastK.jingle=0;S.jingle()}
@@ -1691,7 +1718,7 @@ function openCards(){
 }
 function chip(box,t){const d=document.createElement('span');d.className='chip';d.textContent=t;box.append(d)}
 function bonusChips(box){
-  chip(box,'🪙 '+(P.coins||0));chip(box,'📖 Capitoli '+P.cleared+'/7');chip(box,'🎯 Missioni '+P.prog+'/'+TOT);chip(box,'⭐ '+Object.values(P.st||{}).reduce((a,b)=>a+b,0)+'/'+TOT*3);chip(box,'❤️ Vite '+Math.max(12,P.lives));chip(box,'🤝 Onore '+P.honor);
+  chip(box,'🪙 '+(P.coins||0));chip(box,'📖 Capitoli '+P.cleared+'/7');chip(box,'🎯 Missioni '+P.prog+'/'+TOT);chip(box,'⭐ '+Object.values(P.st||{}).reduce((a,b)=>a+b,0)+'/'+TOT*3);chip(box,'❤️ Vite '+Math.max(12,P.lives));
   if(P.dmgMul>1)chip(box,'💥 Danno +'+Math.round((P.dmgMul-1)*100)+'%');if(P.rngMul>1)chip(box,'🎯 Gittata +'+Math.round((P.rngMul-1)*100)+'%');
   if(P.hpMul>1)chip(box,'🛡️ Vita torrette +'+Math.round((P.hpMul-1)*100)+'%');if(P.finMax<45)chip(box,'🎆 Mossa finale ogni '+P.finMax+'s');if(P.bank)chip(box,'💵 Bottino +'+P.bank);
 }
@@ -1722,7 +1749,6 @@ function mapThumb(M){const c=document.createElement('canvas');c.width=96;c.heigh
   x.strokeStyle=M.th.pa;x.lineWidth=6;x.lineJoin='round';x.beginPath();M.wp.forEach(([cc,r],k)=>x[k?'lineTo':'moveTo'](cc*8+4,r*8+4));x.stroke();return c}
 function openProg(){
   $('ovProg').style.display='flex';$('ovProg').scrollTop=0;const c=$('progC');c.innerHTML='';bonusChips(c);
-  chip(c,P.cleared>=7?(P.honor>=4?'🏁 Finale: Soci alla pari':'🏁 Finale: Tutto il malloppo'):'🔮 Finale in vista: '+(P.honor>=4?'Soci alla pari':'servono '+(4-P.honor)+' scelte d\'onore'));
   const L=$('progL');L.innerHTML='';
   if(P.ch&&P.ch.intro){const d=document.createElement('div');d.className='card';const r=document.createElement('div');const b=document.createElement('b');b.textContent='Prologo';const t=document.createElement('div');t.className='tx';t.textContent='La tua scelta: '+P.ch.intro;r.append(b,t);d.append(r);L.append(d)}
   MAPS.forEach((M,i)=>{const done=i<P.cleared,open=i<=P.cleared,st=(P.stats||{})[i],d=document.createElement('div');d.className='card';d.style.opacity=open?1:.5;
@@ -1742,11 +1768,11 @@ function openLook(){
 }
 $('menuB').onclick=()=>openMenu();$('resume').onclick=()=>{$('ovStart').style.display='none'};
 $('mMaps').onclick=()=>{if(!P.intro){$('play').click();return}openMaps()};$('mapBack').onclick=()=>openMenu();
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{initAudio();mpGo(+b.dataset.p,true)});$('pages').addEventListener('scroll',()=>{const p=$('pages'),i=Math.round(p.scrollLeft/Math.max(1,p.clientWidth));if(i!==MP&&$('ovStart').style.display!=='none'&&p.clientWidth){MP=i;mpSet()}},{passive:true});addEventListener('resize',()=>mpGo());
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{initAudio();mpGo(+b.dataset.p,true)});$('pages').addEventListener('scroll',()=>{const p=$('pages'),i=Math.round(p.scrollLeft/Math.max(1,p.clientWidth));if(i!==MP&&$('ovStart').style.display!=='none'&&p.clientWidth){MP=i;mpSet()}},{passive:true});addEventListener('resize',()=>mpGo());{const pg=$('pages');let d=null;pg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')d={x:e.clientX,s:pg.scrollLeft,m:0}});addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>8){d.m=1;pg.style.scrollSnapType='none'}if(d.m)pg.scrollLeft=d.s-dx});addEventListener('pointerup',e=>{if(!d)return;const dx=e.clientX-d.x,m=d.m;d=null;if(m){pg.style.scrollSnapType='';mpGo(Math.max(0,Math.min(2,MP+(dx<-50?1:dx>50?-1:0))),true);const sup=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',sup,{capture:true,once:true});setTimeout(()=>removeEventListener('click',sup,true),80)}})}
 $('setVib').onclick=()=>{P.vib=P.vib===0?1:0;saveP();setUi();buzz(40)};$('setAuto').onclick=()=>{P.autoW=P.autoW?0:1;if(G)G.auto=!!P.autoW;saveP();setUi()};$('setSp').onclick=()=>{P.sp0=(P.sp0||1)%4+1;if(G)G.speed=P.sp0;saveP();setUi()};
 $('mCards').onclick=()=>openCards();$('mColl').onclick=()=>openColl();$('mShare').onclick=shareGame;$('mProg').onclick=()=>openProg();$('mArmi').onclick=()=>openGuide('armi');$('mCatt').onclick=()=>openGuide('cattivi');$('mLook').onclick=()=>openLook();
 $('mHelp').onclick=()=>{const h=$('helpTx');h.style.display=h.style.display==='none'?'block':'none';h.textContent='La storia: i sette boss vi hanno incastrati dopo la rapina e si sono tenuti il malloppo. Non c\'è nessuno da salvare: ci sono solo soldi da riprendere, un boss alla volta. 1) Scegli un\'arma in basso e trascinala sul terreno libero. 2) Premi ▶ Ondata. 3) Tocca una torretta per potenziarla, ripararla o venderla. 4) Nelle ultime tre missioni di ogni capitolo, all\'ultima ondata arriva il boss, che può distruggerti le torrette. 5) Ogni nemico ha armi che lo distruggono e armi a cui resiste: guardale in Armi e Cattivi. 6) La mossa finale del tuo personaggio colpisce tutti i nemici. 7) Batti il boss tre volte per passare al capitolo successivo: a ogni capitolo finito un nuovo membro entra nella banda, e nel capitolo 7 combattono tutti insieme.'};
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).style.display='none';openMenu()});
+document.querySelectorAll('.ov .back,#mapBack').forEach(b=>{const o=b.closest('.ov');if(o)o.prepend(b);b.textContent='‹ Indietro'});document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).style.display='none';openMenu()});
 $('gClose').onclick=()=>{$('ovGuide').style.display='none'};
 document.querySelectorAll('#ovGuide [data-tab]').forEach(b=>b.onclick=()=>openGuide(b.dataset.tab));
 $('cl').onclick=()=>{sel=null;ui()};
@@ -1820,7 +1846,7 @@ function start(d){
 }
 window.claude?.hot?.snapshot?.(()=>({P}));
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-window.__td={openMenu,openColl,openLook,CORD,finale,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
+window.__td={openMenu,bossStory,openColl,openLook,CORD,finale,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 </script>
 </body>
