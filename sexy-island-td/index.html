@@ -141,6 +141,10 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
         <button class="tile" id="mShare"><span>📤</span><b>Sfida un amico</b><small>Condividi il tuo punteggio</small></button>
         <button class="tile" id="mHelp"><span>❓</span><b>Come si gioca</b><small>Regole in breve</small></button>
       </div>
+      <div style="background:#14082ecc;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:14px;font-weight:700;text-align:left;width:100%;max-width:420px;box-sizing:border-box">
+        <label style="display:flex;align-items:center;gap:8px">🎵 Musica <input type="range" id="volM" min="0" max="100" step="5" style="flex:1"><span id="volMv" style="min-width:38px;text-align:right"></span></label>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:6px">🔊 Effetti <input type="range" id="volS" min="0" max="100" step="5" style="flex:1"><span id="volSv" style="min-width:38px;text-align:right"></span></label>
+      </div>
       <div style="margin:4px 0 8px"><button class="hb" id="rMis" style="display:none">🔄 Ricomincia la missione</button> <button class="hb" id="rAll">🗑️ Ricomincia tutto da capo</button></div>
       <p id="helpTx" style="display:none;font-size:13px;text-align:left;background:#14082ecc;border-radius:12px;padding:10px 12px"></p>
     </div>
@@ -432,10 +436,10 @@ function mkTower(c,r,type,lvl,spent){const t={c,r,x:c*CS+30,y:r*CS+30,type,lvl:l
 let sel=null,build=null,hover=null;
 
 /* ---------- audio ---------- */
-let AC=null,muted=false,musicOn=true,MG=null,MUS=null,NB=null;const lastK={};
+let AC=null,muted=false,musicOn=true,MG=null,MUS=null,SX=null,NB=null;const vM=()=>(P.vm==null?70:P.vm)/100,vS=()=>(P.vs==null?80:P.vs)/100,setVol=()=>{if(!AC)return;MUS.gain.value=musicOn?vM():0;SX.gain.value=vS()/.8};const lastK={};
 function initAudio(){
   if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const cp=AC.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=8;cp.attack.value=.003;cp.release.value=.15;MG=AC.createGain();MG.gain.value=muted?0:2.4;MG.connect(cp);cp.connect(AC.destination);MG.cpOut=cp;
-    MUS=AC.createGain();MUS.gain.value=musicOn?.7:0;MUS.connect(MG);
+    MUS=AC.createGain();MUS.connect(MG);SX=AC.createGain();SX.connect(MG);setVol();
     NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let k=0;k<a.length;k++)a[k]=Math.random()*2-1;
     musicFx();setInterval(musicTick,90)}catch(e){AC=null}}
   if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});
@@ -444,11 +448,11 @@ function can(k,ms){if(!AC||muted)return false;const n=performance.now();if(n-(la
 function tone(f,d,type,v,slide,dl,out){
   try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(dl||0);o.type=type||'square';o.frequency.setValueAtTime(f,t);
   if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+d);
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out||MG);o.start(t);o.stop(t+d+.02)}catch(e){}
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out||SX);o.start(t);o.stop(t+d+.02)}catch(e){}
 }
 function nz(d,v,ft,f,q,f2,dl){
   try{const src=AC.createBufferSource(),g=AC.createGain(),fl=AC.createBiquadFilter(),t=AC.currentTime+(dl||0);src.buffer=NB;fl.type=ft||'lowpass';fl.frequency.setValueAtTime(f||1000,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q||1;
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(fl);fl.connect(g);g.connect(MG);src.start(t,Math.random()*.6,d+.05)}catch(e){}
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(fl);fl.connect(g);g.connect(SX);src.start(t,Math.random()*.6,d+.05)}catch(e){}
 }
 const arp=(ns,st,d,type,v)=>ns.forEach((f,k)=>tone(f,d,type,v,0,k*st));
 const S={
@@ -506,7 +510,7 @@ function musicFx(){
   MB=AC.createGain();LPF=AC.createBiquadFilter();LPF.type='lowpass';LPF.frequency.value=16000;MB.connect(LPF);LPF.connect(MUS);
   FXS=AC.createGain();DLY=AC.createDelay(1);DLY.delayTime.value=.3;const fb=AC.createGain(),df=AC.createBiquadFilter(),cv=AC.createConvolver(),rg=AC.createGain();fb.gain.value=.32;df.type='lowpass';df.frequency.value=2400;
   FXS.connect(DLY);DLY.connect(df);df.connect(fb);fb.connect(DLY);df.connect(MB);cv.buffer=ir;rg.gain.value=.55;FXS.connect(cv);cv.connect(rg);rg.connect(MB);
-  const cv2=AC.createConvolver(),sg=AC.createGain(),so=AC.createGain();cv2.buffer=ir;sg.gain.value=.1;so.gain.value=1;MG.connect(sg);sg.connect(cv2);cv2.connect(so);so.connect(MG.cpOut);
+  const cv2=AC.createConvolver(),sg=AC.createGain(),so=AC.createGain();cv2.buffer=ir;sg.gain.value=.1;so.gain.value=1;SX.connect(sg);sg.connect(cv2);cv2.connect(so);so.connect(MG.cpOut);
 }
 function syn(w,f,t,d,v,o){o=o||{};
   const os=AC.createOscillator(),g=AC.createGain(),a=o.a||.008;os.type=w;os.frequency.setValueAtTime(f,t);if(o.det)os.detune.value=o.det;let n=os;
@@ -1472,7 +1476,10 @@ $('auto').onclick=()=>{G.auto=!G.auto;ui()};
 $('speed').onclick=()=>{const v=[1,2,4,8];G.speed=v[(v.indexOf(G.speed)+1)%4];ui()};
 $('pause').onclick=()=>{G.paused=!G.paused;ui()};
 $('mute').onclick=()=>{muted=!muted;P.mute=muted?1:0;saveP();$('mute').textContent=muted?'🔇':'🔊';if(MG)MG.gain.value=muted?0:2.4};
-$('music').onclick=()=>{musicOn=!musicOn;P.mus=musicOn?1:0;saveP();$('music').classList.toggle('on',musicOn);if(MUS)MUS.gain.value=musicOn?.7:0};
+$('music').onclick=()=>{musicOn=!musicOn;P.mus=musicOn?1:0;saveP();$('music').classList.toggle('on',musicOn);setVol()};
+function volUi(){$('volM').value=Math.round(vM()*100);$('volS').value=Math.round(vS()*100);$('volMv').textContent=$('volM').value+'%';$('volSv').textContent=$('volS').value+'%'}
+$('volM').oninput=()=>{initAudio();P.vm=+$('volM').value;if(P.vm>0&&!musicOn){musicOn=true;P.mus=1;$('music').classList.add('on')}setVol();volUi()};$('volM').onchange=()=>saveP();
+$('volS').oninput=()=>{initAudio();P.vs=+$('volS').value;setVol();volUi()};$('volS').onchange=()=>{saveP();S.coin()};
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button')){initAudio();S.click()}},true);
 $('play').onclick=()=>{initAudio();$('ovStart').style.display='none';if(!P.intro)showStory(INTRO,()=>{P.intro=1;saveP();openMaps('Sette boss, sette capitoli da 5 missioni. Si parte dal tutorial!')},'intro');else openMaps()};
 function wipeAll(){P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:0,stats:{},ch:{},look:P.look,coins:0,cards:{},clv:{},hero:'santa',prog:0,v:2,cls:P.cls,st:{},rec:{},day:P.day,streak:P.streak};saveP();buildBar();startLevel(0,0);openMenu();info('Progressi azzerati: si riparte dal capitolo 1.',4)}
@@ -1506,7 +1513,7 @@ function frame(ts){
   requestAnimationFrame(frame);
 }
 function start(d){
-  loadP(d);syncP();if(!P.look||P.look.hc==null)P.look=Object.assign({},LOOK0);if(!P.stats)P.stats={};if(!P.ch)P.ch={};if(!P.cards)P.cards={};if(!P.clv)P.clv={};if(!P.coins)P.coins=0;if(!P.hero)P.hero='santa';muted=!!P.mute;musicOn=P.mus!==0;$('mute').textContent=muted?'🔇':'🔊';$('music').classList.toggle('on',musicOn);buildBar();if(!loadRun())startLevel(Math.min(P.cleared,6));info('');resize();openMenu();
+  loadP(d);syncP();if(!P.look||P.look.hc==null)P.look=Object.assign({},LOOK0);if(!P.stats)P.stats={};if(!P.ch)P.ch={};if(!P.cards)P.cards={};if(!P.clv)P.clv={};if(!P.coins)P.coins=0;if(!P.hero)P.hero='santa';muted=!!P.mute;musicOn=P.mus!==0;setTimeout(volUi,0);$('mute').textContent=muted?'🔇':'🔊';$('music').classList.toggle('on',musicOn);buildBar();if(!loadRun())startLevel(Math.min(P.cleared,6));info('');resize();openMenu();
   if(P.pend!=null&&BOSSES[P.pend]){$('ovStart').style.display='none';bossStory(P.pend)}
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G&&G.active&&!G.over){G.paused=true;uiDirty=true}try{AC&&AC.suspend()}catch(e){}}else{try{AC&&AC.resume()}catch(e){}}});
   if(d&&d.P){$('ovStart').style.display='none';openMaps()}
