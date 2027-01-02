@@ -110,9 +110,9 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"16:55",
+  aggiornato:"17:30",
   fase:2,
-  nota:"Giro di oggi: le grafiche ridisegnano tutti i personaggi nello stile disegnato (boss, scagnozzi, e tre proposte di stile da far scegliere al capo). Il Fancazzista ricontrolla la difficoltà con Franchino e Marietto. Scritte sfoltite e ricerca sulle animazioni sono consegnate. Le modifiche al gioco vero le applica Chicco dopo averle ricontrollate.",
+  nota:"Ordini nuovi del capo: gioco più difficile e cattivi con abilità (Svelti, Incendiari, Velenosi, Elettrici) che arrivano andando avanti. Chicco le ha scritte nel gioco e le sta misurando; il Fancazzista ha consegnato la taratura dei boss. Le grafiche aspettano la scelta dello stile.",
   agenti:[
     {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva e controlla",reparto:"guida",stato:"lavoro",
      ora:"Ha consegnato i comandi e adesso gira tra le scrivanie: chiede a ognuno come va e ascolta la risposta.",
@@ -129,9 +129,9 @@ const SQUADRA={
     {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"finito",
      ora:"Ha consegnato resistenze e peculiarità dei sette boss. Ora rivede la curva dei boss col Fancazzista.",
      rapporto:"Sette peculiarità provate in partita; scala crescente dal 15% del primo boss al 50% del finale.",consegna:"Regole dei boss: nel gioco."},
-    {id:"analista3",nome:"Fancazzista",ruolo:"jolly: dà una mano a chi serve",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"lavoro",
-     ora:"Ordine nuovo del capo: gioco troppo facile. Con Franchino e Marietto porta i boss a 98% (cap. 1), 87% (cap. 4), 83% (cap. 5), 70% (cap. 6) e 60% (finale) di vittorie per il giocatore medio.",
-     rapporto:"",consegna:""},
+    {id:"analista3",nome:"Fancazzista",ruolo:"jolly: dà una mano a chi serve",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"finito",
+     ora:"Ha consegnato la taratura dei boss: tre ritocchi che portano il giocatore medio a 100 / 97 / 94 / 85 / 83 / 69 / 60% dal capitolo 1 al finale.",
+     rapporto:"8.520 partite sulla copia nuova. Vita dei boss per capitolo e sangue iniziale dei capitoli 4 e 6. Non rispettabile: il giocatore scarso nel finale resta al 5%.",consegna:"Taratura dei boss: applicata, da ritoccare dopo le famiglie."},
     {id:"grafico1",nome:"Spompilova",ruolo:"grafica: i sette boss",reparto:"grafica",stato:"attesa",
      ora:"Ha consegnato i sette boss ridisegnati nello stile degli eroi. Aspetta la scelta dello stile prima di metterli nel gioco.",
      rapporto:"Sette boss ridisegnati, provati in guida, storia, partita e Capitoli senza errori. Tre punti aperti: costano fino al doppio da disegnare, in campo restano più bassi degli eroi, nella lista della guida la testa è tagliata.",consegna:"Boss disegnati: in anteprima."},
