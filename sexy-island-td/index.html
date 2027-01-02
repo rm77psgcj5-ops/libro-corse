@@ -57,7 +57,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .coin::before{content:'$';text-indent:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 .68em/1 system-ui,sans-serif;color:#9a5e06;text-shadow:0 .05em 0 #ffe98a}
 .coin::after{content:'';position:absolute;top:-20%;bottom:-20%;left:0;width:30%;background:linear-gradient(90deg,#fff0,#fffc,#fff0);transform:translateX(-180%) skewX(-20deg);animation:shn 4.5s linear infinite}
 @keyframes specIn{from{transform:translateY(16px) rotate(2deg);opacity:0}}
-#spec::before,#spec::after{content:'';position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#3b0610}#spec::before{left:-6px}#spec::after{right:-6px}
+#spec{-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 6.5px,#000 7px),radial-gradient(circle 7px at 100% 50%,#0000 6.5px,#000 7px);-webkit-mask-composite:source-in;mask:radial-gradient(circle 7px at 0 50%,#0000 6.5px,#000 7px),radial-gradient(circle 7px at 100% 50%,#0000 6.5px,#000 7px);mask-composite:intersect}
 #spec .sb{flex:none;width:38px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--tc,#ffd23b);border-radius:5px 0 0 5px;border-right:2.5px dashed #f8eed2;text-shadow:0 2px 0 #0004}
 #spec .sm{flex:1;min-width:0;padding:5px 8px 5px 9px;display:flex;flex-direction:column;justify-content:center;gap:3px}
 #spec .sn{font-family:'Lilita One',system-ui,sans-serif;font-size:15px;line-height:1;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
