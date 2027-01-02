@@ -26,8 +26,16 @@ button{font:inherit;color:#fff;border:0;cursor:pointer}
 #next{background:#19a34a;border-color:#b9ffce}
 #next.pulse{animation:pl 1s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 5px #19a34a66;transform:scale(1.05)}}
-#finale{background:linear-gradient(90deg,#ff3b6b,#ff8a3b,#ffd23b);color:#3a0010;border-color:#fff;position:relative;overflow:hidden}
-#finale:disabled{filter:grayscale(.9) brightness(.6)}
+.pw{position:absolute;bottom:8px;z-index:4;width:66px;height:66px;border-radius:50%;border:3px solid #fff;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;box-shadow:0 4px 0 #0008,0 0 18px var(--gl,#ffd23b);overflow:visible;animation:pwp 1.3s ease-in-out infinite}
+.pw b{font-size:28px;line-height:1;font-weight:400;position:relative;z-index:1;text-shadow:0 2px 0 #0006}
+.pw small{position:absolute;left:50%;top:-19px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:900;background:#14082ee6;border:1.5px solid var(--gl,#ffd23b);border-radius:9px;padding:1px 7px;letter-spacing:.2px}
+.pw i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#000b calc(var(--p,0)*1turn),#0000 0);pointer-events:none}
+.pw:disabled{animation:none;box-shadow:0 3px 0 #0008;filter:saturate(.45) brightness(.8)}.pw:disabled b{font-size:20px;font-weight:900}
+.pw.on{outline:4px dashed #fff;outline-offset:3px}
+#heroB{left:8px;background:radial-gradient(circle at 35% 30%,var(--c1,#9be35a),var(--c2,#2f7a1c));--gl:var(--c1,#9be35a)}
+#finale{right:8px;background:radial-gradient(circle at 35% 30%,#ffe36b,#ff8a3b 55%,#e0245e);--gl:#ffb13b}
+@keyframes pwp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+body.inmenu .pw{display:none}
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#0b1030}
 canvas#cv{display:block;touch-action:none;border-radius:6px}
 #bar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:5px;background:linear-gradient(#4d0716,#2a030b);border-top:2px solid #ffd76a}
@@ -105,8 +113,6 @@ body.inmenu #bar{display:none}body.inmenu #hud .stat,body.inmenu #hud .hb:not(#m
     <span class="stat">🗺️ <span id="lvl">1</span></span>
     <span class="stat">🌊 <span id="wave">0/5</span></span>
     <span class="sp"></span>
-    <button class="hb" id="finale" title="Gran Finale">🎆 Finale</button>
-    <button class="hb" id="heroB" title="Abilità dell'eroe">🎁</button>
     <button class="hb" id="next">▶ Ondata</button>
     <button class="hb" id="auto" title="Ondate automatiche">AUTO</button>
     <button class="hb" id="speed">x1</button>
@@ -119,6 +125,8 @@ body.inmenu #bar{display:none}body.inmenu #hud .stat,body.inmenu #hud .hb:not(#m
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="info"></div>
+    <button class="pw" id="heroB" title="Mossa speciale"><i></i><b></b><small></small></button>
+    <button class="pw" id="finale" title="Gran Finale"><i></i><b>🎆</b><small>Gran Finale</small></button>
     <div id="tut" style="display:none"></div>
     <div id="panel">
       <h3 id="pt"></h3><p id="pd" style="display:none"></p>
@@ -414,7 +422,7 @@ const TUT=[[
   {tx:'Nel menu ☰ ci sono le schede Armi e Cattivi, con tutti i punti deboli e le mosse dei boss. Consultale quando un nemico non va giù.',ok:1,hl:'#menuB'},
   {tx:'Aggiungi anche una 🔥 Calza Petardi dove preferisci, poi premi ▶ Ondata.',hl:'#next',cond:()=>G.wave>=1},
   {tx:'🎆 Gran Finale: un colpo che danneggia TUTTI i nemici sullo schermo, poi si ricarica. Provalo adesso!',hl:'#finale',cond:()=>G.finCd>0||G.wave>=2},
-  {tx:'Il tasto in alto a destra è la mossa speciale del tuo personaggio e cambia con la classe: premilo quando il sentiero è pieno di nemici (con il biker e il pugile tocca poi il punto da colpire).',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
+  {tx:'Il tasto tondo in basso a sinistra è la mossa speciale del tuo personaggio e cambia con la classe: premilo quando il sentiero è pieno di nemici (con il biker e il pugile tocca poi il punto da colpire).',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
   {tx:'Le barre verdi sopra le torrette sono la loro vita. Boss e Krampus le attaccano: se una è danneggiata, toccala e premi 🔧 Ripara prima che venga distrutta.',ok:1},
   {tx:'Con 🔍 (o con due dita) ingrandisci la mappa; quando è ingrandita la sposti trascinando con un dito.',ok:1,hl:'#zoomB'},
   {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessun regalo perso, ⭐ nessuna torretta persa), monete 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu ☰ → Carte.',ok:1},
@@ -1338,8 +1346,10 @@ function canBuild(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!blocked[r][c]&&!tower
 function ui(){
   uiDirty=false;$('lives').textContent=G.lives;$('gold').textContent=G.gold;$('wave').textContent=G.wave+'/'+wl();$('lvl').textContent=G.endless?(G.level+1)+'-♾️':(G.level+1)+'-'+(G.mis+1);
   $('next').disabled=G.active;$('next').style.opacity=G.active?.4:1;$('next').classList.toggle('pulse',!G.active&&!G.over);
-  {const hb=$('heroB'),mk=heroK()==='mamma';hb.disabled=G.heroCd>0;hb.classList.toggle('on',!!G.aim);{const mv=MOVE[cls()];hb.textContent=G.heroCd>0?(mk?'💋 ':mv[0]+' ')+Math.ceil(G.heroCd)+'s':mk?'💋 Bacio':mv[0]+' '+mv[1]}}
-  $('finale').disabled=G.finCd>0;$('finale').textContent=G.finCd>0?'🎆 '+Math.ceil(G.finCd)+'s':'🎆 Finale';
+  {const hb=$('heroB'),mk=heroK()==='mamma',mv=mk?['💋','Bacio']:MOVE[cls()],cc=mk?['#ff8ab5','#c2185b']:{res:['#9be35a','#2f7a1c'],pic:['#ff6b6b','#a30f22'],mec:['#ffb13b','#b35a00'],tat:['#c58cff','#5a2a9a']}[cls()];
+    if(G.heroCd>(G.hcM||0))G.hcM=G.heroCd;if(G.heroCd<=0)G.hcM=0;hb.disabled=G.heroCd>0;hb.classList.toggle('on',!!G.aim);hb.style.setProperty('--c1',cc[0]);hb.style.setProperty('--c2',cc[1]);hb.style.setProperty('--p',G.heroCd>0?G.heroCd/G.hcM:0);
+    hb.children[1].textContent=G.heroCd>0?Math.ceil(G.heroCd)+'s':mv[0];hb.children[2].textContent=mv[1];
+    const fb=$('finale');fb.disabled=G.finCd>0;fb.style.setProperty('--p',G.finCd>0?Math.min(1,G.finCd/(P.finMax||45)):0);fb.children[1].textContent=G.finCd>0?Math.ceil(G.finCd)+'s':'🎆'}
   $('auto').classList.toggle('on',G.auto);$('speed').textContent='x'+G.speed;$('pause').textContent=G.paused?'▶':'⏸';
   document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.classList.toggle('sel',build===k);b.classList.toggle('no',G.gold<TT[k].cost)});
   const p=$('panel');
