@@ -110,12 +110,12 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"17:50",
+  aggiornato:"18:05",
   fase:2,
   nota:"Spompilova è stata promossa responsabile di grafica e design e ha assunto tre grafici: obiettivo, uno stile a vignette da fumetto in tema con la storia (rapine, gioielli), senza cuciture, uguale in tutto il gioco. Intanto Chicco ha messo nel gioco le famiglie dei cattivi, la taratura dei boss del Fancazzista e la conferma sul tasto Vendi.",
   agenti:[
     {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva e controlla",reparto:"guida",stato:"lavoro",
-     ora:"Ha consegnato i comandi e adesso gira tra le scrivanie: chiede a ognuno come va e ascolta la risposta.",
+     ora:"Aspetta le idee del supervisore: poi nomina un responsabile per ogni reparto (ognuno potrà assumere tre persone) e assegna i compiti a tutti.",
      rapporto:"Mappa del codice del critico, dei nemici e dei boss, più un comando su misura per ognuno degli otto.",consegna:"Otto comandi su misura."},
     {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"finito",
      ora:"Ha consegnato: cinque difetti del critico trovati, quattro confermati dal supervisore.",
@@ -156,8 +156,8 @@ const SQUADRA={
     {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"finito",
      ora:"Ha consegnato le schede dei sette: un gesto-firma a testa e 56 esclamazioni nuove.",
      rapporto:"Sette gesti da 0,7-0,85 secondi provati su copia a fotogrammi fermi, 56 esclamazioni, piano tecnico. Non visto in movimento né su telefono.",consegna:"Schede dei gesti e delle battute."},
-    {id:"supervisore",nome:"Il supervisore",ruolo:"controlla e tira le somme",reparto:"guida",stato:"finito",
-     ora:"Ha chiuso il giro: ha rifatto le misure degli altri e scritto l'elenco finale delle modifiche.",
+    {id:"supervisore",nome:"Il supervisore",ruolo:"controlla, tira le somme e cerca idee nuove",reparto:"guida",stato:"lavoro",
+     ora:"Nuovo incarico fisso dal capo: cerca sempre idee e sviluppi per il gioco, soprattutto per l'online. Sta studiando il codice e scrive l'elenco delle idee da passare a De Rossi.",
      rapporto:"1.636 partite per versione con gli stessi semi: 93% di vittorie prima e dopo, nessun errore. Tre scelte: resistenza in percentuale, critico a contatore, critico dopo la corazza. Resta fuori obiettivo la 6-5 (58%).",consegna:"Rapporto finale e 24 sostituzioni: applicate da Chicco."}
   ]
 };
