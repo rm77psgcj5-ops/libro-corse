@@ -515,6 +515,7 @@ function hurt(e,dmg,pierce,src){
     if(el==='ice'){e.wet=3.5;e.burn=0}else if(el==='fire'){e.burn=2.5;if(e.wet>0)e.wet=Math.max(0,e.wet-1)}
     if(cb&&!(e.ct>0)){e.ct=1.2;ftext(e.x+rnd(-8,8),e.y-e.r-30,cb,'#7ff7ff')}}
   if(vm!==1&&!(e.wt>0)){e.wt=1;ftext(e.x+rnd(-8,8),e.y-e.r-16,vm>1?EL[WEL[src]].i+' DEBOLE!':'resiste',vm>1?'#ffd23b':'#b8c2d0')}
+  if(src){const dd=G.dm||(G.dm={});dd[src]=(dd[src]||0)+Math.min(e.hp,Math.max(1,dmg-(pierce?0:e.armor)))}
   e.hp-=Math.max(1,dmg-(pierce?0:e.armor));e.hit=.12;
   if(e.hp<=0){
     const b=ET[e.t],g=Math.round(b.rw*(G.mod&&G.mod.rw||1));G.gold+=g;G.kills=(G.kills||0)+1;ftext(e.x,e.y-16,'+'+g);
