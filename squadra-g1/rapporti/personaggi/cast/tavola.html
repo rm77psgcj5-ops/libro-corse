@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Prova del cast a fumetto</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--fondo:#ecd7a6;--carta:#fcf6e6;--carta2:#efe2c2;--ink:#2a1a12;--acc:#f3a01b;--per:#cc3018;--pre:#0f7378}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--ink);font:600 14px/1.3 'Fredoka',sans-serif;width:860px;padding:22px 22px 30px}
+h1{font:400 34px/1 'Bungee';margin:0 0 6px;color:var(--per);-webkit-text-stroke:0}h1 b{color:var(--ink);font-weight:400}
+.sot{font-size:15px;max-width:640px;margin:0 0 18px}
+.bollo{position:absolute;right:26px;top:30px;border:3px solid var(--per);color:var(--per);font:400 12px/1.15 'Bungee';padding:6px 12px;transform:rotate(5deg);text-align:center}
+.sez{position:relative;background:var(--carta);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin:0 0 30px;padding:26px 16px 16px}
+.et{position:absolute;left:14px;top:-15px;background:var(--acc);border:3px solid var(--ink);font:400 13px 'Bungee';padding:4px 12px 3px;transform:rotate(-1deg)}
+.et i{font-style:normal;background:var(--ink);color:var(--carta);padding:0 6px;margin-right:8px}
+canvas{display:block}
+.nomi{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font:400 11px/1.15 'Bungee';margin-top:4px}.nomi small{display:block;font:600 11px 'Fredoka';opacity:.75}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ch{border:2.5px solid var(--ink);background:var(--carta);display:grid;grid-template-columns:70px 150px 1fr;gap:6px;padding:8px;align-items:end;position:relative}
+.ch h3{position:absolute;left:8px;top:6px;margin:0;font:400 13px 'Bungee'}.ch h3 small{font:600 11.5px 'Fredoka';opacity:.75;margin-left:6px}
+.ch .og{text-align:center;font-size:10.5px;opacity:.8;padding-top:26px}.ch .og img{max-width:68px;max-height:104px;display:block;margin:0 auto 2px}
+.ch .nu{padding-top:22px}.ch .mi{display:grid;gap:4px;font-size:10px;line-height:1.1}
+.mi div{display:flex;align-items:center;gap:4px;border:2px solid var(--ink);padding:0 6px 0 0}.mi canvas{flex:none}
+.fo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fo figure{margin:0;text-align:center;font-size:12px}.fo img{width:100%;border:3px solid var(--ink);display:block;margin-bottom:5px}
+.nota{font-size:13px;margin:10px 2px 0}
+</style></head><body>
+<h1><b>IL CAST</b> A FUMETTO</h1><div class="bollo">SQUADRA G1<br>TAVOLA DI PROVA</div>
+<p class="sot">Il Colpo: America · palette B «Albo d'epoca». I sette della banda e i sette boss ridisegnati con la stessa mano. È una prova: nel gioco non è entrato niente.</p>
+<div class="sez"><div class="et"><i>A</i>LA BANDA · PETROLIO E SENAPE</div><canvas id="lb"></canvas><div class="nomi" id="nb"></div></div>
+<div class="sez"><div class="et"><i>B</i>I SETTE BOSS · ANTRACITE E POMODORO</div><canvas id="lk"></canvas><div class="nomi" id="nk"></div></div>
+<div class="sez"><div class="et"><i>C</i>UNO PER UNO: COM'È OGGI, COM'È A FUMETTO, QUANTO È GRANDE NEL GIOCO</div><div class="gr" id="gr"></div>
+<p class="nota">Le grandezze sono quelle vere su un telefono largo 390: l'eroe alla base è alto circa 87 px, i compagni in fila circa 44 px, un boss sul percorso circa 52 px.</p></div>
+<div class="sez"><div class="et"><i>D</i>DENTRO LE SCHERMATE VERE (COPIA DI PROVA DEL GIOCO)</div><div class="fo" id="fo"></div></div>
+<script src="cast.js"></script>
+<script>
+const CAST=[['res','Il Ciotto','il biker'],['pic','Il Brasiliano','il pugile'],['mec','Jessica','la meccanica'],['tat','Il Mago','il prestigiatore'],['cas',"Dita d'Oro",'la scassinatrice'],['aut','Il Freccia','l\'autista'],['art','Miccia','l\'artificiere'],
+ ['b0','Gigio','boss del cap. 1'],['b1','Giacomino','boss del cap. 2'],['b2','Jacopino','boss del cap. 3'],['b3','Gianluca','boss del cap. 4'],['b4','Giulio','boss del cap. 5'],['b5','Leo','boss del cap. 6'],['b6','Lollo','il boss finale']];
+const DPR=2,mk=(cv,w,h)=>{cv.width=w*DPR;cv.height=h*DPR;cv.style.width=w+'px';cv.style.height=h+'px';const c=cv.getContext('2d');c.scale(DPR,DPR);return c};
+const dr=(c,k,x,y,s)=>{const f=window.FUM&&FUM[k];if(f)f(c,x,y,s,0);else{c.fillStyle='#2a1a1233';c.fillRect(x-20*s,y-100*s,40*s,100*s)}};
+function fila(id,nid,ks,bg2){const w=778,h=232,c=mk(document.getElementById(id),w,h);c.fillStyle='#f6c45f';c.fillRect(0,0,w,h);c.fillStyle='#fcf6e6';for(let y=8;y<h-40;y+=9)for(let x=(y/9%2)*4.5+4;x<w;x+=9){const r=1.1+2.2*(y/(h-40));c.globalAlpha=.55;c.beginPath();c.arc(x,y,r*.55,0,7);c.fill()}c.globalAlpha=1;
+ c.fillStyle=bg2;c.fillRect(0,h-34,w,34);c.fillStyle='#2a1a12';c.fillRect(0,h-36,w,3);
+ ks.forEach((k,i)=>dr(c,k[0],52+i*110.6,h-18,1.22));
+ document.getElementById(nid).innerHTML=ks.map(k=>'<div>'+k[1]+'<small>'+k[2]+'</small></div>').join('')}
+fila('lb','nb',CAST.slice(0,7),'#0f7378');fila('lk','nk',CAST.slice(7),'#8a3a2a');
+const gr=document.getElementById('gr');
+CAST.forEach((k,i)=>{const boss=i>=7,d=document.createElement('div');d.className='ch';
+ d.innerHTML='<h3>'+k[1]+'<small>'+k[2]+'</small></h3><div class="og"><img src="../oggi/'+(boss?'boss_'+(i-7):'banda_'+k[0])+'.png">oggi</div><div class="nu"><canvas></canvas></div><div class="mi"></div>';
+ gr.append(d);const c=mk(d.querySelector('.nu canvas'),150,168);c.fillStyle='#f6c45f';c.beginPath();c.arc(75,96,60,0,7);c.fill();dr(c,k[0],75,160,1.08);
+ const mi=d.querySelector('.mi');
+ const riga=(bg,s,h,txt,ch)=>{const r=document.createElement('div'),cv=document.createElement('canvas');r.append(cv);const sp=document.createElement('span');sp.innerHTML=txt;r.append(sp);r.style.background=bg;if(ch)r.style.color='#fcf6e6';mi.append(r);const cc=mk(cv,h*1.2+8,h+14);dr(cc,k[0],(h*1.2+8)/2,h+9,s*.92)};
+ if(boss){riga('#ecd7a6',52/110,52,'<b>percorso</b><br>52 px');riga('#0f7378',52/110,52,'<b>percorso</b><br>su scuro',1);riga('#8a8577',52/110,52,'<b>percorso</b><br>su asfalto',1)}
+ else{riga('#fcf6e6',70/110,70,'<b>carta</b><br>70 px');riga('#ecd7a6',44/110,44,'<b>in fila</b><br>44 px');riga('#0f7378',44/110,44,'<b>in fila</b><br>su scuro',1)}});
+const FO=[['f_menu','Il menu'],['f_banda','La pagina della banda'],['f_campo','In campo: tutta la banda e i boss'],['f_storia','La storia']];
+document.getElementById('fo').innerHTML=FO.map(f=>'<figure><img src="'+f[0]+'.png">'+f[1]+'</figure>').join('');
+</script></body></html>
