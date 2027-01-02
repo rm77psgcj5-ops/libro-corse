@@ -42,7 +42,13 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 #panel .row{display:flex;gap:6px}
 #panel button{flex:1;border-radius:10px;padding:8px 6px;font-weight:800;font-size:13px}
 #rep{background:#d08a12}#rep:disabled{background:#555;opacity:.7}#up{background:#19a34a}#up:disabled{background:#555;opacity:.7}#sell{background:#c0392b}#cl{background:#444;flex:0 0 40px!important}
-#tut{position:absolute;left:50%;top:48px;transform:translateX(-50%);background:#ffd23b;color:#3a1500;border:2px solid #fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;pointer-events:none;text-align:center;width:max-content;max-width:92%;z-index:6;box-shadow:0 4px 14px #0008}
+#tut{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#fff8dc;color:#3a1500;border:3px solid #ffd23b;border-radius:14px;padding:9px 12px;font-size:14.5px;font-weight:600;line-height:1.35;text-align:left;width:min(440px,94%);z-index:6;box-shadow:0 6px 20px #000a}
+#tut small{display:block;font-size:10.5px;letter-spacing:.06em;color:#a8183f;font-weight:800;margin-bottom:3px}
+#tut i{font-style:normal;font-size:12.5px;color:#a8183f;font-weight:800}
+.tutB{background:#e8334f;color:#fff;border:none;border-radius:10px;padding:7px 16px;font-size:15px;font-weight:800;animation:tutP 1s infinite}
+.tutS{background:none;border:none;color:#7a5a30;font-size:12px;text-decoration:underline;float:right;padding:8px 0 0}
+.tutHL{outline:4px solid #ffd23b!important;outline-offset:2px;animation:tutP .8s infinite!important;position:relative;z-index:3}
+@keyframes tutP{0%,100%{box-shadow:0 0 0 0 #ffd23bcc}50%{box-shadow:0 0 0 9px #ffd23b00}}
 #info{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#000a;border-radius:10px;padding:5px 12px;font-size:13px;pointer-events:none;text-align:center;max-width:92%;z-index:4}
 .ov{position:absolute;inset:0;background:radial-gradient(#3a0b4dee,#070a22f5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;z-index:10;overflow:auto}
 .ov h1{font-family:'Lilita One',system-ui,sans-serif;font-size:clamp(30px,8vw,52px);margin:0;line-height:1;color:#ffd23b;text-shadow:0 3px 0 #b3123a,0 0 24px #ff3b6b}
@@ -356,20 +362,49 @@ function startLevel(L,m){
   sel=null;build=null;hover=null;$('ovMap').style.display='none';$('ovEnd').style.display='none';
   Z.k=1;clampZ();info('Cap. '+(L+1)+' · Missione '+(m+1)+': '+misName(L,m)+' · '+md.d,6);buildBar();ui();
 }
+function bestCells(){const o=[];for(let r=1;r<14;r++)for(let c=0;c<12;c++)if(canBuild(c,r)){let sc=0;for(let d=0;d<PLEN;d+=20){const q=pathPos(d);if(Math.hypot(q.x-(c*60+30),q.y-(r*60+30))<125)sc++}o.push([sc-r*.3,c,r])}return o.sort((a,b)=>b[0]-a[0])}
+const tCell=n=>()=>{const b=bestCells()[n||0];return b?{c:b[1],r:b[2]}:null},tTower=()=>G.towers[0]?{c:G.towers[0].c,r:G.towers[0].r}:null;
 const TUT=[[
-  ['👋 Tutorial 1/2 · Tocca la 🔥 Calza Petardi nella barra delle armi.',()=>build==='pet'||G.towers.length>0],
-  ['Ora tocca la neve accanto al sentiero per piazzarla.',()=>G.towers.length>=1],
-  ['Bene! Piazzane un\'altra vicino a una curva: lì colpisce più a lungo.',()=>G.towers.length>=2||G.wave>=1],
-  ['Premi ▶ Ondata per far arrivare i nemici.',()=>G.wave>=1],
-  ['Ogni nemico sconfitto dà ✨. Tocca una torretta e premi Potenzia quando hai abbastanza ✨.',()=>G.towers.some(t=>t.lvl>1)||G.wave>=3],
-  ['Perfetto! Resisti a tutte e 3 le ondate: nessuno deve entrare nel cancello della fortezza.',()=>false]],[
-  ['Tutorial 2/2 · Piazza una 💥 Slitta Razzi: esplode ad area e colpisce i gruppi.',()=>G.towers.some(t=>t.type==='raz')],
-  ['Ogni arma ha un elemento e ogni nemico ha punti deboli: li trovi in ☰ → Armi e Cattivi. Ora avvia l\'ondata.',()=>G.wave>=1],
-  ['Le torrette hanno la vita (barra sopra). Se sono danneggiate, toccale e premi 🔧 Ripara.',()=>G.wave>=2],
-  ['🎆 Il Gran Finale colpisce tutti i nemici insieme: usalo quando sono tanti!',()=>G.finCd>0||G.wave>=3],
-  ['Ora sai tutto! Finita questa missione sblocchi lo ❄️ Spumante, l\'arma giusta contro Gigio.',()=>false]]];
-function tutTick(){const el=$('tut');if(!G||G.tut==null||G.over){if(el.style.display!=='none')el.style.display='none';return}
-  const st=TUT[G.mis];while(G.tut<st.length-1&&st[G.tut][1]())G.tut++;if(el.textContent!==st[G.tut][0])el.textContent=st[G.tut][0];el.style.display=$('ovStart').style.display==='none'?'block':'none'}
+  {tx:'Benvenuto a Sexy Island! 🎅 I cattivi sbarcano in alto e seguono il sentiero fino al cancello della fortezza, in basso. Il tuo compito: fermarli prima che entrino.',ok:1},
+  {tx:'🎁 Questi sono i tuoi regali. Ogni nemico che entra nel cancello te ne ruba: se arrivano a zero, hai perso.',ok:1,hl:'#lives'},
+  {tx:'✨ Queste sono le scintille, la tua moneta in partita. Servono per comprare e potenziare le armi; ne guadagni una manciata per ogni nemico sconfitto.',ok:1,hl:'#gold'},
+  {tx:'Tocca la 🔥 Calza Petardi nella barra delle armi: è l\'arma base, economica, spara veloce a un nemico per volta.',hl:'#bar [data-k=pet]',cond:()=>build==='pet'||G.towers.length>0},
+  {tx:'Ora tocca la casella che lampeggia. Le armi si piazzano sul terreno libero, mai sul sentiero.',cell:tCell(0),cond:()=>G.towers.length>=1},
+  {tx:'Ottimo! Piazzane un\'altra sulla nuova casella che lampeggia: vicino alle curve i nemici restano a tiro più a lungo.',cell:tCell(0),hl:'#bar [data-k=pet]',cond:()=>G.towers.length>=2||G.wave>=1},
+  {tx:'Tutto pronto! Premi ▶ Ondata: i nemici arrivano solo quando lo decidi tu, quindi hai tutto il tempo per prepararti.',hl:'#next',cond:()=>G.wave>=1},
+  {tx:'Guarda: le torrette mirano e sparano da sole. I numeri gialli sono le ✨ che guadagni a ogni nemico sconfitto.',cond:()=>!G.active&&G.wave>=1},
+  {tx:'Prima ondata superata! Adesso tocca una delle tue torrette per aprire il suo pannello.',cell:tTower,cond:()=>!!sel||G.towers.some(t=>t.lvl>1)||G.wave>=2},
+  {tx:'Premi Potenzia: più danno, più gittata e più vita. Ogni arma può arrivare al livello 3 (le stelline sotto la torretta).',hl:'#up',cond:()=>G.towers.some(t=>t.lvl>1)||G.wave>=2},
+  {tx:'Nello stesso pannello trovi Vendi (recuperi il 60% di quanto hai speso) e 🔧 Ripara, che serve quando i cattivi danneggiano una torretta.',ok:1},
+  {tx:'Avvia la prossima ondata. Con il tasto x1 acceleri il gioco fino a x8; con AUTO le ondate partono da sole.',hl:'#next',cond:()=>G.wave>=2},
+  {tx:'Ora tocca a te: spendi le ✨ che guadagni in nuove armi o potenziamenti e resisti fino all\'ultima ondata!',cond:()=>false}],[
+  {tx:'Seconda lezione: elementi, punti deboli e poteri speciali. Bastano due minuti.',ok:1},
+  {tx:'Scegli la 💥 Slitta Razzi e mettila sulla casella che lampeggia: i suoi razzi esplodono ad area e colpiscono tutto il gruppo.',hl:'#bar [data-k=raz]',cell:tCell(0),cond:()=>G.towers.some(t=>t.type==='raz')},
+  {tx:'Ogni arma ha un elemento: 🔥 Fuoco, 💥 Esplosione, ⚡ Elettro, ❄️ Ghiaccio. Ogni nemico è debole ad alcune armi e resiste ad altre: quando sopra un nemico leggi DEBOLE! stai usando l\'arma giusta, se leggi "resiste" cambia arma.',ok:1},
+  {tx:'Nel menu ☰ ci sono le schede Armi e Cattivi, con tutti i punti deboli e le mosse dei boss. Consultale quando un nemico non va giù.',ok:1,hl:'#menuB'},
+  {tx:'Aggiungi anche una 🔥 Calza Petardi dove preferisci, poi premi ▶ Ondata.',hl:'#next',cond:()=>G.wave>=1},
+  {tx:'🎆 Gran Finale: un colpo che danneggia TUTTI i nemici sullo schermo, poi si ricarica. Provalo adesso!',hl:'#finale',cond:()=>G.finCd>0||G.wave>=2},
+  {tx:'🎁 Pioggia di regali è il potere di Babbo Natale: premi il tasto, poi tocca un punto del sentiero pieno di nemici.',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
+  {tx:'Le barre verdi sopra le torrette sono la loro vita. Boss e Krampus le attaccano: se una è danneggiata, toccala e premi 🔧 Ripara prima che venga distrutta.',ok:1},
+  {tx:'Con 🔍 (o con due dita) ingrandisci la mappa; quando è ingrandita la sposti trascinando con un dito.',ok:1,hl:'#zoomB'},
+  {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessun regalo perso, ⭐ nessuna torretta persa), monete 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu ☰ → Carte.',ok:1},
+  {tx:'Finisci la missione! Subito dopo sblocchi lo ❄️ Spumante, l\'arma giusta contro il boss Gigio.',cond:()=>false}]];
+let tutShown=-2,tutEl=null;
+function tutTick(){const el=$('tut');
+  if(!G||G.tut==null||G.over){if(tutShown!==-1){tutShown=-1;el.style.display='none';if(tutEl){tutEl.classList.remove('tutHL');tutEl=null}if(G){G.tutP=false;G.tutCell=null}}return}
+  const st=TUT[G.mis];while(G.tut<st.length-1&&!st[G.tut].ok&&st[G.tut].cond())G.tut++;const S0=st[G.tut];
+  G.tutP=!!(S0.ok&&G.active);G.tutCell=S0.cell?S0.cell():null;
+  el.style.display=$('ovStart').style.display==='none'?'block':'none';
+  {const up=!!sel||(G.tutCell&&G.tutCell.r>=8);if(el.dataset.up!==String(up)){el.dataset.up=String(up);el.style.top=up?'44px':'auto';el.style.bottom=up?'auto':'10px'}}
+  const key=G.mis*100+G.tut;if(tutShown===key)return;tutShown=key;
+  if(tutEl){tutEl.classList.remove('tutHL');tutEl=null}
+  if(S0.hl){let t=document.querySelector(S0.hl);if(t&&(S0.hl==='#lives'||S0.hl==='#gold'))t=t.parentElement;if(t){t.classList.add('tutHL');tutEl=t}}
+  el.innerHTML='';const h=document.createElement('small');h.textContent='TUTORIAL '+(G.mis+1)+'/2 · passo '+(G.tut+1)+' di '+st.length;const tx=document.createElement('div');tx.textContent=S0.tx;el.append(h,tx);
+  const row=document.createElement('div');row.style.marginTop='6px';
+  if(S0.ok){const b=document.createElement('button');b.className='tutB';b.textContent='Avanti ▶';b.onclick=()=>{initAudio();S.click();G.tut++;tutTick()};row.append(b)}
+  else{const w=document.createElement('i');w.textContent=G.tut<st.length-1?'👉 Fallo tu per continuare':'';row.append(w)}
+  const sk=document.createElement('button');sk.className='tutS';sk.textContent='Salta il tutorial';sk.onclick=()=>{G.tut=null;tutTick()};row.append(sk);el.append(row);
+}
 function mkTower(c,r,type,lvl,spent){const t={c,r,x:c*CS+30,y:r*CS+30,type,lvl:lvl||1,spent:spent||TT[type].cost,cd:0,ang:-Math.PI/2,fl:0};t.max=towerMax(t);t.hp=t.max;return t}
 let sel=null,build=null,hover=null;
 
@@ -1120,6 +1155,7 @@ function render(){
   ctx.font="bold 15px system-ui,sans-serif";ctx.textAlign='center';for(const x of G.texts){ctx.globalAlpha=Math.min(1,x.life*2);ctx.lineWidth=3;ctx.strokeStyle='#000a';ctx.strokeText(x.s,x.x,x.y);ctx.fillStyle=x.col;ctx.fillText(x.s,x.x,x.y)}
   ctx.globalAlpha=1;
   if(G.aim){ctx.fillStyle='#ffd23b22';ctx.fillRect(0,60,W,780)}
+  if(G.tutCell){const q=G.tutCell,x=q.c*CS+30,y=q.r*CS+30,pu=.5+.5*Math.sin(performance.now()/160);ctx.strokeStyle='#ffd23b';ctx.lineWidth=5;ctx.setLineDash([9,6]);rr(ctx,x-29,y-29,58,58,10);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,210,59,'+(.2+.25*pu)+')';rr(ctx,x-29,y-29,58,58,10);ctx.fill();ctx.font='34px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('👇',x,y-34-pu*12)}
   ctx.restore();
   const bs=G.enemies.find(e=>e.t==='gnomo'&&e.d>0);
   if(bs){const B=BOSSES[bs.boss],k=Math.max(0,bs.hp/bs.max);ctx.fillStyle='#000b';rr(ctx,210,84,480,40,10);ctx.fill();ctx.fillStyle='#444';rr(ctx,220,106,460,10,5);ctx.fill();ctx.fillStyle=B.col;rr(ctx,220,106,Math.max(6,460*k),10,5);ctx.fill();
@@ -1309,7 +1345,7 @@ addEventListener('resize',resize);
 let last=0,heroT=0,finShown=-1;const hero=$('hero').getContext('2d');
 function frame(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(!G.paused&&!G.over&&!storyArt&&$('ovStart').style.display==='none'&&$('ovProg').style.display!=='flex'&&$('ovLook').style.display!=='flex'&&$('ovCards').style.display!=='flex'&&$('ovMap').style.display==='none'&&$('ovGuide').style.display!=='flex')for(let i=0;i<G.speed;i++)update(dt);
+  if(!G.paused&&!G.tutP&&!G.over&&!storyArt&&$('ovStart').style.display==='none'&&$('ovProg').style.display!=='flex'&&$('ovLook').style.display!=='flex'&&$('ovCards').style.display!=='flex'&&$('ovMap').style.display==='none'&&$('ovGuide').style.display!=='flex')for(let i=0;i<G.speed;i++)update(dt);
   else{G.time+=dt;for(const p of G.parts){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}G.parts=G.parts.filter(p=>p.life>0)}
   if(infoT>0){infoT-=dt;if(infoT<=0)info('')}
   const fc=Math.ceil(G.finCd)*100+Math.ceil(G.heroCd||0);if(fc!==finShown){finShown=fc;uiDirty=true}
