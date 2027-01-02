@@ -110,7 +110,7 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"14:35",
+  aggiornato:"14:50",
   fase:2,
   nota:"Nuovo giro: bilanciamento delle statistiche. De Rossi, l'allenatore, ha consegnato i comandi e gira tra le scrivanie; gli specialisti lavorano su colpo critico, boss, soldi in partita e scritte, ognuno su una copia del gioco. Il supervisore aspetta i rapporti. Le modifiche al gioco vero le applica Chicco dopo averle ricontrollate.",
   agenti:[
@@ -129,8 +129,8 @@ const SQUADRA={
     {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"lavoro",
      ora:"Assegna resistenza e difesa dal critico a nemici, scagnozzi e boss secondo il capitolo, con una peculiarità per ogni boss e il finale più forte.",
      rapporto:"",consegna:""},
-    {id:"analista3",nome:"Analista 3",ruolo:"soldi in partita",reparto:"dinamiche",ospite:true,stato:"lavoro",
-     ora:"Misura i dollari ondata per ondata: dove sono pochi all'inizio e dove ne avanzano troppi alla fine.",
+    {id:"analista3",nome:"Analista 3",ruolo:"soldi in partita",reparto:"dinamiche",ospite:true,stato:"finito",
+     ora:"Ha consegnato lo studio sui soldi in partita: applicato al gioco.",
      rapporto:"",consegna:""},
     {id:"grafico1",nome:"Spompilova",ruolo:"grafica: critico in partita ed eroi",reparto:"grafica",stato:"lavoro",
      ora:"Cugina di Spompinei. Dopo il segno del critico, ridisegna gli eroi della banda nello stile dei boss, con i gadget personalizzabili.",
@@ -141,11 +141,11 @@ const SQUADRA={
     {id:"ricercatore3",nome:"Grafico 3",ruolo:"scritte in partita",reparto:"grafica",ospite:true,stato:"lavoro",
      ora:"Sfoltisce le scritte che coprono il campo e rende speciali solo le combinazioni, con un effetto dedicato per ognuna.",
      rapporto:"",consegna:""},
-    {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: critico negli altri giochi",reparto:"ricerca",stato:"finito",
-     ora:"Ha consegnato la ricerca su come gli altri giochi bilanciano il critico.",
+    {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: come si animano i personaggi",reparto:"ricerca",stato:"lavoro",
+     ora:"Cerca come gli altri giochi danno carattere ai personaggi: battute, esclamazioni, reazione al tocco della carta.",
      rapporto:"",consegna:""},
-    {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: boss negli altri giochi · ex muratore",reparto:"ricerca",stato:"finito",
-     ora:"Ha consegnato sette schede, una per boss, su come farli crescere e distinguerli.",
+    {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"lavoro",
+     ora:"Studia i sette della banda uno per uno e prepara per ognuno gesto tipico al tocco, pose ed esclamazioni.",
      rapporto:"",consegna:""},
     {id:"supervisore",nome:"Il supervisore",ruolo:"controlla e tira le somme",reparto:"guida",stato:"attesa",
      ora:"Aspetta i rapporti: poi prova i valori finali su migliaia di partite e scrive l'elenco delle modifiche.",
