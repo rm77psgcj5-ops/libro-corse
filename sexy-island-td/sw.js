@@ -1,5 +1,5 @@
 // Fa aprire il gioco anche senza connessione. Cambia V a ogni nuova versione.
-const V='sexy-island-v30';
+const V='sexy-island-v31';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sexy-island-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
