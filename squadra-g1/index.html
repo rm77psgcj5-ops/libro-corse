@@ -110,7 +110,7 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"14:20",
+  aggiornato:"14:35",
   fase:2,
   nota:"Nuovo giro: bilanciamento delle statistiche. De Rossi, l'allenatore, ha consegnato i comandi e gira tra le scrivanie; gli specialisti lavorano su colpo critico, boss, soldi in partita e scritte, ognuno su una copia del gioco. Il supervisore aspetta i rapporti. Le modifiche al gioco vero le applica Chicco dopo averle ricontrollate.",
   agenti:[
@@ -132,20 +132,20 @@ const SQUADRA={
     {id:"analista3",nome:"Analista 3",ruolo:"soldi in partita",reparto:"dinamiche",ospite:true,stato:"lavoro",
      ora:"Misura i dollari ondata per ondata: dove sono pochi all'inizio e dove ne avanzano troppi alla fine.",
      rapporto:"",consegna:""},
-    {id:"grafico1",nome:"Grafico 1",ruolo:"il critico in partita",reparto:"grafica",stato:"lavoro",
-     ora:"Fotografa scene affollate e disegna un segno di critico più chiaro e più bello.",
+    {id:"grafico1",nome:"Spompilova",ruolo:"grafica: critico in partita ed eroi",reparto:"grafica",stato:"lavoro",
+     ora:"Cugina di Spompinei. Dopo il segno del critico, ridisegna gli eroi della banda nello stile dei boss, con i gadget personalizzabili.",
      rapporto:"",consegna:""},
-    {id:"grafico2",nome:"Grafico 2",ruolo:"statistiche nei menu",reparto:"grafica",stato:"lavoro",
-     ora:"Ridisegna le statistiche di armi, cattivi e boss come schede con icone e barrette.",
+    {id:"grafico2",nome:"Spompinei",ruolo:"grafica: statistiche nei menu ed eroi",reparto:"grafica",stato:"lavoro",
+     ora:"Cugina di Spompilova. Ha consegnato le schede delle statistiche; ora lavora con la cugina sugli eroi nello stile dei boss.",
      rapporto:"",consegna:""},
     {id:"ricercatore3",nome:"Grafico 3",ruolo:"scritte in partita",reparto:"grafica",ospite:true,stato:"lavoro",
      ora:"Sfoltisce le scritte che coprono il campo e rende speciali solo le combinazioni, con un effetto dedicato per ognuna.",
      rapporto:"",consegna:""},
-    {id:"ricercatore1",nome:"Ricercatore 1",ruolo:"critico negli altri giochi",reparto:"ricerca",stato:"lavoro",
-     ora:"Cerca come i giochi del genere bilanciano colpo critico, resistenze e tetti massimi.",
+    {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: critico negli altri giochi",reparto:"ricerca",stato:"finito",
+     ora:"Ha consegnato la ricerca su come gli altri giochi bilanciano il critico.",
      rapporto:"",consegna:""},
-    {id:"ricercatore2",nome:"Ricercatore 2",ruolo:"boss negli altri giochi",reparto:"ricerca",stato:"lavoro",
-     ora:"Cerca come gli altri giochi fanno crescere i boss e danno a ognuno una meccanica propria.",
+    {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: boss negli altri giochi · ex muratore",reparto:"ricerca",stato:"finito",
+     ora:"Ha consegnato sette schede, una per boss, su come farli crescere e distinguerli.",
      rapporto:"",consegna:""},
     {id:"supervisore",nome:"Il supervisore",ruolo:"controlla e tira le somme",reparto:"guida",stato:"attesa",
      ora:"Aspetta i rapporti: poi prova i valori finali su migliaia di partite e scrive l'elenco delle modifiche.",
@@ -191,6 +191,8 @@ SQUADRA.agenti.forEach((a,i)=>{
   const p=POSTI[a.id]||LIBERI.shift(); if(!p)return;
   const o={d:a,i,col:p[0],riga:p[1],cx:(p[0]+1.5)*T,Y0:p[1]*T,c:rep(a).col,
     pelle:PELLI[(i*5+1)%PELLI.length],capelli:CAPELLI[(i*3+2)%CAPELLI.length],maglia:MAGLIE[(i*3)%MAGLIE.length],stile:(i*2+i%3)%6,fase:i*1.7};
+  if(a.id==="ricercatore1"){o.cappello="pesca";o.stile=0}if(a.id==="ricercatore2"){o.cappello="coppola";o.stile=0}
+  if(a.id==="grafico1"||a.id==="grafico2"){o.donna=true;o.stile=2;o.capelli=a.id==="grafico1"?"#d6ad5c":"#a8442f"}
   agenti.push(o); blocca(p[0],p[1],3,1); blocca(p[0]+1,p[1]+1);
 });
 /* arredo fisso */
@@ -350,6 +352,12 @@ function disegnaSfondo(g){
 }
 
 /* ---------- personaggi ---------- */
+function cappello(g,x,y,o,dav){if(!o.cappello)return;
+  if(o.cappello==="pesca"){g.beginPath();g.ellipse(x,y-3.4,11.5,3.6,0,0,6.2832);g.fillStyle="#7d8f4e";g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
+    g.beginPath();g.moveTo(x-6.6,y-3.6);g.quadraticCurveTo(x-6,y-11.5,x,y-11.5);g.quadraticCurveTo(x+6,y-11.5,x+6.6,y-3.6);g.closePath();g.fillStyle="#93a65c";g.fill();g.stroke();lin(g,x-6.4,y-5,x+6.4,y-5,"#4f5c2e",1.6);cer(g,x+3.6,y-7.6,1.1,"#ff7b6b",INK,.7)}
+  else{g.beginPath();g.moveTo(x-8.6,y-3);g.quadraticCurveTo(x-8.4,y-10.4,x+1,y-10);g.quadraticCurveTo(x+9,y-9.6,x+8.6,y-3);g.closePath();g.fillStyle="#8a8478";g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
+    lin(g,x-5,y-7.5,x+5,y-7.5,"#6e695f",1);lin(g,x,y-9.8,x,y-3.4,"#6e695f",1);cer(g,x,y-9.8,1,"#6e695f",INK,.7);
+    if(dav){g.beginPath();g.moveTo(x-8,y-3.2);g.quadraticCurveTo(x,y-.2,x+8,y-3.2);g.quadraticCurveTo(x,y-4.6,x-8,y-3.2);g.fillStyle="#6e695f";g.fill();g.stroke()}}}
 function testaDietro(g,x,y,o){
   cer(g,x-7.2,y+1,2,o.pelle,INK,1);cer(g,x+7.2,y+1,2,o.pelle,INK,1);
   if(o.stile===2)box(g,x-8,y-2,16,15,5,o.capelli,INK,1.3);
@@ -358,7 +366,7 @@ function testaDietro(g,x,y,o){
   if(o.stile===5){g.beginPath();g.moveTo(x-2,y+5);g.quadraticCurveTo(x+1,y+14,x+4,y+6);g.closePath();g.fillStyle=o.capelli;g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke()}
   if(o.stile===3){g.beginPath();g.arc(x,y,8.6,Math.PI*1.08,Math.PI*1.92);g.strokeStyle="#25332c";g.lineWidth=2.6;g.stroke();box(g,x-10.5,y-3,4,8,2,"#3d4a52",INK,1);box(g,x+6.5,y-3,4,8,2,"#3d4a52",INK,1)}
   if(o.stile===4){g.beginPath();g.arc(x,y,7.8,Math.PI,0);g.closePath();g.fillStyle=tono(o.c,-.25);g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();cer(g,x,y-7.5,1.3,INK,false)}
-  lin(g,x-3,y+4,x+3,y+4,"rgba(255,255,255,.14)",1.2);
+  lin(g,x-3,y+4,x+3,y+4,"rgba(255,255,255,.14)",1.2);cappello(g,x,y,o,false);
 }
 function testaDavanti(g,x,y,o,occhi,bocca){
   if(o.stile===2)box(g,x-8.6,y-4,17.2,16,5,o.capelli,INK,1.3);
@@ -376,6 +384,7 @@ function testaDavanti(g,x,y,o,occhi,bocca){
   g.strokeStyle=INK;g.lineWidth=1.2;
   if(bocca==="o")cer(g,x,y+4.6,1.3,"#7a3b32",INK,.9);
   else{g.beginPath();g.arc(x,y+3,2.6,.2*Math.PI,.8*Math.PI);g.stroke()}
+  cappello(g,x,y,o,true);
 }
 function schermo(g,x,Y0,stato,c,seme,t){
   box(g,x-3,Y0+3,6,9,1,"#56655d",INK,1.1);ell(g,x,Y0+12,8,2.4,"#25332c");
