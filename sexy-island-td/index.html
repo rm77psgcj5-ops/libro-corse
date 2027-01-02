@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Sexy Island: Difesa di Capodanno</title>
-<meta name="claude:search" content="Sexy Island: Difesa di Capodanno è un gioco tower defense in italiano. Si piazzano torrette ispirate ai botti di Capodanno (borsone dei petardi, cassa di razzi, albero Tesla, spumante, roulette di fuoco, camino mortaio) su un'isola innevata con palme per difendere la fortezza con un biker personalizzabile in quattro classi da elfi ribelli, pinguini pirata, pupazzi di neve, Krampus e sette boss gnomi mafiosi con mosse speciali. Grafica disegnata su canvas, sette mappe che si sbloccano battendo i boss, torrette con barra vita che i boss possono distruggere, potenziamenti e un potere speciale Gran Finale.">
+<title>Sexy Island: Il Colpo</title>
+<meta name="claude:search" content="Sexy Island: Il Colpo è un gioco tower defense in italiano su una rapina finita male: la banda si riprende il malloppo dai sette boss. Si piazzano torrette fatte con i botti (borsone dei petardi, cassa di razzi, albero Tesla, spumante, roulette di fuoco, camino mortaio) su un'isola innevata con palme per difendere la fortezza con un biker personalizzabile in quattro classi da elfi ribelli, pinguini pirata, pupazzi di neve, Krampus e sette boss gnomi mafiosi con mosse speciali. Grafica disegnata su canvas, sette mappe che si sbloccano battendo i boss, torrette con barra vita che i boss possono distruggere, potenziamenti e un potere speciale Gran Finale.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,11 +17,11 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b1030;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;max-width:760px;margin:0 auto}
-#hud{display:flex;align-items:center;gap:5px;padding:5px 6px;background:linear-gradient(#7a0f24,#4d0716);border-bottom:2px solid #ffd76a;flex-wrap:wrap}
-.stat{background:#0006;border-radius:999px;padding:4px 10px;font-weight:700;font-size:15px;white-space:nowrap}
+#hud{display:flex;align-items:center;gap:5px;padding:5px 6px;line-height:1;background:linear-gradient(#7a0f24,#4d0716);border-bottom:2px solid #ffd76a;flex-wrap:wrap}
+.stat{background:#0006;border-radius:999px;padding:0 10px;height:30px;display:inline-flex;align-items:center;gap:4px;flex:none;font-weight:700;font-size:15px;white-space:nowrap}
 .sp{flex:1}
 button{font:inherit;color:#fff;border:0;cursor:pointer}
-.hb{background:#1b2b66;border:2px solid #ffffff55;border-radius:10px;padding:5px 9px;font-weight:700;font-size:14px;min-width:38px}
+.hb{background:#1b2b66;border:2px solid #ffffff55;border-radius:10px;padding:0 9px;height:30px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;white-space:nowrap;line-height:1;font-weight:700;font-size:14px;min-width:38px}#next b{font-size:11px}
 .hb.on{background:#ffd23b;color:#3a1500;border-color:#fff}
 #next{background:#19a34a;border-color:#b9ffce}
 #next.pulse{animation:pl 1s infinite}
@@ -107,7 +107,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 }
 #zoomB,#music,#mute{display:none}body.inmenu #dock,body.inmenu #hud{display:none}body.inmenu #hud{padding:2px 6px;gap:4px;border-bottom-width:1px;min-height:0}body.inmenu #hud .hb{padding:2px 7px;font-size:12px;border-width:1px;opacity:.85}
 @media (min-width:900px) and (min-aspect-ratio:1/1){body.inmenu #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}body.inmenu #hud{grid-column:1;grid-row:1;border-left:none;padding:2px 8px}body.inmenu #stage{grid-column:1;grid-row:2}}
-@media (max-width:520px){#hud .hb{padding:5px 8px;font-size:13px;min-width:0;border-width:1.5px}#hud{gap:4px;flex-wrap:nowrap;padding:4px 5px}#hud .stat{font-size:13px;padding:4px 7px}#hud .stat.lv{display:none}}
+@media (max-width:520px){#hud .hb{padding:0 8px;font-size:13px;min-width:32px;border-width:1.5px}#hud{gap:4px;flex-wrap:nowrap;padding:4px 5px}#hud .stat{font-size:13px;padding:0 8px}#hud .stat.lv,#hud .stat.wv{display:none}#hud #next{padding:0 10px}}@media (max-width:375px){#hud{gap:3px;padding:4px 3px}#hud .stat{padding:0 5px;font-size:12px;gap:2px}#hud .hb{padding:0 5px;font-size:12px;min-width:28px}#hud #next{padding:0 7px}}
 #ovCards,#ovProg,#ovLook,#ovGuide,#ovPack{background:linear-gradient(#1d0d3d,#120726)}
 .gift{font-size:96px;background:none;border:none;display:flex;flex-direction:column;align-items:center;animation:wig .9s infinite;filter:drop-shadow(0 0 18px #ffd23b)}
 .gift small{font-size:14px;font-weight:700;color:#fff}
@@ -124,12 +124,12 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 <body>
 <div id="app">
   <div id="hud">
-    <span class="stat">🎁 <span id="lives">20</span></span>
+    <span class="stat">❤️ <span id="lives">20</span></span>
     <span class="stat">✨ <span id="gold">0</span></span>
     <span class="stat lv">🗺️ <span id="lvl">1</span></span>
-    <span class="stat">🌊 <span id="wave">0/5</span></span>
+    <span class="stat wv">🌊 <span id="wave">0/5</span></span>
     <span class="sp"></span>
-    <button class="hb" id="next">▶ Ondata</button>
+    <button class="hb" id="next"><b>▶</b><span id="nextT">Ondata</span></button>
     <button class="hb" id="auto" title="Ondate automatiche">AUTO</button>
     <button class="hb" id="speed">x1</button>
     <button class="hb" id="pause">⏸</button>
@@ -149,7 +149,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
     </div>
     <div class="ov" id="ovStart" style="justify-content:flex-start">
       <h1 style="margin-top:8px">SEXY ISLAND</h1>
-      <h2>Difesa di Capodanno · Lapponia</h2>
+      <h2>Il Colpo · riprenditi il malloppo</h2>
       <canvas id="hero" width="300" height="300" style="width:170px;height:170px"></canvas>
       <div id="chips" class="chips"></div>
       <button class="opt on" id="dailyCh" style="display:none;margin:4px 0"></button>
@@ -235,7 +235,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
 
 /* ---------- percorso ---------- */
 const MAPS=[
-  {n:'Spiaggia di Lapponia',wp:[[1,-1],[1,2],[7,2],[7,4],[1,4],[1,6],[7,6],[7,8],[1,8],[1,10],[7,10],[7,12],[4,12],[4,13]],th:{g1:'#ecd6a2',g2:'#f6e6bd',b1:'#e2c88c',pe:'#8fbfdc',pa:'#d3e9f6',pb:'#f4fbff'}},
+  {n:'Spiaggia del Siciliano',wp:[[1,-1],[1,2],[7,2],[7,4],[1,4],[1,6],[7,6],[7,8],[1,8],[1,10],[7,10],[7,12],[4,12],[4,13]],th:{g1:'#ecd6a2',g2:'#f6e6bd',b1:'#e2c88c',pe:'#8fbfdc',pa:'#d3e9f6',pb:'#f4fbff'}},
   {n:'Lido Spumante',wp:[[7,-1],[7,3],[5,3],[5,1],[3,1],[3,3],[1,3],[1,6],[7,6],[7,8],[1,8],[1,10],[7,10],[7,12],[4,12],[4,13]],th:{g1:'#fbe6b0',g2:'#fff3d2',b1:'#f1d592',pe:'#6e4a2a',pa:'#9a6b3f',pb:'#c08a56'}},
   {n:'Bosco Fumoso',wp:[[8,-1],[8,10],[6,10],[6,1],[4,1],[4,10],[2,10],[2,1],[0,1],[0,12],[4,12],[4,13]],th:{g1:'#5d8c66',g2:'#79a97f',b1:'#4a7855',pe:'#3d2a18',pa:'#8a6a48',pb:'#b39772'}},
   {n:'Passerella degli Specchi',wp:[[1,-1],[1,1],[7,1],[7,5],[3,5],[3,3],[1,3],[1,7],[7,7],[7,9],[1,9],[1,11],[4,11],[4,13]],th:{g1:'#fbe3ef',g2:'#fff3f8',b1:'#f6cfe1',pe:'#ffd23b',pa:'#a8183f',pb:'#d8264f'}},
@@ -298,8 +298,8 @@ const LOOKOPT={
   gl:{n:'Occhiali',o:[['Da sole'],['Nessuno']]}
 };
 const CLS={
-  res:{n:'Il Ciotto',i:'🛡️',tx:'Il biker. Grosso e duro a morire: +6 regali a ogni missione e torrette con il 20% di vita in più. Il suo tiro fa il 30% di danno in meno.',look:{body:0,sk:0,ht:1,bw:1,hc:0,hs:0,fh:0,top:0,tc:0,pn:0,gl:0}},
-  pic:{n:'Il Brasiliano',i:'🥊',tx:'Il pugile, detto così perché a calcio è un fenomeno. Picchia fortissimo: tiro +70% di danno e mossa finale +35% di danno. Ma parte con 4 regali in meno.',look:{body:0,sk:2,ht:0,bw:0,hc:1,hs:1,fh:3,top:2,tc:1,pn:0,gl:1}},
+  res:{n:'Il Ciotto',i:'🛡️',tx:'Il biker. Grosso e duro a morire: +6 vite a ogni missione e torrette con il 20% di vita in più. Il suo tiro fa il 30% di danno in meno.',look:{body:0,sk:0,ht:1,bw:1,hc:0,hs:0,fh:0,top:0,tc:0,pn:0,gl:0}},
+  pic:{n:'Il Brasiliano',i:'🥊',tx:'Il pugile, detto così perché a calcio è un fenomeno. Picchia fortissimo: tiro +70% di danno e mossa finale +35% di danno. Ma parte con 4 vite in meno.',look:{body:0,sk:2,ht:0,bw:0,hc:1,hs:1,fh:3,top:2,tc:1,pn:0,gl:1}},
   mec:{n:'Jessica la Sbullonatrice',i:'🔧',tx:'La meccanica. Non attacca: ogni secondo ripara la torretta messa peggio, ovunque sia sulla mappa.',look:{body:1,sk:0,ht:0,bw:0,hc:0,hs:0,fh:3,top:2,tc:2,pn:0,gl:1}},
   tat:{n:'Il Mago',i:'🧙',tx:'Trasforma un mazzo di rose in bacchetta magica. I suoi tiri rallentano i nemici e le torrette vedono più lontano: +12% di gittata. Il suo tiro fa il 40% di danno in meno.',look:{body:0,sk:3,ht:0,bw:2,hc:1,hs:1,fh:1,top:1,tc:3,pn:1,gl:1}}
 };
@@ -327,7 +327,7 @@ const TT={
   off:{mode:'Automatico',dt:'Ripara le torrette vicine',name:'Officina',cost:140,range:150,rate:1,dmg:16,col:'#2fd27a',desc:'I meccanici della banda riparano da soli le torrette vicine.'}
 };
 const TK=Object.keys(TT);
-const HEROES={santa:{get n(){return heroName()},tx:'Il tuo personaggio: tira petardi dal covo. Ogni livello: +20% danno e tiro più rapido. La classe si sceglie in Personaggio.'},mamma:{n:'Mamma Natale',tx:'La basista dell\'isola: si unisce alla banda a storia finita. Lancia baci che rallentano il bersaglio.'}};
+const HEROES={santa:{get n(){return heroName()},tx:'Il tuo personaggio: tira petardi dal covo. Ogni livello: +20% danno e tiro più rapido. La classe si sceglie in Personaggio.'},mamma:{n:'La Basista',tx:'La basista dell\'isola: si unisce alla banda a storia finita. Lancia baci che rallentano il bersaglio.'}};
 const CNEED=[2,4,7,10],CCOST=[200,400,800,1500],CMAX=5;
 const clv=k=>(P.clv&&P.clv[k])||1,cname=k=>HEROES[k]?HEROES[k].n:TT[k].name,heroOk=k=>k==='santa'||P.cleared>=7;
 /* scagnozzi: uno per boss, ognuno con un'arma che lo distrugge e una a cui resiste */
@@ -419,7 +419,7 @@ function bestCells(){const o=[];for(let r=1;r<14;r++)for(let c=0;c<12;c++)if(can
 const tCell=n=>()=>{const b=bestCells()[n||0];return b?{c:b[1],r:b[2]}:null},tTower=()=>G.towers[0]?{c:G.towers[0].c,r:G.towers[0].r}:null;
 const TUT=[[
   {tx:'Benvenuto a Sexy Island! 🏍️ I cattivi sbarcano in alto e seguono il sentiero fino al cancello della fortezza, in basso. Il tuo compito: fermarli prima che entrino.',ok:1},
-  {tx:'🎁 Questi sono i tuoi regali. Ogni nemico che entra nel cancello te ne ruba: se arrivano a zero, hai perso.',ok:1,hl:'#lives'},
+  {tx:'❤️ Queste sono le tue vite. Ogni nemico che entra nel cancello te ne ruba: se arrivano a zero, hai perso.',ok:1,hl:'#lives'},
   {tx:'✨ Queste sono le scintille, la tua moneta in partita. Servono per comprare e potenziare le armi; ne guadagni una manciata per ogni nemico sconfitto.',ok:1,hl:'#gold'},
   {tx:'Tocca il 🔥 Borsone Petardi nella barra delle armi: è l\'arma base, economica, spara veloce a un nemico per volta.',hl:'#bar [data-k=pet]',cond:()=>build==='pet'||G.towers.length>0},
   {tx:'Ora tocca la casella che lampeggia. Le armi si piazzano sul terreno libero, mai sul sentiero.',cell:tCell(0),cond:()=>G.towers.length>=1},
@@ -440,7 +440,7 @@ const TUT=[[
   {tx:'Il tasto tondo con la 🦨, accanto alle armi, è la Puzza: premilo e poi tocca il punto del sentiero pieno di nemici. Li stordisce e li ferisce.',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
   {tx:'Le barre verdi sopra le torrette sono la loro vita. Boss e Spaccaossa le attaccano: se una è danneggiata, toccala e premi 🔧 Ripara prima che venga distrutta.',ok:1},
   {tx:'Con due dita (o con la rotella del mouse) ingrandisci la mappa; quando è ingrandita la sposti trascinando con un dito.',ok:1},
-  {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessun regalo perso, ⭐ nessuna torretta persa), monete 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu ☰ → Carte.',ok:1},
+  {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessuna vita persa, ⭐ nessuna torretta persa), monete 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu ☰ → Carte.',ok:1},
   {tx:'Finisci la missione! Subito dopo sblocchi lo ❄️ Spumante, l\'arma giusta contro il boss Gigio.',cond:()=>false}]];
 let tutShown=-2,tutEl=null;
 function tutTick(){const el=$('tut');
@@ -661,7 +661,7 @@ function endWave(){
     {const lg=Math.floor(G.gold/12);if(lg>0){cw+=lg;xt+=' · ✨ avanzate → +'+lg+' 🪙'}}
     P.coins=(P.coins||0)+cw;let unl=[];
     if(first&&fin)P.pend=L;if(first){P.prog++;P.cleared=Math.floor(P.prog/NMIS);P.bank=0;unl=TK.filter(k=>UNLOCK[k]===P.prog)}saveP();buildBar();ui();
-    givePack(isB&&first?3:first?2:1,starStr(stars)+' '+(isB?(fin?'Boss sconfitto!':'Boss respinto: tornerà più forte!'):'Missione superata!')+' +'+cw+' 🪙'+(stars<3?' · '+(G.lives<G.lives0?'per la 2ª stella non perdere regali':'per la 3ª stella non perdere torrette'):'')+xt+(unl.length?' · 🔓 Nuova arma: '+unl.map(k=>TT[k].name).join(', ')+'!':''),()=>{if(first&&fin)bossStory(L);else if(first)openMaps('✅ Missione superata! Avanti con la prossima.');else showEnd(true,false)});return}
+    givePack(isB&&first?3:first?2:1,starStr(stars)+' '+(isB?(fin?'Boss sconfitto!':'Boss respinto: tornerà più forte!'):'Missione superata!')+' +'+cw+' 🪙'+(stars<3?' · '+(G.lives<G.lives0?'per la 2ª stella non perdere vite':'per la 3ª stella non perdere torrette'):'')+xt+(unl.length?' · 🔓 Nuova arma: '+unl.map(k=>TT[k].name).join(', ')+'!':''),()=>{if(first&&fin)bossStory(L);else if(first)openMaps('✅ Missione superata! Avanti con la prossima.');else showEnd(true,false)});return}
   const bonus=25+Math.round(diff()*5);G.gold+=bonus;saveRun();
   S.waveDone();info('Ondata superata! +'+bonus+' ✨',2.5);for(let i=0;i<4;i++)firework(rnd(60,W-60),rnd(80,300),true);
   ui();
@@ -703,7 +703,7 @@ function update(dt){
     if(e.t==='gnomo'&&e.d>60){e.ab-=dt;if(e.ab<=0){e.ab=BCD;bossMove(e)}}
     if(e.frz>0)e.frz-=dt;else e.d+=e.sp*(e.slow>0?.5:1)*(e.fast>0?1.5:1)*dt;
     const p=pathPos(e.d);e.x=p.x;e.y=p.y;if(p.dx)e.dx=p.dx;
-    if(e.d>=PLEN&&e.boss!=null&&G.lives>ET[e.t].life){G.lives-=ET[e.t].life;e.d=0;G.shake=.4;S.leak();uiDirty=true;info('💥 '+BOSSES[e.boss].n+' ha rubato '+ET[e.t].life+' regali e riparte dall\'inizio: abbattilo!',4)}
+    if(e.d>=PLEN&&e.boss!=null&&G.lives>ET[e.t].life){G.lives-=ET[e.t].life;e.d=0;G.shake=.4;S.leak();uiDirty=true;info('💥 '+BOSSES[e.boss].n+' ha rubato '+ET[e.t].life+' vite e riparte dall\'inizio: abbattilo!',4)}
     else if(e.d>=PLEN){e.hp=0;G.lives-=ET[e.t].life;G.shake=.3;S.leak();burst(e.x,e.y,'#ff3b3b',16,120);uiDirty=true;
       if(G.lives<=0&&!G.over){G.lives=0;G.over=true;showEnd(false)}}
   }
@@ -1015,7 +1015,7 @@ function showStory(pages,done,rec){
   go();
 }
 const INTRO=[
-  {k:'PROLOGO',title:'Ci devono dei soldi',art:art([{w:'santa',x:160}]),text:()=>'Sexy Island, notte di Capodanno. '+heroName()+' e la banda hanno un conto in sospeso con i sette boss della Famiglia: Gigio, Giacomino, Jacopino, Gianluca, Giulio, Leo e Lollo. Tanti soldi. E nessuno di loro risponde più al telefono.'},
+  {k:'PROLOGO',title:'Ci devono dei soldi',art:art([{w:'santa',x:160}]),text:()=>'Sexy Island, una notte d\'estate. '+heroName()+' e la banda hanno un conto in sospeso con i sette boss della Famiglia: Gigio, Giacomino, Jacopino, Gianluca, Giulio, Leo e Lollo. Tanti soldi. E nessuno di loro risponde più al telefono.'},
   {k:'PROLOGO',title:'Sette boss, sette covi',art:art([{w:'boss',i:0,x:50},{w:'boss',i:3,x:105},{w:'boss',i:6,x:215,flip:1},{w:'boss',i:4,x:270,flip:1}]),text:'Cosa è successo davvero quella notte? I ricordi torneranno un pezzo alla volta. Per ora basta sapere una cosa: la banda rivuole la sua parte, e se la va a prendere covo per covo. Come si comincia?',choices:[
     {label:'🛡️ Prima studio il piano',desc:'+60 ✨ sulla prima mappa',fn:()=>{P.bank+=60;return 'Piano studiato: 60 scintille in più.'}},
     {label:'🔥 Subito all\'attacco!',desc:'Sgasata di rabbia: +8% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.08;P.honor++;return 'Sgasata di rabbia: +8% danno!'}}]}
@@ -1033,22 +1033,22 @@ const FLASH=[
 const AFTER=[
   {title:'Gigio è al tappeto',text:'Gigio il Siciliano, coperto di sugo, alza le mani: «La vostra parte? Ce l\'ho in cucina, giuro! Pigliatevi pure le polpette!»',choices:[
     {label:'💰 Svuotagli la cassa',desc:'+120 ✨ sulla prossima mappa',fn:()=>{P.bank+=120;return '+120 scintille dalla cassa di Gigio.'}},
-    {label:'🍝 Accetta una polpetta in segno di pace',desc:'+3 🎁 regali (vite)',fn:()=>{P.lives+=3;P.honor++;return 'Polpetta della pace: +3 regali.'}}]},
+    {label:'🍝 Accetta una polpetta in segno di pace',desc:'+3 ❤️ vite',fn:()=>{P.lives+=3;P.honor++;return 'Polpetta della pace: +3 vite.'}}]},
   {title:'Giacomino ha finito i drink',text:'Giacomino da Pescara barcolla dietro al suo bancone: «Un ultimo brindisi, soci? Offro io. Poi vi pago, giuro.»',choices:[
     {label:'🍾 Confisca il bar',desc:'+160 ✨ sulla prossima mappa',fn:()=>{P.bank+=160;return 'Bar confiscato: +160 scintille.'}},
     {label:'🥂 Brinda con lui',desc:'La mossa finale si ricarica in 30s invece di 45s',fn:()=>{P.finMax=30;P.honor++;return 'Brindisi fatto: mossa finale più veloce!'}}]},
   {title:'Jacopino resta senza micce',text:'Jacopino il Bombarolo si siede tra una nuvola di fumo: «Vabbè, fratè… col tunnel ho esagerato.»',choices:[
     {label:'💣 Prendi le sue granate',desc:'+10% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.1;return 'Arsenale di Jacopino: +10% danno.'}},
-    {label:'🕊️ Fagli spegnere tutto e fate pace',desc:'+4 🎁 regali (vite)',fn:()=>{P.lives+=4;P.honor++;return 'Pace fatta: +4 regali.'}}]},
+    {label:'🕊️ Fagli spegnere tutto e fate pace',desc:'+4 ❤️ vite',fn:()=>{P.lives+=4;P.honor++;return 'Pace fatta: +4 vite.'}}]},
   {title:'Il sorriso si spegne',text:'Gianluca detto il Bello si sistema il ciuffo. Dal taschino gli scivola una collana del colpo: «Questa? Mi stava bene col completo.»',choices:[
     {label:'🪞 Rubagli lo specchio',desc:'+8% gittata a tutte le torrette',fn:()=>{P.rngMul*=1.08;return 'Specchio magico: +8% gittata.'}},
     {label:'😎 Fagli un complimento sincero',desc:'Lusingato, ti svela dove tiene il resto: +220 ✨ sulla prossima mappa',fn:()=>{P.bank+=220;P.honor++;return 'Gianluca arrossisce: +220 scintille.'}}]},
   {title:'Giulio chiuso fuori',text:'Giulio di Leonessa fruga nelle tasche: ha perso le chiavi del covo nel suo stesso buco nero. «Mi fate rientrare voi?»',choices:[
     {label:'🚪 Lascialo fuori al freddo',desc:'Vi tenete la sua parte: +260 ✨ sulla prossima mappa',fn:()=>{P.bank+=260;return 'La parte di Giulio: +260 scintille.'}},
-    {label:'🔑 Ridagli le chiavi',desc:'Riconoscente, vi lascia 5 🎁 regali (vite)',fn:()=>{P.lives+=5;P.honor++;return 'Giulio ringrazia: +5 regali.'}}]},
+    {label:'🔑 Ridagli le chiavi',desc:'Riconoscente, vi lascia 5 ❤️ vite',fn:()=>{P.lives+=5;P.honor++;return 'Giulio ringrazia: +5 vite.'}}]},
   {title:'Leo posa gli attrezzi',text:'Dai ricci di Leo di Velletri cadono chiavi inglesi, bulloni e le ruote del furgone. «Oh, se volete vi sistemo due cose, eh.»',choices:[
     {label:'🧰 Prendi la cassetta degli attrezzi',desc:'Tutte le tue torrette avranno +35% vita',fn:()=>{P.hpMul*=1.35;return 'Cassetta di Leo: torrette più resistenti.'}},
-    {label:'🔧 Fatti riparare il covo',desc:'I regali tornano almeno a 20',fn:()=>{P.lives=Math.max(P.lives,20);P.honor++;return 'Covo riparato: regali a '+P.lives+'.'}}]}
+    {label:'🔧 Fatti riparare il covo',desc:'Le vite tornano almeno a 20',fn:()=>{P.lives=Math.max(P.lives,20);P.honor++;return 'Covo riparato: vite a '+P.lives+'.'}}]}
 ];
 function bossStory(i){
   const B=BOSSES[i],k='CAPITOLO '+(i+1)+' · '+B.n.toUpperCase()+' SCONFITTO';
@@ -1058,7 +1058,7 @@ function bossStory(i){
     {k,title:'La gara di ballo',art:art([{w:'santa',x:95},{w:'boss',i:6,x:225,flip:1}]),text:'Lollo il Breakdancer tenta un ultimo calcio in volo… e atterra nella jacuzzi. «Ok, ok! Avete vinto voi. Il malloppo è nella stanza dei botti!»'},
     {k:'EPILOGO',title:'Il malloppo',art:art([{w:'fire'},{w:'star',x:160,y:46},{w:'santa',x:160}]),text:()=>heroName()+' sfonda la porta: sette sacchi di gioielli, uno per boss. La banda si guarda in silenzio. Poi '+(cls()==='mec'?'il Mago':'Jessica')+': «Ci hai messo un po\'. E fatti una doccia.»'},
     {k:'EPILOGO',title:()=>'',art:art([{w:'fire'},{w:'boss',i:0,x:35,s:1.6,y:126},{w:'boss',i:1,x:80,s:1.6,y:126},{w:'santa',x:160},{w:'boss',i:5,x:250,s:1.6,y:126,flip:1},{w:'boss',i:6,x:292,s:1.6,y:126,flip:1}]),
-     text:()=>good()?'Avete trattato la Famiglia con onore: i boss pagano fino all\'ultimo gioiello, chiedono scusa e propongono un nuovo colpo. Stavolta soci alla pari. Capodanno tutti insieme a Sexy Island!':'Spennati e umiliati, i sette boss scappano in gommone giurando vendetta. La banda si tiene tutto il malloppo. E stanotte si festeggia.',end:'Fine 🎆'}
+     text:()=>good()?'Avete trattato la Famiglia con onore: i boss pagano fino all\'ultimo gioiello, chiedono scusa e propongono un nuovo colpo. Stavolta soci alla pari. Si festeggia tutti insieme a Sexy Island!':'Spennati e umiliati, i sette boss scappano in gommone giurando vendetta. La banda si tiene tutto il malloppo. E stanotte si festeggia.',end:'Fine 🎆'}
   ].map(p=>({...p,title:typeof p.title==='function'?(good()?'Soci alla pari':'Tutto il malloppo'):p.title})),()=>{delete P.pend;saveP();showEnd(true,true)});
 }
 
@@ -1075,9 +1075,9 @@ const WINFO={
 const EINFO={
   elfo:{sp:'Nessuna abilità: arrivano in massa',tx:'Il gradino più basso della Famiglia: ragazzi con la coppola mandati avanti a fare numero. Deboli, ma sono sempre tantissimi.'},
   ping:{sp:'Velocissimo',tx:'I galoppini portano i messaggi dei boss: felpa col cappuccio, bandana sul viso e scarpe da corsa. Poca vita, ma corrono quasi il doppio dei picciotti: servono armi rapide o la schiuma dello spumante.'},
-  pupa:{sp:'Molta vita · entrando toglie 2 regali',tx:'Guardie del corpo in abito scuro, occhiali neri e auricolare. Lenti e grossi: assorbono un sacco di colpi.'},
+  pupa:{sp:'Molta vita · entrando toglie 2 vite',tx:'Guardie del corpo in abito scuro, occhiali neri e auricolare. Lenti e grossi: assorbono un sacco di colpi.'},
   zenz:{sp:'Corazzato: riduce il danno di ogni colpo',tx:'La squadra speciale dei boss, con casco, giubbotto e scudo. La corazza annulla quasi del tutto le miccette: usa fulmini e colpi pesanti.'},
-  kramp:{sp:'Prende a mazzate le torrette vicine · toglie 5 regali',tx:'Il più alto in grado tra gli scagnozzi: un colosso con la mazza da baseball. Enorme e corazzato, e se passa accanto a una torretta la picchia: tienile a distanza o riparale.'}
+  kramp:{sp:'Prende a mazzate le torrette vicine · toglie 5 vite',tx:'Il più alto in grado tra gli scagnozzi: un colosso con la mazza da baseball. Enorme e corazzato, e se passa accanto a una torretta la picchia: tienile a distanza o riparale.'}
 };
 const MVTX={one:'stordisce e danneggia una torretta',area:'stordisce e danneggia tutte le torrette in un\'area',speed:'fa correre più veloci i nemici vicini',blind:'dimezza la gittata delle torrette vicine',hole:'azzera la ricarica del Gran Finale',minions:'fa uscire 3 nemici extra',heal:'cura i suoi scagnozzi del 15% e sé stesso solo del 5%',dash:'scatta in avanti e colpisce una torretta'};
 const BLORE=['Il picciotto della cucina: dove passa lui resta il sugo. Tira polpette con una mira che non ti aspetti.','Il barman della Famiglia. Non ha mai versato un drink nel bicchiere giusto, ma le bottiglie le lancia benissimo.','L\'artificiere: gira sempre avvolto in una nuvola di fumo e ha un botto per ogni occasione.','Il volto della Famiglia. Un sorriso così bianco che le torrette non vedono più niente.','Il portinaio del covo: ti chiude fuori casa e, se si arrabbia, apre un buco nero.','Il meccanico: nei ricci tiene attrezzi, bulloni e rinforzi. Aggiusta tutto quello che rompi ai suoi.','Il ballerino. Vince ogni gara di ballo e arriva in scivolata con le sue granate tatuate.'];
@@ -1104,7 +1104,7 @@ function openGuide(tab){
   if(tab==='cattivi')SCAG.forEach((g,i)=>{const b=ET.scag;L.append(guideCard(x=>{x.translate(42,62);x.scale(1.9,1.9);drawEnemy(x,{t:'scag',mn:i,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},g.n+' · scagnozzo di '+BOSSES[i].n,
       'Solo nella mappa '+(i+1)+' · Vita base '+b.hp+' · Velocità '+(g.sp||b.sp)+' · Ricompensa ✨'+b.rw+(g.armor?' · Corazza '+g.armor:'')+(g.noslow?' · Non si può rallentare':''),g.tx,[vsTxt(g.vs)]))});
   else BOSSES.forEach((B,i)=>{L.append(guideCard(x=>{x.translate(42,54);x.scale(1.45,1.45);drawGnome(x,i,0)},B.n+' '+B.from,
-      'Boss della mappa '+(i+1)+': '+MAPS[i].n+' · arriva all\'ondata 5 · toglie 6 regali',BLORE[i],['DEBOLE a '+EL[BEL[i][0]].i+' '+EL[BEL[i][0]].n+' (x'+BW+'): usa '+elW(BEL[i][0]),'RESISTE a '+EL[BEL[i][1]].i+' '+EL[BEL[i][1]].n+' (x'+BR+'): evita '+elW(BEL[i][1]),BEL[i][2],'Attacco base: ogni '+BAT+'s tira un colpo alla torretta più vicina (entro 190 di distanza).','Mosse speciali: una ogni '+BCD+' secondi, alternate (la prima dopo 6s). Ogni mossa torna quindi ogni '+BCD*2+'s. Il conto alla rovescia è nella barra del boss.'].concat(B.m.map((m,j)=>'Mossa '+(j+1)+' · '+m[0].replace(/!$/,'')+': '+MVTX[m[1]]+(m[2]?' per '+m[2]+'s':'')+'.'))))});
+      'Boss della mappa '+(i+1)+': '+MAPS[i].n+' · arriva all\'ondata 5 · toglie 6 vite',BLORE[i],['DEBOLE a '+EL[BEL[i][0]].i+' '+EL[BEL[i][0]].n+' (x'+BW+'): usa '+elW(BEL[i][0]),'RESISTE a '+EL[BEL[i][1]].i+' '+EL[BEL[i][1]].n+' (x'+BR+'): evita '+elW(BEL[i][1]),BEL[i][2],'Attacco base: ogni '+BAT+'s tira un colpo alla torretta più vicina (entro 190 di distanza).','Mosse speciali: una ogni '+BCD+' secondi, alternate (la prima dopo 6s). Ogni mossa torna quindi ogni '+BCD*2+'s. Il conto alla rovescia è nella barra del boss.'].concat(B.m.map((m,j)=>'Mossa '+(j+1)+' · '+m[0].replace(/!$/,'')+': '+MVTX[m[1]]+(m[2]?' per '+m[2]+'s':'')+'.'))))});
   $('ovGuide').scrollTop=0;
 }
 
@@ -1404,7 +1404,7 @@ function towerAt(c,r){return G.towers.find(t=>t.c===c&&t.r===r)}
 function canBuild(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!blocked[r][c]&&!towerAt(c,r)}
 function ui(){
   uiDirty=false;$('lives').textContent=G.lives;$('gold').textContent=G.gold;$('wave').textContent=G.wave+'/'+wl();$('lvl').textContent=G.endless?(G.level+1)+'-♾️':(G.level+1)+'-'+(G.mis+1);
-  $('next').disabled=G.active;$('next').style.opacity=G.active?.4:1;$('next').classList.toggle('pulse',!G.active&&!G.over);
+  $('nextT').textContent=(innerWidth<425?'':'Ondata ')+(G.endless?G.wave+(G.active?0:1):Math.min(G.wpl,G.wave+(G.active?0:1))+'/'+G.wpl);$('next').disabled=G.active;$('next').style.opacity=G.active?.4:1;$('next').classList.toggle('pulse',!G.active&&!G.over);
   {const hb=$('heroB'),mk=heroK()==='mamma',mv=mk?['💋','Bacio']:PUZ,fm=MOVE[cls()];
     if(G.heroCd>(G.hcM||0))G.hcM=G.heroCd;if(G.heroCd<=0)G.hcM=0;hb.disabled=G.heroCd>0;hb.classList.toggle('on',!!G.aim);hb.style.setProperty('--p',G.heroCd>0?G.heroCd/G.hcM:0);
     hb.querySelector('b').textContent=G.heroCd>0?Math.ceil(G.heroCd)+'s':mv[0];hb.querySelector('small').textContent=mv[1];
@@ -1445,7 +1445,7 @@ function showEnd(win,final){
 let resetArm=false;
 function openMaps(msg){
   $('ovEnd').style.display='none';$('ovStart').style.display='none';$('ovMap').style.display='flex';resetArm=false;$('resetP').textContent='🗑️ Ricomincia tutto da capo';
-  $('mapMsg').textContent=(msg?msg+' · ':'')+'⭐ '+starTot()+'/'+TOT*3+((P.stR||0)<STARR.length?' (premio a '+STARR[P.stR||0]+')':'')+(msg?'':' · Missioni completate: '+P.prog+'/'+TOT+' · Regali: '+Math.max(12,P.lives)+' 🎁'+(P.bank?' · Bottino da spendere: +'+P.bank+' ✨':''));
+  $('mapMsg').textContent=(msg?msg+' · ':'')+'⭐ '+starTot()+'/'+TOT*3+((P.stR||0)<STARR.length?' (premio a '+STARR[P.stR||0]+')':'')+(msg?'':' · Missioni completate: '+P.prog+'/'+TOT+' · Vite: '+Math.max(12,P.lives)+' ❤️'+(P.bank?' · Bottino da spendere: +'+P.bank+' ✨':''));
   const box=$('mapL');box.innerHTML='';let cur=null;
   MAPS.forEach((M,i)=>{const open=i*NMIS<=P.prog,md=Math.min(NMIS,Math.max(0,P.prog-i*NMIS)),d=document.createElement('div');d.className='card';d.style.opacity=open?1:.5;if(open&&md<NMIS){d.style.borderColor='#ffd23b';cur=d}
     const c=mapThumb(M);c.style.width='56px';c.style.height='75px';const r=document.createElement('div');r.style.flex='1';
@@ -1525,7 +1525,7 @@ function openCards(){
 }
 function chip(box,t){const d=document.createElement('span');d.className='chip';d.textContent=t;box.append(d)}
 function bonusChips(box){
-  chip(box,'🪙 '+(P.coins||0));chip(box,'📖 Capitoli '+P.cleared+'/7');chip(box,'🎯 Missioni '+P.prog+'/'+TOT);chip(box,'⭐ '+Object.values(P.st||{}).reduce((a,b)=>a+b,0)+'/'+TOT*3);chip(box,'🎁 Regali '+Math.max(12,P.lives));chip(box,'🤝 Onore '+P.honor);
+  chip(box,'🪙 '+(P.coins||0));chip(box,'📖 Capitoli '+P.cleared+'/7');chip(box,'🎯 Missioni '+P.prog+'/'+TOT);chip(box,'⭐ '+Object.values(P.st||{}).reduce((a,b)=>a+b,0)+'/'+TOT*3);chip(box,'❤️ Vite '+Math.max(12,P.lives));chip(box,'🤝 Onore '+P.honor);
   if(P.dmgMul>1)chip(box,'💥 Danno +'+Math.round((P.dmgMul-1)*100)+'%');if(P.rngMul>1)chip(box,'🎯 Gittata +'+Math.round((P.rngMul-1)*100)+'%');
   if(P.hpMul>1)chip(box,'🛡️ Vita torrette +'+Math.round((P.hpMul-1)*100)+'%');if(P.finMax<45)chip(box,'🎆 Mossa finale ogni '+P.finMax+'s');if(P.bank)chip(box,'✨ Bottino +'+P.bank);
 }
