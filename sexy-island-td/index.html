@@ -218,6 +218,9 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .chip{font-size:12.5px}.opt{font-size:12.5px}.card b{font-size:15.5px}.ch{font-size:15px}.pan{font-size:14px}.tog{font-size:13px}#daily{font-size:12.5px}
 .ov .back,#mapBack{font-size:14px}.ov h1{letter-spacing:0}
 .tb .nm{letter-spacing:-.3px}
+.skc{background:linear-gradient(var(--sc),#1b1030 130%);border:3px solid var(--ink);border-radius:18px;box-shadow:inset 0 3px 0 #ffffff50,0 5px 0 var(--ink);margin:10px 0 14px;padding:6px 8px 12px;text-align:center}
+.skc canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 60%,#ffffff55,#0000 70%);border-radius:12px}
+.skn{font:400 clamp(19px,5.6vw,25px)/1.1 var(--LF);color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;margin-top:4px}.skt{font-size:13px;font-weight:600;color:#fff;margin:3px 0 8px;text-shadow:0 1px 0 #0008}.skr{display:flex;gap:8px;justify-content:center}
 </style>
 </head>
 <body>
@@ -255,6 +258,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
           <div class="tiles">
             <button class="tile wide gold" id="mCards"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="20" fill="#3fd16b"/><path d="M24 9 38 25h-8v13H18V25h-8z" fill="#fff"/></svg></span><div><b>Potenzia le armi</b><small id="cardsSub">Spendi le monete d'oro</small></div><em id="coinsM"></em></button>
             <button class="tile" id="mLook"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="21" r="6" fill="#5ad1ff"/><path d="M2 41c0-10 18-10 18 0z" fill="#5ad1ff"/><circle cx="37" cy="21" r="6" fill="#ff6b8a"/><path d="M28 41c0-10 18-10 18 0z" fill="#ff6b8a"/><circle cx="24" cy="17" r="8" fill="#ffd23b"/><path d="M10 43c0-15 28-15 28 0z" fill="#ffd23b"/></svg></span><b>La banda</b><small id="lookSub">Chi mandi in campo</small></button>
+            <button class="tile" id="mSkin"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 17c7-5 12-3 18 1 6-4 11-6 18-1-1 10-6 15-12 15-3 0-5-2-6-4-1 2-3 4-6 4-6 0-11-5-12-15z" fill="#e0245e"/><ellipse cx="16" cy="22" rx="4.5" ry="3" fill="#fff" stroke-width="2"/><ellipse cx="32" cy="22" rx="4.5" ry="3" fill="#fff" stroke-width="2"/></svg></span><b>Skin</b><small id="skinSub">Cambia stile</small></button>
             <button class="tile" id="mColl"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="11" width="20" height="28" rx="3" fill="#5ad1ff" transform="rotate(-12 18 25)"/><rect x="21" y="9" width="20" height="28" rx="3" fill="#ffd23b" transform="rotate(10 31 23)"/><path d="m31 16 2.3 4.6 5 .7-3.6 3.5.8 5-4.5-2.3-4.5 2.3.8-5-3.6-3.5 5-.7z" fill="#fff" stroke-width="2" transform="rotate(10 31 23)"/></svg></span><b>Collezione</b><small id="collSub">Le tue figurine</small></button>
             <button class="tile wide" id="mArmi"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 16q0-8 8-9" fill="none"/><circle cx="33" cy="7" r="3.5" fill="#ffd23b"/><rect x="8" y="16" width="10" height="25" rx="2" fill="#e0245e"/><rect x="19" y="16" width="10" height="25" rx="2" fill="#ff4f7d"/><rect x="30" y="16" width="10" height="25" rx="2" fill="#e0245e"/><rect x="6" y="25" width="36" height="7" rx="1" fill="#ffd23b"/></svg></span><div><b>Scheda delle armi</b><small>Statistiche e punti forti</small></div><em>›</em></button>
           </div>
@@ -308,6 +312,12 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <p style="font-size:12.5px;opacity:.85;margin:2px 0">Qui spendi le monete d'oro. Per salire di livello servono le carte di quell'arma più le monete: il potenziamento resta per sempre.</p>
       <div id="cardL" style="width:100%"></div>
       <button class="hb back" data-close="ovCards">← Menu</button>
+    </div>
+    <div class="ov" id="ovSkin" style="display:none;justify-content:flex-start">
+      <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">SKIN</h1>
+      <div class="tx" id="skinTop" style="margin:2px 0 6px"></div>
+      <div id="skinL" style="width:min(440px,96%)"></div>
+      <button class="hb back" data-close="ovSkin">← Menu</button>
     </div>
     <div class="ov" id="ovColl" style="display:none;justify-content:flex-start">
       <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">COLLEZIONE</h1>
@@ -439,6 +449,30 @@ const CLS={
 };
 const CORD=['res','pic','mec','tat','cas','aut','art'],clsOk=k=>CORD.indexOf(k)<=(P.cleared||0);let CKF=null;
 const team=()=>!!G&&G.level===6,has=k=>team()||cls()===k,fmk=()=>team()?'all':cls();
+const SKN=[{n:'Originale',c:0,col:'#4a63d8',tx:'La banda com\'è sempre stata.'},{n:'Eroi mascherati',c:400,col:'#e0245e',lk:{tc:1,top:1,pn:1,gl:0},tx:'Mascherina, mantello e stella sul petto.'},{n:'Giungla',c:600,col:'#1f9d55',lk:{top:2,tc:4,pn:0},tx:'Corona di foglie, collana di denti e liane sulle armi.'},{n:'Spazio',c:900,col:'#19a7c9',lk:{top:1,tc:3,pn:1},tx:'Casco di vetro, tuta bianca e armi in orbita.'}],SKM={res:'#e0245e',pic:'#2b59c3',mec:'#f08c00',tat:'#7a2bff',cas:'#1f9d55',aut:'#19a7c9',art:'#c0201a'};
+let SKF=null;const skOk=i=>i===0||!!(P.sk&&P.sk.own&&P.sk.own[i]),skB=()=>SKF!=null?SKF:(P.sk&&skOk(P.sk.band|0)?P.sk.band|0:0),skA=()=>SKF!=null?SKF:(P.sk&&skOk(P.sk.arm|0)?P.sk.arm|0:0);
+function skLeaf(c,x,y,a,l,col){c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(l*.5,-l*.35,l,0);c.quadraticCurveTo(l*.5,l*.35,0,0);c.fillStyle=col;c.fill();c.strokeStyle='#0f4a25';c.lineWidth=.6;c.stroke();c.restore()}
+function skHero(c,k,sk,back){const mc=SKM[k]||'#e0245e',INK='#24093a',hy=-38,hr=16;
+  if(back){if(sk===1){c.fillStyle=mc;c.strokeStyle=INK;c.lineWidth=1.4;c.beginPath();c.moveTo(-12,-20);c.lineTo(12,-20);c.lineTo(23,34);c.quadraticCurveTo(0,26,-23,34);c.closePath();c.fill();c.stroke()}
+    else if(sk===3){c.fillStyle='#cfd8e6';c.strokeStyle=INK;c.lineWidth=1.4;rr(c,-13,-20,26,26,5);c.fill();c.stroke()}return}
+  if(sk===1){c.fillStyle=mc;c.strokeStyle=INK;c.lineWidth=1.2;rr(c,-hr*.9,hy-4.6,hr*1.8,8,4);c.fill();c.stroke();for(const sd of[-1,1]){c.fillStyle='#fff';c.beginPath();c.ellipse(sd*5.4,hy-.6,3.3,2.2,sd*.2,0,TAU);c.fill();circ(c,sd*5.3,hy-.5,1.35,'#111')}
+    circ(c,0,-12,4.6,INK);circ(c,0,-12,3.7,'#ffd23b');star(c,0,-12,2.8,mc)}
+  else if(sk===2){for(let i=-2;i<=2;i++)skLeaf(c,i*5.2,hy-hr*.78+Math.abs(i)*1.6,-Math.PI/2+i*.38,12,i%2?'#27a95e':'#1f8a4c');
+    c.fillStyle='#5a3a1a';for(const [dx,dy] of[[-6,-12],[4,-8],[-2,-2],[6,-15],[-7,-5]]){c.beginPath();c.ellipse(dx,dy,1.6,1.1,dx,0,TAU);c.fill()}
+    for(let i=-3;i<=3;i++){const tx=i*3.3,ty=-19.5+Math.abs(i)*.4;c.fillStyle='#fff8e6';c.strokeStyle=INK;c.lineWidth=.5;c.beginPath();c.moveTo(tx-1.3,ty);c.lineTo(tx+1.3,ty);c.lineTo(tx,ty+4);c.closePath();c.fill();c.stroke()}}
+  else if(sk===3){c.fillStyle='#d9e2ee';c.strokeStyle=INK;c.lineWidth=1;rr(c,-5.5,-14,11,7.5,2);c.fill();c.stroke();['#e0245e','#ffd23b','#3fd16b'].forEach((q,i)=>circ(c,-3.2+i*3.2,-10.2,1.2,q));
+    c.strokeStyle='#d9e2ee';c.lineWidth=1.6;c.beginPath();c.moveTo(hr*.95,hy-hr*.95);c.lineTo(hr*1.3,hy-hr*1.6);c.stroke();circ(c,hr*1.3,hy-hr*1.65,2.2,'#e0245e');
+    c.fillStyle='#9fe8ff30';c.beginPath();c.arc(0,hy,hr*1.32,0,TAU);c.fill();c.strokeStyle=INK;c.lineWidth=4.2;c.stroke();c.strokeStyle='#eef6ff';c.lineWidth=2.6;c.stroke();
+    c.strokeStyle='#ffffffcc';c.lineWidth=2.2;c.lineCap='round';c.beginPath();c.arc(0,hy,hr*1.08,Math.PI*1.15,Math.PI*1.42);c.stroke()}
+}
+function skTower(c,sk,back,t){const INK='#24093a';
+  if(sk===1){if(back){c.fillStyle='#e0245e';c.strokeStyle=INK;c.lineWidth=1.3;c.beginPath();c.moveTo(-4,-16);c.lineTo(15,-19);c.lineTo(21,12);c.quadraticCurveTo(10,6,0,14);c.closePath();c.fill();c.stroke()}
+    else{c.fillStyle='#2b59c3';c.strokeStyle=INK;c.lineWidth=1.1;rr(c,-13,-21,26,6.4,3.2);c.fill();c.stroke();for(const sd of[-1,1]){c.fillStyle='#fff';c.beginPath();c.ellipse(sd*5.4,-17.8,3.1,1.8,0,0,TAU);c.fill()}circ(c,0,9,6.2,INK);circ(c,0,9,5.2,'#ffd23b');star(c,0,9,3.8,'#e0245e')}}
+  else if(sk===2){if(!back){for(const [dx,dy,a] of[[-19,12,-2.3],[-14,16,-1.25],[18,12,-.85],[13,16,-1.9]]){skLeaf(c,dx,dy,a,11,'#27a95e');skLeaf(c,dx+2,dy+1,a+.7,8,'#1f8a4c')}
+      c.strokeStyle='#1f8a4c';c.lineWidth=1.8;c.lineCap='round';c.beginPath();c.moveTo(-20,-20);c.bezierCurveTo(-7,-7,9,-26,21,-11);c.stroke();for(const [dx,dy] of[[-9,-14.5],[5,-17],[15,-14.5]]){for(let i=0;i<5;i++)circ(c,dx+Math.cos(i*TAU/5)*1.8,dy+Math.sin(i*TAU/5)*1.8,1.25,'#ff8fb0');circ(c,dx,dy,1,'#ffd23b')}}}
+  else if(sk===3){c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.ellipse(0,-5,26,7.5,-.25,back?Math.PI:0,back?TAU:Math.PI);c.stroke();c.strokeStyle='#ffd23b';c.lineWidth=1.7;c.stroke();
+    if(!back){const a=(t||0)*1.3,px=Math.cos(a)*26,py=Math.sin(a)*7.5,ca=Math.cos(-.25),sa=Math.sin(-.25);if(Math.sin(a)>0){circ(c,px*ca-py*sa,-5+px*sa+py*ca,3.6,INK);circ(c,px*ca-py*sa,-5+px*sa+py*ca,2.7,'#e0245e')}for(const [dx,dy,q] of[[-22,-20,2.2],[21,14,1.8],[-20,11,1.5]])star(c,dx,dy,q,'#fff')}}
+}
 function drawMember(c,k,x,y,s,t){const ol=P.look,oc=CKF;if(k!==cls())P.look=CLS[k].look;CKF=k;try{drawSanta(c,x,y,s,t)}finally{CKF=oc;P.look=ol}}
 const PUZ=['🦨','Puzza'],MOVE={res:['🏍️','Sgasata','Sgasata Infernale: una sgommata di fuoco che colpisce e brucia tutti i nemici.',['#ffb13b','#b3202a']],pic:['🥊','Montante','Montante del Secolo: un pugno che fa tremare la mappa, il danno più alto su tutti i nemici.',['#ff6b6b','#a30f22']],mec:['⛽','Pieno','Pieno Totale: colpisce tutti i nemici e rimette a nuovo tutte le torrette.',['#ffd23b','#b35a00']],tat:['🌹','Rose','Gran Pioggia di Rose: colpisce tutti i nemici, li congela e li rallenta.',['#c58cff','#5a2a9a']],cas:['💰','Scasso','Scasso Totale: colpisce tutti i nemici e ognuno lascia cadere 6 dollari.',['#ffd23b','#8a5a04']],aut:['🏁','Derapata','Derapata: colpisce tutti i nemici e li ributta indietro sul sentiero.',['#5ad1ff','#1c4fa0']],art:['💣','Botto','Botto Finale: colpisce tutti i nemici e li stordisce per 3 secondi.',['#ff8a3b','#7a2a10']],all:['🤝','Tutti!','Tutti Insieme: la banda al completo usa tutte le mosse finali in un colpo solo.',['#ffd23b','#e0245e']]},FINQ={res:'🏍️ Sgasata Infernale! «Levatevi, che sgommo.»',pic:'🥊 Montante del Secolo! «Destro, sinistro, buonanotte.»',mec:'⛽ Pieno Totale! «Serve il pieno, ragazzi?»',tat:'🌹 Gran Pioggia di Rose! «Guarda uno, guarda due, guarda tre… puff!»',cas:'💰 Scasso Totale! «Questa la apro a occhi chiusi.»',aut:'🏁 Derapata! «Allacciate le cinture.»',art:'💣 Botto Finale! «Tappatevi le orecchie.»',all:'🤝 TUTTI INSIEME! «Rivogliamo la nostra parte!»'};
 const cls=()=>CKF||(CLS[P.cls]&&clsOk(P.cls)?P.cls:'res'),heroName=()=>CLS[cls()].n,LOOK0={body:0,sk:1,ht:0,bw:0,hc:0,hs:0,fh:0,top:0,tc:0,pn:0,gl:0};
@@ -1090,12 +1124,13 @@ function drawBike(c,t){
   c.fillStyle='#c92a2a';c.beginPath();c.ellipse(4,0,13,6,-.1,0,TAU);c.fill();c.fillStyle='#15151a';rr(c,-20,2,16,5,2);c.fill();
   c.strokeStyle='#c9ced9';c.lineWidth=3;c.beginPath();c.moveTo(-6,12);c.lineTo(-30,14);c.stroke();circ(c,18,-6,3.5,'#ffe9a6');c.restore()}
 function drawSanta(c,x,y,s,t){
-  const LK=Object.assign({},LOOK0,P.look||{}),g=k=>LOOKOPT[k].o[Math.min(LK[k]|0,LOOKOPT[k].o.length-1)],HC=g('hc')[1],TC=g('tc')[1],PC=g('pn')[1],W=(LK.body|0)===1,
+  const SKI=skB(),LK=Object.assign({},LOOK0,P.look||{},SKN[SKI].lk||{}),g=k=>LOOKOPT[k].o[Math.min(LK[k]|0,LOOKOPT[k].o.length-1)],HC=g('hc')[1],TC=g('tc')[1],PC=g('pn')[1],W=(LK.body|0)===1,
     hs=LK.hs|0,fh=W?3:LK.fh|0,top=LK.top|0,SK=g('sk')[1],SD=g('sk')[2],CK=cls(),sy=[1,1.1,.88][LK.ht|0]||1,sx=([1,1.2,.86][LK.bw|0]||1)*(W?.88:1),SL=top===2?SK:TC,bob=Math.sin(t*2.4)*1.2;
   c.save();c.translate(x,y);c.scale(s,s);
   c.fillStyle='#00000030';c.beginPath();c.ellipse(0,40,22*sx,5,0,0,TAU);c.fill();
   if(s>=2)drawBike(c,t);
   c.translate(0,40);c.scale(sx,sy);c.translate(0,-40);
+  if(SKI)skHero(c,CK,SKI,1);
   // puzza dalle ascelle
   c.lineCap='round';c.lineWidth=1.8;for(const sd of[-1,1])for(let i=0;i<3;i++){const ph=(t*.9+i*.33)%1,bx=sd*(19+i*3),by=-14-ph*26;c.strokeStyle='rgba(150,205,55,'+(.75*(1-ph)).toFixed(2)+')';c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(bx+sd*4,by-4,bx,by-8);c.quadraticCurveTo(bx-sd*4,by-12,bx,by-16);c.stroke()}
   // gambe e stivali (corpo piccolo da statuetta)
@@ -1147,6 +1182,7 @@ function drawSanta(c,x,y,s,t){
   if((LK.gl|0)===0){c.fillStyle='#111';rr(c,-11,-43,10,6.5,2.5);c.fill();rr(c,1,-43,10,6.5,2.5);c.fill();c.fillRect(-2,-42,4,1.8);c.fillStyle='#ffffff77';c.fillRect(-9,-42,3,1.6);c.fillRect(3,-42,3,1.6)}
   else{circ(c,-5.2,-38.6,2.9,'#0b0b10');circ(c,5.2,-38.6,2.9,'#0b0b10');circ(c,-6.1,-39.6,.8,'#ffffffcc');circ(c,4.3,-39.6,.8,'#ffffffcc');c.strokeStyle=hs===3?'#6b4a2a':HC;c.lineWidth=W?1.3:2;c.beginPath();c.moveTo(-9,-44);c.lineTo(-2.5,-43.4);c.moveTo(9,-44);c.lineTo(2.5,-43.4);c.stroke()}
   c.globalAlpha=.22;c.strokeStyle='#fff';c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.arc(0,-38,9.4,Math.PI*1.12,Math.PI*1.38);c.stroke();c.globalAlpha=1;
+  if(SKI)skHero(c,CK,SKI,0);
   c.restore();
   c.restore();
 }
@@ -1431,6 +1467,7 @@ function drawGnome(c,i,wob,minion){
 
 /* ---------- torri ---------- */
 function drawTower(c,type,lvl,ang,t,fl){
+  const SKT=skA();if(SKT)skTower(c,SKT,1,t);
   c.fillStyle='#00000030';c.beginPath();c.ellipse(2,19,23,7,0,0,TAU);c.fill();
   if(lvl>=3){const p=.5+.5*Math.sin(t*4);c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,210,59,'+(.12+.1*p)+')';c.beginPath();c.ellipse(0,4,30,26,0,0,TAU);c.fill();c.globalCompositeOperation='source-over'}
   if(lvl>=2){c.strokeStyle='#ffd23b';c.lineWidth=2.5;c.beginPath();c.ellipse(0,18,24,7,0,0,TAU);c.stroke();for(let i=0;i<(lvl>=3?6:3);i++){const a=t*1.5+i*TAU/(lvl>=3?6:3);circ(c,Math.cos(a)*24,18+Math.sin(a)*7,2.2,i%2?'#ff3b6b':'#3bffd2')}}
@@ -1511,6 +1548,7 @@ function drawTower(c,type,lvl,ang,t,fl){
       if(Math.sin(t*9+sd)>.2){c.strokeStyle='#d9c8ff';c.lineWidth=1.1;c.beginPath();c.moveTo(sd*21,-5);c.lineTo(sd*13,-14+Math.sin(t*23)*3);c.lineTo(sd*5,-30);c.stroke()}}
     if(L3){c.globalAlpha=.45+.3*Math.sin(t*7);c.strokeStyle='#6ff3ff';c.lineWidth=1.6;c.beginPath();c.ellipse(0,-12,25,6,0,0,TAU);c.stroke();c.globalAlpha=1}}
   c.globalAlpha=.17;c.fillStyle='#fff';c.beginPath();c.ellipse(-8,-9,3.5,9,-.45,0,TAU);c.fill();c.globalAlpha=1;c.restore();
+  if(SKT)skTower(c,SKT,0,t);
   for(let i=0;i<lvl;i++){star(c,-12+i*12,19,6,'#7a3b00');star(c,-12+i*12,19,4.5,'#ffd23b')}
 }
 
@@ -1840,6 +1878,15 @@ function openProg(){
     r.append(b,a,t);if(P.ch&&P.ch[i]){const q=document.createElement('div');q.className='mv';q.textContent='La tua scelta: '+P.ch[i];r.append(q)}
     const th=mapThumb(M);th.style.width='56px';th.style.height='75px';d.append(th,r);L.append(d)});
 }
+function openSkin(){
+  if(!P.sk)P.sk={own:{},band:0,arm:0};$('ovSkin').style.display='flex';const L=$('skinL');L.innerHTML='';$('skinTop').textContent='Hai '+P.coins+' 🪙 · ogni stile veste tutta la banda e tutte le armi';
+  SKN.forEach((K,i)=>{const own=skOk(i),d=document.createElement('div');d.className='skc';d.style.setProperty('--sc',K.col);
+    const cv=document.createElement('canvas');cv.width=600;cv.height=250;const c=cv.getContext('2d');SKF=i;try{const ks=CORD.filter(clsOk).slice(0,3);ks.forEach((k,j)=>drawMember(c,k,62+j*118,128,2.2,0));['pet','tes','gir'].forEach((k,j)=>{c.save();c.translate(402+j*78,150);c.scale(2.1,2.1);drawTower(c,k,1,-Math.PI/2,0,0);c.restore()})}finally{SKF=null}
+    const h=document.createElement('div');h.className='skn';h.textContent=K.n;const tx=document.createElement('div');tx.className='skt';tx.textContent=K.tx;const row=document.createElement('div');row.className='skr';
+    if(own){for(const [f,lab] of[['band','Banda'],['arm','Armi']]){const on=(P.sk[f]|0)===i,b=document.createElement('button');b.className='opt'+(on?' on':'');b.textContent=(on?'✓ ':'')+lab;b.onclick=()=>{P.sk[f]=i;saveP();S.up&&S.up();openSkin();heroDirty=1};row.append(b)}}
+    else{const b=document.createElement('button');b.className='big';b.style.cssText='font-size:17px;height:44px;padding:0 18px;opacity:'+(P.coins>=K.c?1:.6);b.textContent='Sblocca · '+K.c+' 🪙';b.onclick=()=>{initAudio();if(P.coins<K.c){S.err();b.textContent='Ti mancano '+(K.c-P.coins)+' 🪙';return}P.coins-=K.c;P.sk.own[i]=1;P.sk.band=i;P.sk.arm=i;saveP();S.bells&&S.bells();openSkin();heroDirty=1};row.append(b)}
+    d.append(cv,h,tx,row);L.append(d)})}
+let heroDirty=0;
 function openLook(){
   $('ovLook').style.display='flex';const L=$('lookL');L.innerHTML='';
   {const h=document.createElement('b');h.textContent='La banda: scegli chi mandi in campo';h.style.display='block';h.style.margin='4px 0';L.append(h);
@@ -1853,7 +1900,7 @@ $('menuB').onclick=()=>openMenu();$('resume').onclick=()=>{$('ovStart').style.di
 $('mMaps').onclick=()=>{if(!P.intro){$('play').click();return}openMaps()};$('mapBack').onclick=()=>openMenu();
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{initAudio();mpGo(+b.dataset.p,true)});$('pages').addEventListener('scroll',()=>{const p=$('pages'),i=Math.round(p.scrollLeft/Math.max(1,p.clientWidth));if(i!==MP&&$('ovStart').style.display!=='none'&&p.clientWidth){MP=i;mpSet()}},{passive:true});addEventListener('resize',()=>mpGo());{const pg=$('pages');let d=null;pg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')d={x:e.clientX,s:pg.scrollLeft,m:0}});addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>8){d.m=1;pg.style.scrollSnapType='none'}if(d.m)pg.scrollLeft=d.s-dx});addEventListener('pointerup',e=>{if(!d)return;const dx=e.clientX-d.x,m=d.m;d=null;if(m){pg.style.scrollSnapType='';mpGo(Math.max(0,Math.min(2,MP+(dx<-50?1:dx>50?-1:0))),true);const sup=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',sup,{capture:true,once:true});setTimeout(()=>removeEventListener('click',sup,true),80)}})}
 $('setVib').onclick=()=>{P.vib=P.vib===0?1:0;saveP();setUi();buzz(40)};$('setAuto').onclick=()=>{P.autoW=P.autoW?0:1;if(G)G.auto=!!P.autoW;saveP();setUi()};$('setSp').onclick=()=>{P.sp0=(P.sp0||1)%4+1;if(G)G.speed=P.sp0;saveP();setUi()};
-$('mCards').onclick=()=>openCards();$('mColl').onclick=()=>openColl();$('mShare').onclick=shareGame;$('mProg').onclick=()=>openProg();$('mArmi').onclick=()=>openGuide('armi');$('mCatt').onclick=()=>openGuide('cattivi');$('mLook').onclick=()=>openLook();
+$('mCards').onclick=()=>openCards();$('mColl').onclick=()=>openColl();$('mShare').onclick=shareGame;$('mProg').onclick=()=>openProg();$('mArmi').onclick=()=>openGuide('armi');$('mCatt').onclick=()=>openGuide('cattivi');$('mLook').onclick=()=>openLook();$('mSkin').onclick=()=>openSkin();
 $('mHelp').onclick=()=>{const h=$('helpTx');h.style.display=h.style.display==='none'?'block':'none';h.textContent='La storia: i sette boss vi hanno incastrati dopo la rapina e si sono tenuti il malloppo. Non c\'è nessuno da salvare: ci sono solo soldi da riprendere, un boss alla volta. 1) Scegli un\'arma in basso e trascinala sul terreno libero. 2) Premi ▶ Ondata. 3) Tocca una torretta per potenziarla, ripararla o venderla. 4) Nelle ultime tre missioni di ogni capitolo, all\'ultima ondata arriva il boss, che può distruggerti le torrette. 5) Ogni nemico ha armi che lo distruggono e armi a cui resiste: guardale in Armi e Cattivi. 6) La mossa finale del tuo personaggio colpisce tutti i nemici. 7) Batti il boss tre volte per passare al capitolo successivo: a ogni capitolo finito un nuovo membro entra nella banda, e nel capitolo 7 combattono tutti insieme.'};
 document.querySelectorAll('.ov .back,#mapBack').forEach(b=>{const o=b.closest('.ov');if(o)o.prepend(b);b.textContent='‹ Indietro'});document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).style.display='none';openMenu()});
 $('gClose').onclick=()=>{$('ovGuide').style.display='none'};
@@ -1929,7 +1976,7 @@ function start(d){
 }
 window.claude?.hot?.snapshot?.(()=>({P}));
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-window.__td={openMenu,bossStory,openColl,openLook,CORD,finale,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
+window.__td={openMenu,bossStory,openSkin,SKN,drawMember,TT,TK,P,openColl,openLook,CORD,finale,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 </script>
 </body>
