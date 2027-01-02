@@ -131,7 +131,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 #zoomB,#music,#mute{display:none}body.inmenu #dock,body.inmenu #hud{display:none}body.inmenu #hud{padding:2px 6px;gap:4px;border-bottom-width:1px;min-height:0}body.inmenu #hud .hb{padding:2px 7px;font-size:13px;border-width:1px;opacity:.85}
 @media (min-width:900px) and (min-aspect-ratio:1/1){body.inmenu #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}body.inmenu #hud{grid-column:1;grid-row:1;border-left:none;padding:2px 8px}body.inmenu #stage{grid-column:1;grid-row:2}}
 @media (max-width:520px){#hud .hb{padding:0 8px;font-size:14px;min-width:32px;border-width:1.5px}#hud{gap:4px;flex-wrap:nowrap;padding:4px 5px}#hud .stat{font-size:14px;padding:0 8px}#hud .stat.lv,#hud .stat.wv{display:none}#hud #next{padding:0 10px}}@media (max-width:375px){#hud{gap:3px;padding:4px 3px}#hud .stat{padding:0 5px;font-size:13px;gap:2px}#hud .hb{padding:0 5px;font-size:13px;min-width:28px}#hud #next{padding:0 7px}}
-#ovCards,#ovProg,#ovLook,#ovGuide,#ovPack{background:linear-gradient(#1d0d3d,#120726)}
+#ovCards,#ovProg,#ovLook,#ovGuide,#ovPack,#ovShop,#ovDeck,#ovSkin,#ovLoot,#ovNet,#ovColl,#ovMap{background:linear-gradient(#1d0d3d,#120726)}
 .gift{font-size:96px;background:none;border:none;display:flex;flex-direction:column;align-items:center;animation:wig .9s infinite;filter:drop-shadow(0 0 18px #ffd23b)}
 .gift small{font-size:15px;font-weight:700;color:#fff}
 @keyframes wig{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
@@ -239,18 +239,18 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 #packT{font-size:14px;max-width:min(420px,92%);margin:6px auto}
 .gift{position:relative;font-size:16px;background:none;border:none;display:flex;flex-direction:column;align-items:center;animation:wig 1.1s infinite;filter:none;transition:transform .4s,margin .4s;padding:0;margin:6px 0}
 .gift .sf{width:min(210px,52vw);height:auto;overflow:visible;position:relative;z-index:1}
-.gift::before{content:'';position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--gl) 0,#0000 62%);opacity:.35;animation:glw 1.6s ease-in-out infinite}
+.gift::before{content:'';position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--gl) 0,#0000 62%);opacity:.35;animation:glw 1.6s ease-in-out infinite;pointer-events:none}
 .gift.r0{--gl:#5ad1ff}.gift.r1{--gl:#c58cff}.gift.r2{--gl:#ffd23b}.gift.r1::before{opacity:.6}.gift.r2::before{opacity:.95;background:repeating-conic-gradient(#ffd23b00 0 10deg,#ffd23b99 10deg 20deg),radial-gradient(circle,#ffd23b 0,#0000 62%);-webkit-mask:radial-gradient(circle,#000 20%,#0000 66%);mask:radial-gradient(circle,#000 20%,#0000 66%);animation:glw 1.6s ease-in-out infinite,rays 9s linear infinite}
 .gift small{font:700 15px 'Fredoka',sans-serif;color:#fff;margin-top:6px;text-shadow:0 2px 0 #000a;position:relative;z-index:1}
 .sfd,.sfw,.sfin{transform-box:fill-box;transition:transform .55s cubic-bezier(.5,0,.3,1),opacity .4s}.sfw{transform-origin:center}.sfd{transform-origin:left center}.sfin{opacity:0;transform-origin:center bottom;transform:scale(.6)}
 .gift.spin{animation:none}.gift.spin .sfw{transform:rotate(300deg)}.gift.open .sfd{transform:scaleX(.1) skewY(-12deg)}.gift.open .sfin{opacity:1;transform:none}.gift.open::before{opacity:1;width:230%}
-.gift.open small{opacity:0}.gift.done{transform:scale(.62);margin:-34px 0 -40px}
+.gift.open small{opacity:0}.gift.done{transform:scale(.62);margin:-34px 0 -40px;pointer-events:none}
 .pc{animation:pcpop .45s cubic-bezier(.3,1.7,.5,1) both;border-color:var(--ink);box-shadow:inset 0 3px 0 #ffffff50,0 5px 0 var(--ink)}.pc b{font-family:var(--LF);font-weight:400;font-size:12px}.pc i{font-family:var(--LF);font-weight:400;font-size:17px}
 .pc.rare,.pc.loot{box-shadow:inset 0 3px 0 #ffffff70,0 5px 0 var(--ink),0 0 0 3px #ffd23b,0 0 22px #ffd23b}.pc.loot{background:linear-gradient(#7a2bff,#2a0b5c);width:140px}.pc.loot svg{width:70px;height:70px}
 .cf{position:absolute;left:50%;top:38%;width:9px;height:13px;z-index:3;pointer-events:none;animation:cfly 1.6s cubic-bezier(.1,.7,.3,1) both}
 @keyframes cfly{0%{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 260px)) rotate(var(--rt));opacity:0}}
 @keyframes pkin{0%{transform:scale(.2) rotate(-12deg);opacity:0}}@keyframes pcpop{0%{transform:translateY(-70px) scale(.2);opacity:0}}@keyframes glw{50%{transform:translate(-50%,-50%) scale(1.12)}}@keyframes rays{to{rotate:360deg}}
-#ovPack{overflow:hidden}
+#ovPack{overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
 .pg{overflow-x:hidden;min-width:0}.pg>*{max-width:100%}#pages{overscroll-behavior-x:none}html,body{overscroll-behavior:none}
 .upg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(440px,96%);margin:4px auto}
 .upc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 7px;border:3px solid var(--ink);border-radius:14px;background:linear-gradient(var(--uc),#1b1030 150%);box-shadow:inset 0 3px 0 #ffffff45,0 4px 0 var(--ink);color:#fff;min-width:0}
@@ -371,7 +371,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
           <div class="tiles">
             <button class="tile wide" id="mMaps"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11 18 6l12 5 13-5v31l-13 5-12-5-13 5z" fill="#f4e3b1"/><path d="M18 6v31M30 11v31" fill="none"/><path d="M10 31q6-10 14-5t14-9" stroke="#e0245e" stroke-dasharray="3 5" fill="none"/></svg></span><div><b>Capitoli</b><small id="mapsSub">7 capitoli, 35 missioni</small></div><em>›</em></button>
           </div>
-          <button class="opt on" id="dailyCh" style="display:none;margin:4px 0"></button>
+          <button class="opt on" id="dailyCh" style="display:none;margin:4px 0;height:auto;min-height:36px;white-space:normal;line-height:1.25;padding-top:6px;padding-bottom:6px"></button>
           <div id="daily" style="display:none"></div>
           <div id="chips" class="chips"></div>
           <div class="tiles">
@@ -1423,7 +1423,7 @@ function hurtTower(t,d){
 const TT={
   pet:{mode:'Automatico',dt:'Danno singolo',name:'Borsone Petardi',cost:50,range:135,rate:.42,dmg:11.5,col:'#e23b3b',desc:'Il borsone del colpo, pieno di miccette: raffica veloce.'},
   raz:{mode:'Semiautomatico',dt:'Danno ad area',name:'Cassa Razzi',cost:120,range:190,rate:1.5,dmg:32,splash:62,col:'#3b7be2',desc:'Una cassa di botti su ruote: razzi che esplodono ad area.'},
-  tes:{mode:'Semiautomatico',dt:'Danno a catena',name:'Albero Tesla',cost:150,range:140,rate:.85,dmg:18,chain:3,col:'#8a5bff',desc:'L\'albero con le lucine truccate fulmina i nemici a catena.'},
+  tes:{mode:'Semiautomatico',dt:'Danno a catena',name:'Bobina Tesla',cost:150,range:140,rate:.85,dmg:18,chain:3,col:'#8a5bff',desc:'La bobina truccata fulmina i nemici a catena.'},
   spu:{mode:'Semiautomatico',dt:'Area + rallentamento',name:'Spumante',cost:90,range:130,rate:1.1,dmg:10,splash:58,slow:.5,col:'#f2b90c',desc:'Il secchiello del ghiaccio: tappi e schiuma che rallentano.'},
   gir:{mode:'Raffica continua',dt:'Area intorno a sé',name:'Roulette di Fuoco',cost:180,range:98,rate:.25,dmg:5.5,col:'#ff8a3b',desc:'La roulette del casinò con la girandola accesa: scintille tutto intorno.'},
   mor:{mode:'Colpo singolo',dt:'Area pesante',name:'Cassaforte',cost:260,range:300,rate:3,dmg:100,splash:85,col:'#444b66',desc:'Una cassaforte trasformata in mortaio: colpi devastanti.'},
@@ -1537,7 +1537,7 @@ const TUT=[[
   {tx:'Prima ondata superata! Adesso tocca una delle tue torrette per aprire il suo pannello.',cell:tTower,cond:()=>!!sel||G.towers.some(t=>t.lvl>1)||G.wave>=2},
   {tx:'Premi Potenzia: più danno, più gittata e più vita. Ogni arma può arrivare al livello 3 (le stelline sotto la torretta).',hl:'#up',cond:()=>G.towers.some(t=>t.lvl>1)||G.wave>=2},
   {tx:'Nello stesso pannello trovi Vendi (recuperi il 60% di quanto hai speso) e 🔧 Ripara, che serve quando i cattivi danneggiano una torretta.',ok:1},
-  {tx:'Avvia la prossima ondata. Con il tasto x1 acceleri il gioco fino a x8; con AUTO le ondate partono da sole.',hl:'#next',cond:()=>G.wave>=2},
+  {tx:'Avvia la prossima ondata. Con il tasto x1 acceleri il gioco fino a x4; con AUTO le ondate partono da sole.',hl:'#next',cond:()=>G.wave>=2},
   {tx:'Ora tocca a te: spendi le 💵 che guadagni in nuove armi o potenziamenti e resisti fino all\'ultima ondata!',cond:()=>false}],[
   {tx:'Seconda lezione: elementi, punti deboli e poteri speciali. Bastano due minuti.',ok:1},
   {tx:'Scegli la 💥 Cassa Razzi e mettila sulla casella che lampeggia: i suoi razzi esplodono ad area e colpiscono tutto il gruppo.',hl:'#bar [data-k=raz]',cell:tCell(0),cond:()=>G.towers.some(t=>t.type==='raz')},
@@ -1548,7 +1548,7 @@ const TUT=[[
   {tx:'Il tasto tondo con la 🦨, accanto alle armi, è la Puzza: premilo e poi tocca il punto del sentiero pieno di nemici. Li stordisce e li ferisce.',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
   {tx:'Le barre verdi sopra le torrette sono la loro vita. Boss e Spaccaossa le attaccano: se una è danneggiata, toccala e premi 🔧 Ripara prima che venga distrutta.',ok:1},
   {tx:'Con due dita (o con la rotella del mouse) ingrandisci la mappa; quando è ingrandita la sposti trascinando con un dito.',ok:1},
-  {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessuna vita persa, ⭐ nessuna torretta persa), monete d\'oro 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu ☰ → Carte.',ok:1},
+  {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessuna vita persa, ⭐ nessuna torretta persa), monete d\'oro 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu → Potenzia le armi.',ok:1},
   {tx:'Finisci la missione! Subito dopo sblocchi lo ❄️ Spumante, l\'arma giusta contro il boss Gigio.',cond:()=>false}]];
 let tutShown=-2,tutEl=null;
 function tutTick(){const el=$('tut');
@@ -1556,7 +1556,7 @@ function tutTick(){const el=$('tut');
   const st=TUT[G.mis];while(G.tut<st.length-1&&!st[G.tut].ok&&st[G.tut].cond())G.tut++;const S0=st[G.tut];
   G.tutP=!!(S0.ok&&G.active);G.tutCell=S0.cell?S0.cell():null;
   el.style.display=$('ovStart').style.display==='none'?'block':'none';
-  {const up=!!sel||(G.tutCell&&G.tutCell.r>=8);if(el.dataset.up!==String(up)){el.dataset.up=String(up);el.style.top=up?'44px':'auto';el.style.bottom=up?'auto':'10px'}}
+  {const up=!!sel||(G.tutCell&&G.tutCell.r>=8)||S0.hl==='#finale'||S0.hl==='#heroB';if(el.dataset.up!==String(up)){el.dataset.up=String(up);el.style.top=up?'44px':'auto';el.style.bottom=up?'auto':'10px'}}
   const key=G.mis*100+G.tut;if(tutShown===key)return;tutShown=key;
   if(tutEl){tutEl.classList.remove('tutHL');tutEl=null}
   if(S0.hl){let t=document.querySelector(S0.hl);if(t&&(S0.hl==='#lives'||S0.hl==='#gold'))t=t.parentElement;if(t){t.classList.add('tutHL');tutEl=t}}
@@ -2224,7 +2224,7 @@ function bossStory(i){
 const WINFO={
   pet:{sp:'Bersaglio singolo, raffica rapidissima',tx:'Il borsone della rapina: dentro, al posto dei gioielli, miccette fino all\'orlo. Costa poco e spara senza sosta: perfetto all\'inizio e contro i galoppini veloci. Soffre contro le corazze dei blindati.'},
   raz:{sp:'Esplosione ad area',tx:'Una cassa di botti montata su ruote con la batteria di razzi sopra. Ogni razzo insegue il bersaglio ed esplode in un fuoco d\'artificio che colpisce tutti i nemici vicini. Ottima sui gruppi e sulle curve.'},
-  tes:{sp:'Fulmine a catena, ignora le corazze',tx:'L\'albero con le lucine collegate male apposta: l\'unico ricordo della vecchia vita della banda. La stella in cima scarica un fulmine che salta da un nemico all\'altro (un salto in più per ogni livello) e attraversa le armature.'},
+  tes:{sp:'Fulmine a catena, ignora le corazze',tx:'Una bobina rubata a un luna park e collegata male apposta. La punta scarica un fulmine che salta da un nemico all\'altro (un salto in più per ogni livello) e attraversa le armature.'},
   spu:{sp:'Rallenta del 50% ad area',tx:'Il secchiello del ghiaccio con la bottiglia sempre pronta. Il tappo fa poco danno, ma la schiuma rallenta tutti i nemici colpiti: mettilo prima delle armi pesanti.'},
   gir:{sp:'Colpisce tutti i nemici intorno',tx:'Una roulette portata via dal casinò dei boss, con una girandola accesa al centro. Gittata corta, ma brucia in continuazione chiunque le passi accanto: rende al massimo negli angoli, dove il sentiero le gira intorno.'},
   mor:{sp:'Colpo enorme ad area, lentissimo',tx:'La cassaforte dei boss, svuotata e trasformata in mortaio. Gittata enorme e danno devastante, ma ricarica lenta: è l\'arma contro boss e Spaccaossa. È anche la torretta più robusta.'},
@@ -2256,14 +2256,14 @@ function openGuide(tab,keep){
   tab=tab||'armi';if(!keep)gSel=null;const GI=[];$('ovGuide').style.display='flex';const L=$('gList');L.innerHTML='';document.querySelectorAll('#ovGuide [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   if(tab==='armi'){const d=document.createElement('div');d.className='card';d.style.display='block';const h=document.createElement('b');h.textContent='Gli elementi';d.append(h);
     for(const e in EL){const q=document.createElement('div');q.className='mv';q.textContent=EL[e].i+' '+EL[e].n+' — '+EL[e].tx+' Armi: '+elW(e)+'.';d.append(q)}
-    for(const tx of['Combinazione ❄️+⚡ Corto circuito: un nemico bagnato dallo Spumante prende il 50% di danno in più dall\'Albero Tesla.','Combinazione ❄️+💥 In frantumi: un nemico bagnato prende il 35% in più dalle esplosioni (e si asciuga).','Combinazione 🔥+💥 Deflagrazione: un nemico che brucia prende il 25% in più dalle esplosioni.','Attenzione: il fuoco asciuga i nemici bagnati e il ghiaccio spegne quelli che bruciano.']){const q=document.createElement('div');q.className='mv';q.textContent=tx;d.append(q)}
+    for(const tx of['Combinazione ❄️+⚡ Corto circuito: un nemico bagnato dallo Spumante prende il 50% di danno in più dalla Bobina Tesla.','Combinazione ❄️+💥 In frantumi: un nemico bagnato prende il 35% in più dalle esplosioni (e si asciuga).','Combinazione 🔥+💥 Deflagrazione: un nemico che brucia prende il 25% in più dalle esplosioni.','Attenzione: il fuoco asciuga i nemici bagnati e il ghiaccio spegne quelli che bruciano.']){const q=document.createElement('div');q.className='mv';q.textContent=tx;d.append(q)}
     const q=document.createElement('div');q.className='tx';q.style.marginTop='6px';q.textContent='Ogni boss è debole a un elemento (danno x'+BW+') e resiste a un altro (danno x'+BR+'): lo trovi nella scheda Boss e nell\'avviso quando arriva.';d.append(q);L.append(d)}
   if(tab==='armi')for(const k of TK){const b=TT[k],I=WINFO[k],f={type:k,lvl:1},f3={type:k,lvl:3},s1=stat(f),s3=stat(f3);
     GI.push(gI(x=>{x.translate(42,50);x.scale(1.45,1.45);drawTower(x,k,3,-Math.PI/2,0,0)},b.name+' · 💵'+b.cost,
       (BT(k)==='off'?'Cura ':'Danno ')+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,[(isUnl(k)?'✅ Sbloccata':'🔒 Si sblocca completando '+unlTxt(k)),'Abilità (con le carte): liv. 3 '+ABIL[k][0][0]+' — '+ABIL[k][0][1]+' · liv. 5 '+ABIL[k][1][0]+' — '+ABIL[k][1][1],'Elemento: '+elTag(k)+' — '+EL[WEL[k]].tx,'Tiro: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(BT(k),1)||'—'),'Debole contro: '+(vsList(BT(k),0)||'—'),'Potenziamenti: liv. 2 💵'+Math.round(b.cost*.75)+', liv. 3 💵'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
   else if(tab==='cattivi')for(const k of ['elfo','ping','pupa','zenz','kramp']){const b=ET[k],I=EINFO[k];
     GI.push(gI(x=>{const sc=k==='kramp'?1.25:1.9;x.translate(42,k==='kramp'?56:52);x.scale(sc,sc);drawEnemy(x,{t:k,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},b.name,
-      'Vita base '+b.hp+' · Velocità '+b.sp+' · Ricompensa 💵'+b.rw+' · Regali persi '+b.life+(b.armor?' · Corazza '+b.armor:''),I.tx,[I.sp,vsTxt(b.vs)]))}
+      'Vita base '+b.hp+' · Velocità '+b.sp+' · Ricompensa 💵'+b.rw+' · Vite tolte '+b.life+(b.armor?' · Corazza '+b.armor:''),I.tx,[I.sp,vsTxt(b.vs)]))}
   if(tab==='cattivi')SCAG.forEach((g,i)=>{const b=ET.scag;GI.push(gI(x=>{x.translate(42,62);x.scale(1.9,1.9);drawEnemy(x,{t:'scag',mn:i,x:0,y:0,r:b.r,dx:1,ph:0,hit:0,slow:0,hp:1,max:1},0)},g.n+' · scagnozzo di '+BOSSES[i].n,
       'Solo nella mappa '+(i+1)+' · Vita base '+b.hp+' · Velocità '+(g.sp||b.sp)+' · Ricompensa 💵'+b.rw+(g.armor?' · Corazza '+g.armor:'')+(g.noslow?' · Non si può rallentare':''),g.tx,[vsTxt(g.vs)]))});
   else if(tab!=='armi')BOSSES.forEach((B,i)=>{GI.push(gI(x=>{x.translate(42,54);x.scale(1.45,1.45);drawGnome(x,i,0)},B.n+' '+B.from,
@@ -2619,12 +2619,12 @@ function finFx(){
   c.restore();c.textBaseline='alphabetic'}
 function fireFrame(tt){
   ctx.save();ctx.globalCompositeOperation='lighter';const pu=.75+.25*Math.sin(tt*6);
-  for(const [x0,y0,x1,y1,rx,ry,rw,rh] of[[0,H,0,H-90,0,H-90,W,90],[0,0,0,70,0,0,W,70],[0,0,70,0,0,0,70,H],[W,0,W-70,0,W-70,0,70,H]]){const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(255,90,20,'+(.5*pu).toFixed(2)+')');g.addColorStop(1,'rgba(255,90,20,0)');ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh)}
+  for(const [x0,y0,x1,y1,rx,ry,rw,rh] of[[0,H,0,H-34,0,H-34,W,34],[0,0,0,26,0,0,W,26],[0,0,24,0,0,0,24,H],[W,0,W-24,0,W-24,0,24,H]]){const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(255,90,20,'+(.5*pu).toFixed(2)+')');g.addColorStop(1,'rgba(255,90,20,0)');ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh)}
   ctx.globalCompositeOperation='source-over';
   const fl=(x,y,rot,h,w)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);for(const [k,col] of[[1,'#ff5a1acc'],[.55,'#ffd23be6']]){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-w*k,2);ctx.quadraticCurveTo(-w*k*1.1,-h*k*.5,0,-h*k);ctx.quadraticCurveTo(w*k*1.1,-h*k*.45,w*k,2);ctx.closePath();ctx.fill()}ctx.restore()};
   const hh=(i,b)=>b+b*.55*Math.sin(tt*8+i*1.7)+b*.3*Math.sin(tt*14.3+i*2.9);
-  for(let i=0,x=14;x<W;x+=28,i++){fl(x+Math.sin(tt*5+i)*3,H,0,hh(i,30),13);fl(x+14,0,Math.PI,hh(i+40,17),10)}
-  for(let i=0,y=20;y<H;y+=32,i++){fl(0,y,Math.PI/2,hh(i+80,19),11);fl(W,y+16,-Math.PI/2,hh(i+120,19),11)}
+  for(let i=0,x=14;x<W;x+=28,i++){fl(x+Math.sin(tt*5+i)*3,H,0,hh(i,15),11);fl(x+14,0,Math.PI,hh(i+40,9),9)}
+  for(let i=0,y=20;y<H;y+=32,i++){fl(0,y,Math.PI/2,hh(i+80,9),9);fl(W,y+16,-Math.PI/2,hh(i+120,9),9)}
   ctx.restore();
 }
 /* ---------- render ---------- */
@@ -2728,8 +2728,8 @@ function buildBar(){
 }
 function showEnd(win,final){
   if(P.run){delete P.run;saveP()}
-  $('ovEnd').style.display='flex';$('et').textContent=win?(final?'VITTORIA! 🎆':'MAPPA SUPERATA!'):'FORTEZZA INVASA!';
-  $('ep').textContent=win?(final?'La banda si è ripresa tutto il malloppo e i boss sono scappati giurando vendetta…':(isBM(G.level,G.mis)?'Hai battuto di nuovo '+BOSSES[G.level].n+' in '+MAPS[G.level].n+'.':'Hai rigiocato la missione '+(G.mis+1)+' del capitolo '+(G.level+1)+'.')):'I cattivi si sono imbucati alla festa all\'ondata '+G.wave+' di '+MAPS[G.level].n+'. La banda conta su di te: riprova!';
+  $('ovEnd').style.display='flex';$('et').textContent=win?(final?'VITTORIA! 🎆':'MAPPA SUPERATA!'):'BASE INVASA!';
+  $('ep').textContent=win?(final?'La banda si è ripresa tutto il malloppo e i boss sono scappati giurando vendetta…':(isBM(G.level,G.mis)?'Hai battuto di nuovo '+BOSSES[G.level].n+' in '+MAPS[G.level].n+'.':'Hai rigiocato la missione '+(G.mis+1)+' del capitolo '+(G.level+1)+'.')):'Gli scagnozzi hanno sfondato all\'ondata '+G.wave+' di '+MAPS[G.level].n+'. La banda conta su di te: riprova!';
   if(!win&&G.endless){const w=Math.max(0,G.wave-1),cc=w*14;if(!P.rec)P.rec={};const old=P.rec[G.level]||0,nr=w>old;if(nr)P.rec[G.level]=w;P.coins=(P.coins||0)+cc;saveP();$('et').textContent=nr?'NUOVO RECORD! 🏆':'FINE DELLA CORSA';$('ep').textContent='Sopravvivenza in '+MAPS[G.level].n+': hai superato '+w+' ondate'+(nr?' (prima '+old+')':' · record '+old)+'. Premio: +'+cc+' 🪙.'}
   else if(!win){const cc=15*G.wave;P.coins=(P.coins||0)+cc;saveP();$('ep').textContent+=' Premio di consolazione: +'+cc+' 🪙.'}
   if(!win)S.lose();else if(final){lastK.jingle=0;S.jingle()}
@@ -2906,8 +2906,8 @@ function dailyCh(){const b=$('dailyCh'),q=dailyPick();if(!q||P.dch===today()){b.
 function dailyBonus(){
   if(!P.intro)return;dailyCh();const d=new Date(),day=today();if(P.day===day)return;
   const y=new Date(d.getTime()-864e5),yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();P.streak=P.day===yd?(P.streak||0)+1:1;P.day=day;
-  const c=Math.min(250,50+(P.streak-1)*30);P.coins=(P.coins||0)+c;let ex='';if(P.streak%7===0){const k=pick(TK.filter(isUnl));P.cards[k]=(P.cards[k]||0)+2;ex=' + 2 carte '+TT[k].name}saveP();
-  const el=$('daily');el.style.display='block';el.textContent='🎁 Bonus giornaliero: +'+c+' 🪙'+ex+' · giorno '+P.streak+' di fila'+(P.streak%7?' (al 7° giorno: carte in premio)':'');
+  const c=100;P.coins=(P.coins||0)+c;saveP();
+  const el=$('daily');el.style.display='block';el.textContent='🎁 Bonus di oggi: +'+c+' 🪙';
 }
 function shareGame(){const stars=Object.values(P.st||{}).reduce((a,b)=>a+b,0),txt='In Il Colpo: America ho completato '+P.prog+'/'+TOT+' missioni con '+stars+' ⭐ riprendendomi il malloppo dai sette boss a colpi di botti. Riesci a battermi?',url=/^https?:/.test(location.href)?location.href:'';
   const fb=()=>{try{navigator.clipboard.writeText(txt+(url?' '+url:'')).then(()=>info('📋 Testo copiato: incollalo dove vuoi!',3),()=>info(txt,6))}catch(e){info(txt,6)}};
@@ -2933,7 +2933,7 @@ function openProg(){
   if(P.ch&&P.ch.intro){const d=document.createElement('div');d.className='card';const r=document.createElement('div');const b=document.createElement('b');b.textContent='Prologo';const t=document.createElement('div');t.className='tx';t.textContent='La tua scelta: '+P.ch.intro;r.append(b,t);d.append(r);L.append(d)}
   MAPS.forEach((M,i)=>{const done=i<P.cleared,open=i<=P.cleared,st=(P.stats||{})[i],d=document.createElement('div');d.className='card';d.style.opacity=open?1:.5;
     const r=document.createElement('div'),b=document.createElement('b');b.textContent=(done?'✅ ':open?'▶ ':'🔒 ')+'Cap. '+(i+1)+' · '+M.n+' · '+Math.min(NMIS,Math.max(0,P.prog-i*NMIS))+'/'+NMIS;const a=document.createElement('div');a.className='st';a.textContent='Boss: '+BOSSES[i].n+' '+BOSSES[i].from+' · Scagnozzi: '+SCAG[i].n;
-    const t=document.createElement('div');t.className='tx';t.textContent=st?'Regali rimasti: '+st.lives+' · Torrette perse: '+st.lost+' · Nemici sconfitti: '+st.kills+' · Vinta '+st.n+(st.n===1?' volta':' volte'):done?'Superata.':open?'Da giocare: batti '+BOSSES[i].n+' per sbloccare la prossima.':'Bloccata: batti prima '+BOSSES[i-1].n+'.';
+    const t=document.createElement('div');t.className='tx';t.textContent=st?'Vite rimaste: '+st.lives+' · Torrette perse: '+st.lost+' · Nemici sconfitti: '+st.kills+' · Vinta '+st.n+(st.n===1?' volta':' volte'):done?'Superata.':open?'Da giocare: batti '+BOSSES[i].n+' per sbloccare la prossima.':'Bloccata: batti prima '+BOSSES[i-1].n+'.';
     r.append(b,a,t);if(P.ch&&P.ch[i]){const q=document.createElement('div');q.className='mv';q.textContent='La tua scelta: '+P.ch[i];r.append(q)}
     const th=mapThumb(M);th.style.width='56px';th.style.height='75px';d.append(th,r);L.append(d)});
 }
@@ -3007,9 +3007,9 @@ $('play').onclick=()=>{initAudio();$('ovStart').style.display='none';if(!P.intro
 function wipeAll(){P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:0,stats:{},ch:{},look:P.look,coins:0,cards:{},clv:{},hero:'santa',prog:0,v:2,cls:P.cls,st:{},rec:{},day:P.day,streak:P.streak};saveP();buildBar();startLevel(0,0);openMenu();info('Progressi azzerati: si riparte dal capitolo 1.',4)}
 let allArm=false;
 $('resetP').onclick=()=>{if(!resetArm){resetArm=true;$('resetP').textContent='Sicuro? Perdi tutto: tocca di nuovo';return}wipeAll()};
-$('rAll').onclick=()=>{if(!allArm){allArm=true;$('rAll').textContent='⚠️ Sicuro? Perdi capitoli, carte e monete d\'oro: tocca di nuovo';return}wipeAll()};
+$('rAll').onclick=()=>{if(!allArm){allArm=true;$('rAll').textContent='⚠️ Sicuro? Perdi tutto: tocca ancora';return}wipeAll()};
 $('rMis').onclick=()=>{initAudio();$('ovStart').style.display='none';startLevel(G.level,G.mis,G.endless)};
-$('again').onclick=()=>startLevel(G.level,G.mis,G.endless);
+$('again').onclick=()=>startLevel(G.level,G.mis,G.endless,G.daily);
 $('cont').onclick=()=>openMaps();
 
 function resize(){
