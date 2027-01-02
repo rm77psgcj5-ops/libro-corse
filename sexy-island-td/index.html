@@ -312,6 +312,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .tb .win{flex:none;width:70px;margin:2px;border-radius:9px}.tb canvas{height:132%;margin-top:-20%}
 .tb .nm{position:absolute;left:76px;right:3px;top:7px;background:none;color:#fff;font:400 9.5px/1.05 var(--LF);white-space:normal;text-align:left;padding:0;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;letter-spacing:0;max-height:34px;overflow:hidden}
 .tb .c{left:76px;right:auto;bottom:6px;font-size:14px;padding:2px 6px;background:#14082ee0}.tb .el{left:auto;right:5px;top:auto;bottom:7px;font-size:14px}}
+.rr{color:#fff;font-size:9.5px;letter-spacing:.6px;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;padding:2px 8px 1px;box-shadow:0 2px 0 var(--ink),inset 0 0 0 1.5px #ffffff55}.pc .rr{font-size:10.5px}.elt.rt{color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;opacity:.85}
 </style>
 </head>
 <body>
@@ -2738,7 +2739,7 @@ $('rep').onclick=()=>{if(!sel)return;const c=repCost(sel);if(c<=0||G.gold<c)retu
 function cardIcon(k,sz){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);
   if(k==='coin'){circ(x,32,32,24,'#c9780a');circ(x,32,32,20,'#ffd23b');star(x,32,32,12,'#fff3c4')}else if(k==='santa')drawSanta(x,30,46,.78,0);else if(k==='mamma')drawMamma(x,32,46,.78,0);else{x.translate(32,36);x.scale(1.15,1.15);drawTower(x,k,1,-Math.PI/2,0,0)}
   if(sz){c.style.width=c.style.height=sz+'px'}return c}
-const RAR=[{n:'Legno',c:'#a9733c',w:50,g:'repeating-linear-gradient(100deg,#6b3f18 0 4px,#8f5d2c 4px 9px,#7a4a1f 9px 12px,#a06a35 12px 15px)'},{n:'Bronzo',c:'#d98a4a',w:28,g:'linear-gradient(135deg,#7a3f18,#d98a4a 32%,#f6c08a 50%,#b5652b 70%,#6e3512)'},{n:'Argento',c:'#d3dae4',w:14,g:'linear-gradient(135deg,#7d8794,#e9eef5 32%,#ffffff 50%,#aab4c2 70%,#6f7986)'},{n:'Oro',c:'#ffd23b',w:6,g:'linear-gradient(135deg,#b07a00,#ffd84a 32%,#fff6b8 50%,#f0a800 70%,#9a6400)'},{n:'Diamante',c:'#9fe8ff',w:2,g:'linear-gradient(135deg,#6fe3ff,#eafcff 22%,#b59cff 42%,#ffffff 54%,#7fd0ff 74%,#d6a8ff)'}];
+const RAR=[{n:'Comune',c:'#a9733c',w:50,g:'repeating-linear-gradient(100deg,#6b3f18 0 4px,#8f5d2c 4px 9px,#7a4a1f 9px 12px,#a06a35 12px 15px)'},{n:'Raro',c:'#d98a4a',w:28,g:'linear-gradient(135deg,#7a3f18,#d98a4a 32%,#f6c08a 50%,#b5652b 70%,#6e3512)'},{n:'Epico',c:'#d3dae4',w:14,g:'linear-gradient(135deg,#7d8794,#e9eef5 32%,#ffffff 50%,#aab4c2 70%,#6f7986)'},{n:'Mitico',c:'#ffd23b',w:6,g:'linear-gradient(135deg,#b07a00,#ffd84a 32%,#fff6b8 50%,#f0a800 70%,#9a6400)'},{n:'Leggendario',c:'#9fe8ff',w:2,g:'linear-gradient(135deg,#6fe3ff,#eafcff 22%,#b59cff 42%,#ffffff 54%,#7fd0ff 74%,#d6a8ff)'}];
 const WRAR={pet:0,raz:0,fio:0,spa:0,spu:0,hot:0,caf:0,gom:0,tes:1,gel:1,din:1,off:1,est:1,idr:1,neo:1,bal:1,gir:2,bbq:2,mor:2,bzk:2,jbx:2,fri:2,gra:2,slt:3,cir:3,tel:3,ben:3,amb:4,pia:4,lsr:4};
 const ITR={hs:[0,0,2,1],fh:[0,1,1,0],top:[0,1,0],tc:[0,1,1,2,3],pn:[0,2,4],gl:[0,0]};
 const itFree=(o,i,m)=>!ITR[o]||i===0||(!!m&&(CLS[m].look[o]|0)===i),itOk=(o,i,m)=>itFree(o,i,m)||P.itAll||!!(P.it&&P.it[o+i]),itRar=(o,i)=>(ITR[o]&&ITR[o][i])||0;
