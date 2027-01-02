@@ -26,13 +26,22 @@ button{font:inherit;color:#fff;border:0;cursor:pointer}
 #next.pulse{animation:pl 1s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 5px #19a34a66;transform:scale(1.05)}}
 #fld{position:relative;line-height:0;--u:1px}
-#pwBox{position:absolute;left:74.2%;top:88.6%;width:25%;height:10.6%;display:flex;gap:3.2%;z-index:3}body.inmenu #pwBox{display:none}
+#pwBox{position:absolute;left:86.6%;top:88.6%;width:12.6%;height:10.6%;display:flex;gap:3.2%;z-index:3}body.inmenu #pwBox{display:none}
 .pw{position:relative;flex:1;min-width:0;height:100%;border-radius:calc(var(--u)*9);border:calc(var(--u)*3) solid #fff;padding:0;display:flex;flex-direction:column;align-items:stretch;color:#fff;font-weight:900;line-height:1;box-shadow:0 calc(var(--u)*4) 0 #0009,0 0 calc(var(--u)*14) var(--gl,#ffd23b);overflow:hidden;animation:pwp 1.3s ease-in-out infinite}
 .pw small{flex:none;background:#fff;color:#1b1030;font-size:calc(var(--u)*11.5);font-weight:900;padding:calc(var(--u)*3) 0 calc(var(--u)*2);white-space:nowrap;overflow:hidden;letter-spacing:-.2px;text-transform:uppercase}
 .pw b{flex:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*38);font-weight:400;margin:calc(var(--u)*4);border-radius:calc(var(--u)*6);background:radial-gradient(circle at 50% 35%,#fff7,#0003);box-shadow:inset 0 0 0 calc(var(--u)*1.5) #fff8;text-shadow:0 2px 0 #0006}
 .pw i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0)*100%);background:#000b;pointer-events:none;z-index:1}
 .pw:disabled{animation:none;box-shadow:0 calc(var(--u)*3) 0 #0008;filter:saturate(.5) brightness(.85)}.pw:disabled b{font-size:calc(var(--u)*24);font-weight:900;position:relative;z-index:2}
 .pw.on{outline:4px dashed #fff;outline-offset:3px}
+.gel{width:min(620px,96%);margin:0 auto 12px;text-align:left}.gelh{font:400 17px var(--LF);color:#ffd23b;text-shadow:0 2px 0 var(--ink);margin:10px 2px 7px;letter-spacing:.5px}
+.gelg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gele{--ec:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 46%,#1b1030),#1b1030 78%);border:3px solid var(--ec);border-radius:14px;padding:8px 9px 9px;box-shadow:0 0 0 2px var(--ink),0 5px 0 var(--ink)}
+.gele:last-child{grid-column:1/-1}.geln{display:flex;align-items:center;gap:7px}.geln i{font-style:normal;font-size:24px;line-height:1;width:36px;height:36px;display:grid;place-items:center;background:#14082e;border:2px solid var(--ink);border-radius:10px;flex:none}
+.geln b{font:400 16px var(--LF);color:#fff;text-shadow:0 2px 0 var(--ink);letter-spacing:.4px}.gele p,.gelc p{margin:6px 0 0;font-size:13.5px;font-weight:700;line-height:1.3;color:#fff}
+.gelw{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.gelw span{font-size:11.5px;font-weight:700;background:#14082ecc;border:1.5px solid color-mix(in srgb,var(--ec) 70%,#fff);border-radius:8px;padding:2px 6px;color:#fff}
+.gelc{display:flex;align-items:center;gap:10px;background:#221244;border:3px solid var(--ink);border-radius:14px;padding:8px 10px;margin-bottom:7px;box-shadow:0 4px 0 var(--ink)}.gelx{display:flex;align-items:center;gap:3px;flex:none}
+.gelx i{font-style:normal;font-size:19px;line-height:1;width:34px;height:34px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%}.gelx u{text-decoration:none;font:400 15px var(--LF);color:#ffd23b}
+.gelc b{font:400 14.5px var(--LF);color:#ffd23b;text-shadow:0 2px 0 var(--ink)}.gelc p{margin-top:2px}.gela,.gelb{font-size:13.5px;font-weight:700;line-height:1.3;border-radius:12px;padding:8px 10px;margin-top:7px}
+.gela{background:#5a1a1a;border:2.5px solid #ff6a5a;color:#fff}.gelb{background:#14082e;border:2.5px dashed #ffd23b;color:#fff}
 #heroB{background:radial-gradient(circle at 35% 30%,#9be35a,#2f7a1c);--gl:#9be35a}
 #finale{background:radial-gradient(circle at 35% 30%,var(--c1,#ffe36b),var(--c2,#e0245e));--gl:var(--c1,#ffb13b)}
 @keyframes pwp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
@@ -338,7 +347,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
     <button class="hb" id="mute">🔊</button>
   </div>
   <div id="stage">
-    <div id="fld"><canvas id="cv"></canvas><div id="fbTag" style="display:none">FLASHBACK</div><div id="pwBox"><button class="pw" id="heroB" title="Puzza"><i></i><small></small><b></b></button><button class="pw" id="finale" title="Mossa finale"><i></i><small></small><b></b></button></div></div>
+    <div id="fld"><canvas id="cv"></canvas><div id="fbTag" style="display:none">FLASHBACK</div><div id="pwBox"><button class="pw" id="heroB" style="display:none" aria-hidden="true" tabindex="-1"><i></i><small></small><b></b></button><button class="pw" id="finale" title="Mossa finale"><i></i><small></small><b></b></button></div></div>
     <div id="info"></div>
 
     <div id="tut" style="display:none"></div>
@@ -1404,9 +1413,9 @@ function skTower(c,sk,back,t){const INK='#24093a';
     if(!back){const a=(t||0)*1.3,px=Math.cos(a)*26,py=Math.sin(a)*7.5,ca=Math.cos(-.25),sa=Math.sin(-.25);if(Math.sin(a)>0){circ(c,px*ca-py*sa,-5+px*sa+py*ca,3.6,INK);circ(c,px*ca-py*sa,-5+px*sa+py*ca,2.7,'#e0245e')}for(const [dx,dy,q] of[[-22,-20,2.2],[21,14,1.8],[-20,11,1.5]])star(c,dx,dy,q,'#fff')}}
 }
 function drawMember(c,k,x,y,s,t){const ol=P.look,oc=CKF;P.look=lookOf(k);CKF=k;try{drawSanta(c,x,y,s,t)}finally{CKF=oc;P.look=ol}}
-const PUZ=['🦨','Puzza'],MOVE={res:['🏍️','Sgasata','Sgasata Infernale: una sgommata di fuoco che colpisce e brucia tutti i nemici.',['#ffb13b','#b3202a']],pic:['🥊','Montante','Montante del Secolo: un pugno che fa tremare la mappa, il danno più alto su tutti i nemici.',['#ff6b6b','#a30f22']],mec:['⛽','Pieno','Pieno Totale: colpisce tutti i nemici e rimette a nuovo tutte le torrette.',['#ffd23b','#b35a00']],tat:['🌹','Rose','Gran Pioggia di Rose: colpisce tutti i nemici, li congela e li rallenta.',['#c58cff','#5a2a9a']],cas:['💰','Scasso','Scasso Totale: colpisce tutti i nemici e ognuno lascia cadere 6 dollari.',['#ffd23b','#8a5a04']],aut:['🏁','Derapata','Derapata: colpisce tutti i nemici e li ributta indietro sul sentiero.',['#5ad1ff','#1c4fa0']],art:['💣','Botto','Botto Finale: colpisce tutti i nemici e li stordisce per 3 secondi.',['#ff8a3b','#7a2a10']],all:['🤝','Tutti!','Tutti Insieme: la banda al completo usa tutte le mosse finali in un colpo solo.',['#ffd23b','#e0245e']]},FINQ={res:'🏍️ Sgasata Infernale! «Levatevi, che sgommo.»',pic:'🥊 Montante del Secolo! «Destro, sinistro, buonanotte.»',mec:'⛽ Pieno Totale! «Serve il pieno, ragazzi?»',tat:'🌹 Gran Pioggia di Rose! «Guarda uno, guarda due, guarda tre… puff!»',cas:'💰 Scasso Totale! «Questa la apro a occhi chiusi.»',aut:'🏁 Derapata! «Allacciate le cinture.»',art:'💣 Botto Finale! «Tappatevi le orecchie.»',all:'🤝 TUTTI INSIEME! «Rivogliamo la nostra parte!»'};
+const PUZ=['',''],MOVE={res:['🏍️','Sgasata','Sgasata Infernale: una sgommata di fuoco che colpisce e brucia tutti i nemici.',['#ffb13b','#b3202a']],pic:['🥊','Montante','Montante del Secolo: un pugno che fa tremare la mappa, il danno più alto su tutti i nemici.',['#ff6b6b','#a30f22']],mec:['⛽','Pieno','Pieno Totale: colpisce tutti i nemici e rimette a nuovo tutte le torrette.',['#ffd23b','#b35a00']],tat:['🌹','Rose','Gran Pioggia di Rose: colpisce tutti i nemici, li congela e li rallenta.',['#c58cff','#5a2a9a']],cas:['💰','Scasso','Scasso Totale: colpisce tutti i nemici e ognuno lascia cadere 6 dollari.',['#ffd23b','#8a5a04']],aut:['🏁','Derapata','Derapata: colpisce tutti i nemici e li ributta indietro sul sentiero.',['#5ad1ff','#1c4fa0']],art:['💣','Botto','Botto Finale: colpisce tutti i nemici e li stordisce per 3 secondi.',['#ff8a3b','#7a2a10']],all:['🤝','Tutti!','Tutti Insieme: la banda al completo usa tutte le mosse finali in un colpo solo.',['#ffd23b','#e0245e']]},FINQ={res:'🏍️ Sgasata Infernale! «Levatevi, che sgommo.»',pic:'🥊 Montante del Secolo! «Destro, sinistro, buonanotte.»',mec:'⛽ Pieno Totale! «Serve il pieno, ragazzi?»',tat:'🌹 Gran Pioggia di Rose! «Guarda uno, guarda due, guarda tre… puff!»',cas:'💰 Scasso Totale! «Questa la apro a occhi chiusi.»',aut:'🏁 Derapata! «Allacciate le cinture.»',art:'💣 Botto Finale! «Tappatevi le orecchie.»',all:'🤝 TUTTI INSIEME! «Rivogliamo la nostra parte!»'};
 const cls=()=>CKF||(CLS[P.cls]&&clsOk(P.cls)?P.cls:'res'),heroName=()=>CLS[cls()].n,LOOK0={body:0,sk:1,ht:0,bw:0,hc:0,hs:0,fh:0,top:0,tc:0,pn:0,gl:0};
-const STINK=['«Scusate, la doccia era occupata.»','«È profumo artigianale.»','«Il deodorante è per i deboli.»','«Tre giorni di moto, zero docce.»','«Alzo le braccia e si arrendono.»'];
+const STINK=[''];
 let DEMO=true;try{DEMO=localStorage.getItem('sitd_demo')!=='0'}catch(e){}const PK=DEMO?'sitd_p2_demo':'sitd_p2';
 function demoAll(){P.itAll=1;P.v=2;P.intro=1;P.prog=TOT;P.cleared=7;P.coins=Math.max(P.coins||0,50000);P.loot={0:1,1:1,2:1,3:1,4:1,5:1,6:1};P.fl={0:1,1:1,2:1,3:1,4:1,5:1,6:1};if(!P.cards)P.cards={};for(const k of TK)P.cards[k]=Math.max(P.cards[k]||0,20);P.cards.santa=Math.max(P.cards.santa||0,20);if(!P.sk)P.sk={own:{},band:0,arm:0};if(!P.sk.own)P.sk.own={};for(let i=1;i<SKN.length;i++)P.sk.own[i]=1}
 function saveP(){try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
@@ -1470,7 +1479,7 @@ const BOSSES=[
   {n:'Gigio',from:'il Siciliano',col:'#c0392b',acc:'#8a4b2a',m:[['Sparapolpette!','one',2.5],['Lanciagnocco!','area',3]]},
   {n:'Giacomino',from:'da Pescara',col:'#1f9d55',acc:'#2ecc71',m:[['Bottiglie da barman!','one',3],['Drink rovesciati: si scivola!','speed',4]]},
   {n:'Jacopino',from:'il Bombarolo',col:'#6b7a2a',acc:'#3d4a1a',m:[['Granata enorme!','area',2.5],['Fumata gigante!','blind',4]]},
-  {n:'Gianluca',from:'detto il Bello',col:'#e84393',acc:'#ffffff',m:[['Sorriso accecante!','blind',4.5],['Petardo puzzolente!','area',3]]},
+  {n:'Gianluca',from:'detto il Bello',col:'#e84393',acc:'#ffffff',m:[['Sorriso accecante!','blind',4.5],['Petardo fumogeno!','area',3]]},
   {n:'Giulio',from:'di Leonessa',col:'#6c3bd1',acc:'#1a0b33',m:[['Ti chiudo fuori casa!','one',6],['Buco nero!','hole',0]]},
   {n:'Leo',from:'di Velletri',col:'#e67e22',acc:'#9aa4b5',m:[['Dai ricci esce di tutto!','minions',0],['Cassetta degli attrezzi!','heal',0]]},
   {n:'Lollo',from:'il Breakdancer',col:'#00b8d4',acc:'#2d3436',m:[['Calcio in volo!','dash',3],['Granate tatuate!','area',3]]}
@@ -1544,8 +1553,7 @@ const TUT=[[
   {tx:'Ogni arma ha un elemento: 🔥 Fuoco, 💥 Esplosione, ⚡ Elettro, ❄️ Ghiaccio. Ogni nemico è debole ad alcune armi e resiste ad altre: quando sopra un nemico leggi DEBOLE! stai usando l\'arma giusta, se leggi "resiste" cambia arma.',ok:1},
   {tx:'Nel menu ☰ ci sono le schede Armi e Cattivi, con tutti i punti deboli e le mosse dei boss. Consultale quando un nemico non va giù.',ok:1,hl:'#menuB'},
   {tx:'Aggiungi anche un 🔥 Borsone Petardi dove preferisci, poi premi ▶ Ondata.',hl:'#next',cond:()=>G.wave>=1},
-  {tx:'L\'altro tasto tondo è la mossa finale del tuo personaggio: colpisce TUTTI i nemici sullo schermo, poi si ricarica. Cambia con la classe. Provala adesso!',hl:'#finale',cond:()=>G.finCd>0||G.wave>=2},
-  {tx:'Il tasto tondo con la 🦨, accanto alle armi, è la Puzza: premilo e poi tocca il punto del sentiero pieno di nemici. Li stordisce e li ferisce.',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
+  {tx:'Il tasto accanto alle armi è la mossa finale del tuo personaggio: colpisce TUTTI i nemici sullo schermo, poi si ricarica. Cambia con la classe. Provala adesso!',hl:'#finale',cond:()=>G.finCd>0||G.wave>=2},
   {tx:'Le barre verdi sopra le torrette sono la loro vita. Boss e Spaccaossa le attaccano: se una è danneggiata, toccala e premi 🔧 Ripara prima che venga distrutta.',ok:1},
   {tx:'Con due dita (o con la rotella del mouse) ingrandisci la mappa; quando è ingrandita la sposti trascinando con un dito.',ok:1},
   {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessuna vita persa, ⭐ nessuna torretta persa), monete d\'oro 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu → Potenzia le armi.',ok:1},
@@ -1784,13 +1792,13 @@ function endWave(){
   ui();
 }
 const heroK=()=>P.hero==='mamma'&&heroOk('mamma')?'mamma':'santa',HCD=32;
-function heroCast(x,y){
+function heroCast(x,y){G.aim=false;return;
   G.aim=false;if(G.heroCd>0||G.over)return;const k=heroK(),hl=clv(k)-1;G.heroCd=HCD;G.ha={k:'puz',t0:performance.now()};uiDirty=true;S.hoho();
   if(k==='santa'){const ck=cls(),base=(60+diff()*20)*P.dmgMul*(1+.2*hl);
     {for(const e of G.enemies.slice())if(e.hp>0&&e.d>0&&Math.hypot(e.x-x,e.y-y)<125){e.frz=Math.max(e.frz||0,2+hl*.3);e.slow=4;ftext(e.x,e.y-e.r-14,'-'+Math.round(base),'#c9ff6a');hurt(e,base,true)}G.pz={x,y,t0:performance.now()};for(let i=0;i<40;i++){const a=rnd(0,TAU),d=rnd(0,120);part(x+Math.cos(a)*d,y+Math.sin(a)*d,rnd(-20,20),rnd(-60,-20),rnd(.6,1.4),pick(['#9bd13a','#c9e86a','#6b8f1f']),rnd(4,9))}G.shake=.2;info('🦨 Puzza letale! '+pick(STINK),2.6)}}
   else{for(const e of G.enemies)if(e.d>0&&e.hp>0){e.frz=3+hl*.4;e.wet=4;burst(e.x,e.y,'#bfefff',8,90)}info('💋 Bacio gelido: tutti congelati!',1.8);S.fizz();G.shake=.2}
 }
-function heroBtn(){if(G.over)return;initAudio();if(G.heroCd>0){S.err();return}if(heroK()==='mamma'){heroCast(0,0);return}G.aim=!G.aim;info(G.aim?PUZ[0]+' Tocca il punto della mappa da colpire':'',G.aim?5:0);ui()}
+function heroBtn(){return;if(G.over)return;initAudio();if(G.heroCd>0){S.err();return}if(heroK()==='mamma'){heroCast(0,0);return}G.aim=!G.aim;info(G.aim?PUZ[0]+' Tocca il punto della mappa da colpire':'',G.aim?5:0);ui()}
 function finale(){
   if(G.finCd>0||G.over||!G.enemies.length)return;
   const tm=team(),ck=cls(),is=k=>tm||ck===k,fk=fmk();
@@ -2136,8 +2144,6 @@ function drawSanta(c,x,y,s,t){
   if(s>=2)drawBike(c,t);
   c.translate(0,40);c.scale(sx,sy);c.translate(0,-40);
   if(SKI){if(SKI===3){c.save();c.translate(0,-4);c.scale(1.5,1.12);skHero(c,CK,SKI,1);c.restore()}else skHero(c,CK,SKI,1)}
-  // puzza dalle ascelle
-  if(CK==='res'){c.lineCap='round';c.lineWidth=1.8;for(let i=0;i<3;i++){const ph=(t*.9+i*.33)%1,by=-8-ph*26;c.strokeStyle='rgba(150,205,55,'+(.75*(1-ph)).toFixed(2)+')';hkB();for(const sd of[-1,1]){const bx=sd*(23+i*3);M(bx,by);Q(bx+sd*4,by-4,bx,by-8);Q(bx-sd*4,by-12,bx,by-16)}S()}}
   if(hop)c.translate(0,-hop);
   const hw=FC.hw*(W?.89:1),sw=FC.sw*(W?.8:1),ww=FC.ww*(W?.68:1)+(bwk===1?1:0),wy=W?3:5,nw=W?5.6:7,hpx=hw*.46,hX=1.3*wv+hsx,
     AR=FC.ar*(W?.8:1),L1=11.5,L2=10.5,RS=5.8*AR,RE=5*AR,RW=4.2*AR,HS=W?.86:1,SLV=top===2?SK:TC,
@@ -2471,10 +2477,11 @@ function guideCard(draw,name,st,tx,mv){
 let gSel=null;const gI=(...a)=>a;
 function openGuide(tab,keep){
   tab=tab||'armi';if(!keep)gSel=null;const GI=[];$('ovGuide').style.display='flex';const L=$('gList');L.innerHTML='';document.querySelectorAll('#ovGuide [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
-  if(tab==='armi'){const d=document.createElement('div');d.className='card';d.style.display='block';const h=document.createElement('b');h.textContent='Gli elementi';d.append(h);
-    for(const e in EL){const q=document.createElement('div');q.className='mv';q.textContent=EL[e].i+' '+EL[e].n+' — '+EL[e].tx+' Armi: '+elW(e)+'.';d.append(q)}
-    for(const tx of['Combinazione ❄️+⚡ Corto circuito: un nemico bagnato dallo Spumante prende il 50% di danno in più dalla Bobina Tesla.','Combinazione ❄️+💥 In frantumi: un nemico bagnato prende il 35% in più dalle esplosioni (e si asciuga).','Combinazione 🔥+💥 Deflagrazione: un nemico che brucia prende il 25% in più dalle esplosioni.','Attenzione: il fuoco asciuga i nemici bagnati e il ghiaccio spegne quelli che bruciano.']){const q=document.createElement('div');q.className='mv';q.textContent=tx;d.append(q)}
-    const q=document.createElement('div');q.className='tx';q.style.marginTop='6px';q.textContent='Ogni boss è debole a un elemento (danno x'+BW+') e resiste a un altro (danno x'+BR+'): lo trovi nella scheda Boss e nell\'avviso quando arriva.';d.append(q);L.append(d)}
+  if(tab==='armi'){const mk=(t,c,x)=>{const q=document.createElement(t);if(c)q.className=c;if(x!=null)q.textContent=x;return q},d=mk('div','gel');d.append(mk('h3','gelh','Gli elementi'));const g=mk('div','gelg');
+    for(const e in EL){const q=mk('div','gele');q.style.setProperty('--ec',EL[e].c);const hd=mk('div','geln');hd.append(mk('i','',EL[e].i),mk('b','',EL[e].n));q.append(hd,mk('p','',EL[e].tx));const w=mk('div','gelw');Object.keys(WEL).filter(k=>WEL[k]===e).forEach(k=>w.append(mk('span','',TT[k].name)));q.append(w);g.append(q)}
+    d.append(g,mk('h3','gelh','Le combinazioni'));
+    for(const [e1,e2,n,tx] of[['ice','elec','Corto circuito','Un nemico bagnato prende il 50% di danno in più dall\'elettricità.'],['ice','boom','In frantumi','Un nemico bagnato prende il 35% in più dalle esplosioni, poi si asciuga.'],['fire','boom','Deflagrazione','Un nemico che brucia prende il 25% in più dalle esplosioni.']]){const q=mk('div','gelc');const ic=mk('div','gelx');const i1=mk('i','',EL[e1].i),i2=mk('i','',EL[e2].i);i1.style.background=EL[e1].c;i2.style.background=EL[e2].c;ic.append(i1,mk('u','','+'),i2);const t=mk('div','');t.append(mk('b','',n),mk('p','',tx));q.append(ic,t);d.append(q)}
+    d.append(mk('div','gela','Occhio: il fuoco asciuga i nemici bagnati e il ghiaccio spegne quelli che bruciano.'),mk('div','gelb','Ogni boss è debole a un elemento (danno x'+BW+') e resiste a un altro (danno x'+BR+'). Lo trovi nella scheda Boss e nell\'avviso quando arriva.'));L.append(d)}
   if(tab==='armi')for(const k of TK){const b=TT[k],I=WINFO[k],f={type:k,lvl:1},f3={type:k,lvl:3},s1=stat(f),s3=stat(f3);
     GI.push(gI(x=>{x.translate(42,50);x.scale(1.45,1.45);drawTower(x,k,3,-Math.PI/2,0,0)},b.name+' · 💵'+b.cost,
       (BT(k)==='off'?'Cura ':'Danno ')+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)',I.tx,[(isUnl(k)?'✅ Sbloccata':'🔒 Si sblocca completando '+unlTxt(k)),'Abilità (con le carte): liv. 3 '+ABIL[k][0][0]+' — '+ABIL[k][0][1]+' · liv. 5 '+ABIL[k][1][0]+' — '+ABIL[k][1][1],'Elemento: '+elTag(k)+' — '+EL[WEL[k]].tx,'Tiro: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(BT(k),1)||'—'),'Debole contro: '+(vsList(BT(k),0)||'—'),'Potenziamenti: liv. 2 💵'+Math.round(b.cost*.75)+', liv. 3 💵'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
