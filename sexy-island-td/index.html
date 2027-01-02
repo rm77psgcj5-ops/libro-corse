@@ -81,6 +81,8 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .ov p,.card .tx{font-size:15px}.card .st,.card .mv{font-size:13.5px}.card{width:min(620px,96%)}.card canvas{width:110px;height:110px}.tiles{width:min(620px,96%)}.tile b{font-size:18px}.tile small{font-size:13px}
 #panel{font-size:15px;min-width:360px}#info{font-size:16px}
 }
+body.inmenu #bar{display:none}body.inmenu #hud .stat,body.inmenu #hud .hb:not(#music):not(#mute){display:none}body.inmenu #hud{padding:2px 6px;gap:4px;border-bottom-width:1px;min-height:0}body.inmenu #hud .hb{padding:2px 7px;font-size:12px;border-width:1px;opacity:.85}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body.inmenu #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}body.inmenu #hud{grid-column:1;grid-row:1;border-left:none;padding:2px 8px}body.inmenu #stage{grid-column:1;grid-row:2}}
 @media (max-width:520px){#hud .hb{padding:5px 5px;font-size:12px;min-width:0;border-width:1.5px}#hud{gap:3px}}
 #ovCards,#ovProg,#ovLook,#ovGuide,#ovPack{background:linear-gradient(#1d0d3d,#120726)}
 .gift{font-size:96px;background:none;border:none;display:flex;flex-direction:column;align-items:center;animation:wig .9s infinite;filter:drop-shadow(0 0 18px #ffd23b)}
@@ -1539,6 +1541,7 @@ function resize(){
   ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
 }
 addEventListener('resize',resize);
+{const ovs=[...document.querySelectorAll('.ov')],chk=()=>{const m=ovs.some(o=>getComputedStyle(o).display!=='none');if(m!==document.body.classList.contains('inmenu')){document.body.classList.toggle('inmenu',m);volHide();resize()}};new MutationObserver(chk).observe($('stage'),{attributes:true,subtree:true,attributeFilter:['style','class']});chk()}
 
 let last=0,heroT=0,finShown=-1;const hero=$('hero').getContext('2d');
 function frame(ts){
