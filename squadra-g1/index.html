@@ -110,7 +110,7 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"14:50",
+  aggiornato:"15:00",
   fase:2,
   nota:"Nuovo giro: bilanciamento delle statistiche. De Rossi, l'allenatore, ha consegnato i comandi e gira tra le scrivanie; gli specialisti lavorano su colpo critico, boss, soldi in partita e scritte, ognuno su una copia del gioco. Il supervisore aspetta i rapporti. Le modifiche al gioco vero le applica Chicco dopo averle ricontrollate.",
   agenti:[
@@ -129,8 +129,8 @@ const SQUADRA={
     {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"lavoro",
      ora:"Assegna resistenza e difesa dal critico a nemici, scagnozzi e boss secondo il capitolo, con una peculiarità per ogni boss e il finale più forte.",
      rapporto:"",consegna:""},
-    {id:"analista3",nome:"Analista 3",ruolo:"soldi in partita",reparto:"dinamiche",ospite:true,stato:"finito",
-     ora:"Ha consegnato lo studio sui soldi in partita: applicato al gioco.",
+    {id:"analista3",nome:"Fancazzista",ruolo:"jolly: dà una mano a chi serve",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"lavoro",
+     ora:"Ha chiuso lo studio sui soldi in partita. Adesso affianca Franchino e Marietto: ricontrolla la difficoltà dei boss sul gioco aggiornato.",
      rapporto:"",consegna:""},
     {id:"grafico1",nome:"Spompilova",ruolo:"grafica: critico in partita ed eroi",reparto:"grafica",stato:"lavoro",
      ora:"Cugina di Spompinei. Dopo il segno del critico, ridisegna gli eroi della banda nello stile dei boss, con i gadget personalizzabili.",
@@ -138,7 +138,7 @@ const SQUADRA={
     {id:"grafico2",nome:"Spompinei",ruolo:"grafica: statistiche nei menu ed eroi",reparto:"grafica",stato:"lavoro",
      ora:"Cugina di Spompilova. Ha consegnato le schede delle statistiche; ora lavora con la cugina sugli eroi nello stile dei boss.",
      rapporto:"",consegna:""},
-    {id:"ricercatore3",nome:"Grafico 3",ruolo:"scritte in partita",reparto:"grafica",ospite:true,stato:"lavoro",
+    {id:"ricercatore3",nome:"Sboccolina",ruolo:"grafica: scritte in partita · viene dall'Est",reparto:"grafica",stato:"lavoro",
      ora:"Sfoltisce le scritte che coprono il campo e rende speciali solo le combinazioni, con un effetto dedicato per ognuna.",
      rapporto:"",consegna:""},
     {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: come si animano i personaggi",reparto:"ricerca",stato:"lavoro",
@@ -181,7 +181,7 @@ libera(13,8,1,2);libera(6,12,2,3);libera(20,12,2,3);
 
 /* posti a sedere: colonna di sinistra della scrivania (larga 3) e riga */
 const POSTI={allenatore:[12,16],collaudatore1:[3,19],collaudatore2:[6,19],analista1:[19,19],analista2:[22,19],
-  grafico1:[3,24],grafico2:[6,24],ricercatore3:[16,24],ricercatore1:[19,24],ricercatore2:[22,24],supervisore:[12,29]};
+  grafico1:[3,24],grafico2:[6,24],ricercatore3:[9,24],analista3:[15,24],ricercatore1:[19,24],ricercatore2:[22,24],supervisore:[12,29]};
 const LIBERI=[[11,24],[11,20]];
 const PELLI=["#f2c9a5","#dca57c","#c48a5f","#8d5a3b","#f6d7bd","#a86f4a"];
 const CAPELLI=["#2b2320","#5a3a22","#8a5a2b","#d6ad5c","#a8442f","#3d3d4a","#d9d4c8"];
@@ -193,6 +193,7 @@ SQUADRA.agenti.forEach((a,i)=>{
     pelle:PELLI[(i*5+1)%PELLI.length],capelli:CAPELLI[(i*3+2)%CAPELLI.length],maglia:MAGLIE[(i*3)%MAGLIE.length],stile:(i*2+i%3)%6,fase:i*1.7};
   if(a.id==="ricercatore1"){o.cappello="pesca";o.stile=0}if(a.id==="ricercatore2"){o.cappello="coppola";o.stile=0}
   if(a.id==="grafico1"||a.id==="grafico2"){o.donna=true;o.stile=2;o.capelli=a.id==="grafico1"?"#d6ad5c":"#a8442f"}
+  if(a.id==="ricercatore3"){o.donna=true;o.stile=2;o.capelli="#ecd58f";o.pelle="#f6d7bd"}
   agenti.push(o); blocca(p[0],p[1],3,1); blocca(p[0]+1,p[1]+1);
 });
 /* arredo fisso */
@@ -412,7 +413,7 @@ function sedia(g,x,Y0){ell(g,x,Y0+61,13,4.2,"rgba(40,30,15,.2)");lin(g,x,Y0+55,x
 function disegnaAgente(g,o,t){
   const x=o.cx,Y=o.Y0,s=o.d.stato,c=o.c;
   sedia(g,x,Y);
-  if(o.d.id==="allenatore"){box(g,x-11.5,Y+31,23,25,6,c,INK,1.5);lin(g,x-7,Y+34.5,x+7,Y+34.5,"rgba(255,255,255,.45)",1.4);return}
+  if(o.inGiro){box(g,x-11.5,Y+31,23,25,6,c,INK,1.5);lin(g,x-7,Y+34.5,x+7,Y+34.5,"rgba(255,255,255,.45)",1.4);return}
   if(s==="lavoro"){
     const bob=Math.sin(t*3.1+o.fase)*.7,sg=Math.sin(t*.45+o.fase*2)>.93?1.6:0;
     const l1=Math.sin(t*19+o.fase)>0?1.4:0,l2=Math.sin(t*23+o.fase*2)>0?1.4:0;
@@ -656,32 +657,41 @@ dinamici.push({y:190,x:176,f:g=>disegnaPoltrona(g)});
 [0,1,2].forEach(i=>dinamici.push({y:203,x:CHX[i],f:(g,t)=>schermoChicco(g,i,t,chicco.i===i&&chicco.da===chicco.a)}));
 const voceChicco={y:252,x:640,f:(g,t)=>disegnaChicco(g,chicco.x,t,distPunto(punti[punti.length-2])<2.1)};
 const voceBoss={y:0,x:0,f:g=>disegnaBoss(g,boss.x,boss.y,boss.dir,boss.passo)};
-/* l'allenatore fa il giro delle scrivanie: chiede, ascolta la risposta, passa al prossimo */
-const coachO=agenti.find(o=>o.d.id==="allenatore");
+/* chi gira tra le scrivanie: De Rossi controlla tutti, il Fancazzista dà una mano a chi serve */
 const DOMANDE=["Come procede?","Fammi vedere a che punto sei.","Tutto sotto controllo?","Dai che ci siamo: novità?","Hai bisogno di qualcosa?","Occhio ai dettagli: com'è?","Mi dai un aggiornamento?","Stai verificando tutto due volte?"];
 const RISPOSTE={lavoro:["Ci sto lavorando, mister.","Sto finendo le misure.","A buon punto, mister.","Ancora un giro di prove.","Quasi fatto, ricontrollo."],attesa:["Pronto, aspetto i rapporti.","Appena arrivano, parto."],finito:["Consegnato, mister!","Fatto e verificato."],bloccato:["Sono fermo, mi serve una mano.","C'è un intoppo, mister."]};
 const LODI={lavoro:["Bene così, avanti!","Ottimo ritmo.","Bravo, non mollare.","Perfetto, continua."],attesa:["Tieniti pronto.","Bene, resta carico."],finito:["Grande lavoro!","Bravissimo."],bloccato:["Ci penso io, lo dico a Chicco.","Tranquillo, lo risolviamo."]};
-const coach=coachO?{x:(coachO.col+1.5)*T,y:(coachO.riga+2.5)*T,dir:0,passo:0,mov:false,via:null,k:0,pausa:1.5,dice:null,fino:0,fase:0,verso:null,giro:agenti.filter(o=>o!==coachO),st:{mov:false,giacca:"#c9575a",pelle:coachO.pelle,capelli:coachO.capelli,anello:"#6fe3a1"}}:null;
-window.coach=coach;
-function giraCoach(dt){const c=coach;if(!c||ridotto)return;
+const AIUTO_D=["Ti serve una mano?","Che ti controllo?","Dimmi cosa rifare.","Passo io le prove?"],AIUTO_R={lavoro:["Sì, ricontrolla questi numeri.","Rifammi le partite del 6.","Guarda se torna il conto.","Prova tu il boss finale."],attesa:["Per ora no, grazie.","Torna tra poco."],finito:["Ho finito, vai dagli altri.","Qui è tutto consegnato."],bloccato:["Sì, aiutami a sbloccare.","Serve una seconda testa."]},AIUTO_L={lavoro:["Ci penso io.","Faccio subito.","Dammi dieci minuti.","Va bene, parto."],attesa:["Ripasso dopo."],finito:["Vado da chi serve."],bloccato:["Lo guardiamo insieme."]};
+const giranti=[];
+function creaGirante(id,nome,giro,o2){const O=agenti.find(o=>o.d.id===id);if(!O||!giro.length)return null;
+  const c=Object.assign({x:(O.col+1.5)*T,y:(O.riga+2.5)*T,dir:0,passo:0,mov:false,via:null,k:0,pausa:1.5,dice:null,fino:0,fase:0,verso:null,giro,nome,casa:O,D:DOMANDE,R:RISPOSTE,L:LODI,sosta:[2.3,2.5,1.9],vel:78,
+    st:{mov:false,giacca:"#c9575a",pelle:O.pelle,capelli:O.capelli,anello:"#6fe3a1"}},o2||{});if(o2&&o2.st)c.st=Object.assign({mov:false,pelle:O.pelle,capelli:O.capelli},o2.st);
+  O.inGiro=true;giranti.push(c);
+  const voce={y:0,x:0,f:g=>{c.st.mov=c.mov;disegnaBoss(g,c.x,c.y,c.dir,c.passo,c.st);
+    g.font='600 7.5px "IBM Plex Mono",monospace';const nw=g.measureText(c.nome).width+10;box(g,c.x-nw/2,c.y+6,nw,12,6,"#25332c",false);testo(g,c.nome,c.x,c.y+12.5,7.5,"#eef3ea");
+    if(c.dice&&tempo<c.fino){g.font='600 8.5px "IBM Plex Mono",monospace';const w=g.measureText(c.dice).width+14,h=17,bx=c.x-w/2,by=c.y-62;
+      g.beginPath();g.moveTo(c.x-4,by+h-1);g.lineTo(c.x,by+h+6);g.lineTo(c.x+4,by+h-1);g.closePath();g.fillStyle="#fff3d6";g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
+      box(g,bx,by,w,h,7,"#fff3d6",INK,1.3);g.fillStyle="#fff3d6";g.fillRect(c.x-3.2,by+h-2.2,6.4,2.4);testo(g,c.dice,c.x,by+h/2+.5,8.5,"#25332c")}}};
+  c.voce=voce;dinamici.push(voce);return c}
+function gira(c,dt){if(ridotto)return;
   if(c.fase>0){c.mov=false;c.pausa-=dt;if(c.pausa>0)return;const o=c.verso,st=STATI[o.d.stato]?o.d.stato:"attesa";
-    if(c.fase===1){c.fase=2;c.pausa=2.5;const r=RISPOSTE[st];fumetto={o,inizio:tempo,fine:tempo+2.4,t:r[(c.k+o.i)%r.length]};prossimoFumetto=tempo+6;return}
-    if(c.fase===2){c.fase=3;c.pausa=1.9;const l=LODI[st];c.dice=l[(c.k*2+o.i)%l.length];c.fino=tempo+1.8;return}
+    if(c.fase===1){c.fase=2;c.pausa=c.sosta[1];const r=c.R[st];fumetto={o,inizio:tempo,fine:tempo+2.4,t:r[(c.k+o.i)%r.length]};prossimoFumetto=tempo+6;return}
+    if(c.fase===2){c.fase=3;c.pausa=c.sosta[2];const l=c.L[st];c.dice=l[(c.k*2+o.i)%l.length];c.fino=tempo+1.8;return}
     c.fase=0;c.pausa=.01}
   if(c.pausa>0){c.pausa-=dt;c.mov=false;if(c.pausa>0)return;
-    for(let n=0;n<c.giro.length&&!c.via;n++){const o=c.giro[c.k%c.giro.length];c.k++;let p=trova(Math.floor(c.x/T),Math.floor(c.y/T),o.col+2,o.riga+1),lato=3;if(!p||!p.length){p=trova(Math.floor(c.x/T),Math.floor(c.y/T),o.col,o.riga+1);lato=1}if(p&&p.length){c.via=p;c.verso=o;c.lato=lato}}
+    for(let n=0;n<c.giro.length&&!c.via;n++){const o=c.giro[c.k%c.giro.length];c.k++;const lati=c.lati||[[2,3],[0,1]];let p=null,lato=3;
+      for(const q of lati){p=trova(Math.floor(c.x/T),Math.floor(c.y/T),o.col+q[0],o.riga+1);lato=q[1];if(p&&p.length)break}
+      if(p&&p.length){c.via=p;c.verso=o;c.lato=lato}}
     if(!c.via){c.pausa=3;return}}
-  c.mov=true;let resto=78*dt;
+  c.mov=true;let resto=c.vel*dt;
   while(resto>0&&c.via&&c.via.length){const q=c.via[0],dx=q[0]-c.x,dy=q[1]-c.y,d=Math.hypot(dx,dy);
     if(d<=resto){c.x=q[0];c.y=q[1];resto-=d;c.via.shift()}else{c.x+=dx/d*resto;c.y+=dy/d*resto;resto=0;c.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?0:2)}}
   c.passo+=dt;
-  if(c.via&&!c.via.length){c.via=null;c.mov=false;c.dir=c.lato;c.fase=1;c.pausa=2.3;c.dice=DOMANDE[(c.k*3+1)%DOMANDE.length];c.fino=tempo+2.2}}
-const voceCoach={y:0,x:0,f:g=>{const c=coach;c.st.mov=c.mov;disegnaBoss(g,c.x,c.y,c.dir,c.passo,c.st);
-  g.font='600 7.5px "IBM Plex Mono",monospace';const nw=g.measureText("De Rossi").width+10;box(g,c.x-nw/2,c.y+6,nw,12,6,"#25332c",false);testo(g,"De Rossi",c.x,c.y+12.5,7.5,"#eef3ea");
-  if(c.dice&&tempo<c.fino){g.font='600 8.5px "IBM Plex Mono",monospace';const w=g.measureText(c.dice).width+14,h=17,bx=c.x-w/2,by=c.y-62;
-    g.beginPath();g.moveTo(c.x-4,by+h-1);g.lineTo(c.x,by+h+6);g.lineTo(c.x+4,by+h-1);g.closePath();g.fillStyle="#fff3d6";g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
-    box(g,bx,by,w,h,7,"#fff3d6",INK,1.3);g.fillStyle="#fff3d6";g.fillRect(c.x-3.2,by+h-2.2,6.4,2.4);testo(g,c.dice,c.x,by+h/2+.5,8.5,"#25332c")}}};
-if(coach)dinamici.push(voceCoach);
+  if(c.via&&!c.via.length){c.via=null;c.mov=false;c.dir=c.lato;c.fase=1;c.pausa=c.sosta[0];c.dice=c.D[(c.k*3+1)%c.D.length];c.fino=tempo+2.2}}
+const coach=creaGirante("allenatore","De Rossi",agenti.filter(o=>o.d.id!=="allenatore"&&!o.d.aiuta));
+SQUADRA.agenti.filter(a=>a.aiuta&&a.aiuta.length).forEach(a=>{const l=a.aiuta.map(id=>agenti.find(o=>o.d.id===id)).filter(Boolean);
+  creaGirante(a.id,a.nome,l,{D:AIUTO_D,R:AIUTO_R,L:AIUTO_L,sosta:[2.3,2.5,7],vel:64,pausa:4,lati:[[0,1],[2,3]],st:{giacca:"#5d7a96",anello:"#9fd0ff"}})});
+window.coach=coach;window.giranti=giranti;
 dinamici.push(voceChicco,voceBoss);
 
 function disegna(){
@@ -692,7 +702,7 @@ function disegna(){
   const y0=cam.y-50,y1=cam.y+vh/zoom+70,x0=cam.x-60,x1=cam.x+vw/zoom+60;
   if(attivo&&attivo.tipo==="agente"){const o=attivo.o;ctx.setLineDash([4,3]);ctx.beginPath();ctx.ellipse(o.cx,o.Y0+60,19,7,0,0,6.2832);ctx.strokeStyle="#25332c";ctx.lineWidth=1.6;ctx.stroke();ctx.setLineDash([])}
   if(meta&&percorso){const k=ridotto?0:(tempo*1.6)%1;ctx.globalAlpha=.8-k*.5;ctx.beginPath();ctx.ellipse(meta[0],meta[1],6+k*5,2.6+k*2,0,0,6.2832);ctx.strokeStyle="#25332c";ctx.lineWidth=1.8;ctx.stroke();ctx.globalAlpha=1}
-  voceBoss.y=boss.y;voceBoss.x=boss.x;voceChicco.x=chicco.x;if(coach){voceCoach.y=coach.y;voceCoach.x=coach.x}
+  voceBoss.y=boss.y;voceBoss.x=boss.x;voceChicco.x=chicco.x;for(const c of giranti){c.voce.y=c.y;c.voce.x=c.x}
   dinamici.sort((a,b)=>a.y-b.y);
   for(const d of dinamici)if(d.y>y0&&d.y<y1&&d.x>x0&&d.x<x1)d.f(ctx,t);
   /* vapore del caffè */
@@ -715,7 +725,7 @@ function giro(ora){
   requestAnimationFrame(giro);
   if(!ultimo){ultimo=ora;return}
   const grezzo=ora-ultimo,dt=Math.min(.1,grezzo/1000);ultimo=ora;tempo+=dt;
-  const a=performance.now();aggiorna(dt);giraCoach(dt);disegna();const b=performance.now()-a;
+  const a=performance.now();aggiorna(dt);for(const c of giranti)gira(c,dt);disegna();const b=performance.now()-a;
   perf.n++;perf.disegno+=(b-perf.disegno)/Math.min(perf.n,120);perf.intervallo+=(grezzo-perf.intervallo)/Math.min(perf.n,120);
 }
 
