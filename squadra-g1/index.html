@@ -80,6 +80,7 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
 .el-corpo li p span{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);margin-right:6px}
 .el-corpo li button{margin-top:8px;background:transparent;border:1.5px solid var(--riga);border-radius:99px;padding:4px 12px;font:600 12px var(--mono);color:var(--tenue);min-height:30px}
 @media (prefers-reduced-motion:reduce){#scheda,#aiuto{transition:none}}
+.lez{padding:4px 0 4px 12px;position:relative}.lez::before{content:'';position:absolute;left:0;top:12px;width:5px;height:5px;background:var(--c,#f4e9c1)}
 </style>
 </head>
 <body>
@@ -110,54 +111,69 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"23:20",
+  aggiornato:"23:55",
   fase:2,
-  nota:"Consegnata la tavola con tutti e 14 i personaggi a fumetto (prova, non nel gioco). Online: approvate le 12 proposte del supervisore; nel gioco ci sono armi pari, rivincita con punteggio della serata e fumetti-saluto. Al lavoro: Franchino e Marietto sui personaggi in azione. Armando ha consegnato la prova delle quattro armi, che aspetta la scelta del capo.",
+  nota:"Cinque grafici al lavoro: quattro sulle animazioni a fumetto dei personaggi, Spompilova sui font e le scritte. Franchino e Marietto rifanno le prove in modo scrupoloso. Online: nel gioco ci sono dieci delle dodici proposte. Da oggi ogni agente ha il suo foglio del mestiere.",
   agenti:[
-    {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva solo chi sta lavorando",reparto:"guida",stato:"lavoro",
-     ora:"In giro tra i quattro grafici al lavoro sui personaggi.",
+    {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva chi lavora e tiene i fogli del mestiere",reparto:"guida",stato:"lavoro",
+     ora:"In giro tra chi lavora; tiene i fogli del mestiere, dove ognuno scrive cosa ha imparato.",
+     impara:["Un incarico chiaro ha cinque parti: obiettivo, cosa leggere, cosa non toccare, cosa consegnare, come si capisce che è fatto.", "Alla consegna chiedi \"cosa faresti diverso la prossima volta?\", non \"cosa hai fatto?\".", "Una lezione è buona se serve anche in un altro progetto: se parla solo di questo gioco, toglila."],
      rapporto:"Mappa del codice del critico, dei nemici e dei boss, più un comando su misura per ognuno degli otto.",consegna:"Otto comandi su misura."},
     {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
+     impara:["Controlla un calcolo un pezzo alla volta, con numeri facili da fare a mente, prima di provarlo tutto insieme.", "Per ogni difetto scrivi i passi esatti per rifarlo: senza quelli non si può correggere."],
      rapporto:"Fionda con due critici, secondo botto della Dinamite col critico sbagliato, critico calcolato prima della corazza, armi comuni che non facevano mai critico ai boss.",consegna:"Difetti del critico: corretti nel gioco."},
     {id:"collaudatore2",nome:"Collaudatore 2",ruolo:"critico e difficoltà",reparto:"collaudo",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
+     impara:["Fissa il seme del caso (Math.random con un seme): due versioni si confrontano sulle stesse partite.", "Con meno di 30 partite una differenza di pochi punti è fortuna: scrivi sempre quante ne hai fatte."],
      rapporto:"Stesse partite con critico acceso e spento: differenza dentro il margine (7-5 al 75% spento, 80% acceso su 120 partite).",consegna:"Prova che i valori dei boss si possono scegliere per carattere."},
     {id:"analista1",nome:"Franchino",ruolo:"analista: statistiche delle armi",reparto:"dinamiche",stato:"lavoro",
-     ora:"Misura come gira il gioco con i personaggi nuovi: fotogrammi al secondo, vecchio contro nuovo, anche con il processore rallentato come un telefono.",
+     ora:"Misura la fluidità con i personaggi nuovi, in modo scrupoloso: ogni mappa, velocità e grandezza.",
+     impara:["Alterna vecchio e nuovo nello stesso giro e riporta mediana e intervallo: una misura sola non vale.", "Per imitare un telefono lento usa Emulation.setCPUThrottlingRate (4 e 6 volte) e di' che è una simulazione.", "Un disegno che non cambia si fa una volta su una tela nascosta e poi si copia con drawImage."],
      rapporto:"Tabella di 27 armi provata su 760 partite: non sposta le vittorie e dà un'identità a ogni arma. Il Laser resta la leggendaria più debole: serve un ritocco di base.",consegna:"Tabella del critico: nel gioco."},
     {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"lavoro",
-     ora:"Prova i personaggi nuovi in azione nella copia di prova: lancio, camminata, attacchi, schermate, e fa la lista di cosa manca.",
+     ora:"Consegnato il primo giro in azione. Ora il secondo, su tutte le piccole sfumature.",
+     impara:["Scomponi l'azione in 5 o 6 fotogrammi e guardali in fila: in movimento i difetti scappano.", "Metti il prima e il dopo uno sopra l'altro, stessa scena e stesso istante.", "Comanda tu l'orologio (chiama l'aggiornamento a passi fissi): le foto vengono uguali ogni volta.", "Un disegno va provato in tutti i riquadri dove compare: tagli e proporzioni si rompono lì."],
      rapporto:"Sette peculiarità provate in partita; scala crescente dal 15% del primo boss al 50% del finale.",consegna:"Regole dei boss: nel gioco."},
     {id:"analista3",nome:"Fancazzista",ruolo:"jolly: si muove solo quando De Rossi è in giro e serve una mano",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"attesa",
      ora:"Fermo per ordine del capo: è il jolly, entra solo quando tutti gli altri sono già al lavoro e serve davvero un paio di mani in più.",
+     impara:["Prima di dare una mano chiedi quale pezzo è libero: due persone sullo stesso file si pestano i piedi."],
      rapporto:"8.520 partite sulla copia nuova. Vita dei boss per capitolo e sangue iniziale dei capitoli 4 e 6. Non rispettabile: il giocatore scarso nel finale resta al 5%.",consegna:"Taratura dei boss: applicata, da ritoccare dopo le famiglie."},
-    {id:"grafico1",nome:"Spompilova",ruolo:"responsabile di grafica e design (promossa)",reparto:"grafica",stato:"finito",
-     ora:"Consegnata la tavola del nuovo stile: il gioco come un albo a fumetti di rapina, senza cuciture, in due palette (Notte del colpo e Albo d'epoca). Aspetta la scelta del capo.",
+    {id:"grafico1",nome:"Spompilova",ruolo:"responsabile di grafica e design (promossa)",reparto:"grafica",stato:"lavoro",
+     ora:"Font e scritte a fumetto: quale font per cosa, onomatopee, ingresso del boss, punti esclamativi e interrogativi disegnati.",
+     impara:["Fai scegliere su schermate vere e complete, al massimo due strade: i campioni di colore da soli non dicono niente.", "Cambia una cosa per volta: o la grafica o l'impaginazione, mai tutte e due insieme.", "Tieni colori e spessori in un posto solo (variabili CSS): cambiare stile diventa una riga."],
      rapporto:"Sette boss ridisegnati, provati in guida, storia, partita e Capitoli senza errori. Tre punti aperti: costano fino al doppio da disegnare, in campo restano più bassi degli eroi, nella lista della guida la testa è tagliata.",consegna:"Boss disegnati: in anteprima."},
-    {id:"grafico4",nome:"Grafico 4",ruolo:"nuovo assunto: menu a vignette",reparto:"grafica",stato:"finito",
-     ora:"Consegnati Dita d'Oro, Il Freccia e Miccia a fumetto, nella tavola del cast.",
+    {id:"grafico4",nome:"Grafico 4",ruolo:"nuovo assunto: menu a vignette",reparto:"grafica",stato:"lavoro",
+     ora:"Animazioni a fumetto di Dita d'Oro, Il Freccia e Miccia.",
+     impara:["In piccolo resta un segno solo: scegline uno e ingrandiscilo oltre il naturale.", "Quando una faccia non funziona, togli linee prima di aggiungerne.", "Passa il colore come parametro alla funzione del pezzo (pugno, orecchio, naso): non si ricopia niente."],
      rapporto:"",consegna:""},
-    {id:"grafico5",nome:"Grafico 5",ruolo:"nuovo assunto: partita a fumetto",reparto:"grafica",stato:"finito",
-     ora:"Consegnati i boss Giacomino, Jacopino e Gianluca a fumetto, nella tavola del cast.",
+    {id:"grafico5",nome:"Grafico 5",ruolo:"nuovo assunto: partita a fumetto",reparto:"grafica",stato:"lavoro",
+     ora:"Animazioni a fumetto di Gigio, Giacomino, Jacopino e Gianluca, più i mezzi busti dei boss.",
+     impara:["Prima di scegliere un oggetto guarda chi ce l'ha già nel gruppo: ogni sagoma deve essere unica.", "Uno specchio o un vetro si capisce solo se dentro c'è un riflesso disegnato.", "Pensa subito a come l'oggetto si muoverà: se poggia a terra darà problemi in camminata."],
      rapporto:"",consegna:""},
-    {id:"grafico6",nome:"Grafico 6",ruolo:"nuovo assunto: storia e premi a fumetto",reparto:"grafica",stato:"finito",
-     ora:"Consegnati i boss Giulio, Leo e Lollo a fumetto, nella tavola del cast.",
+    {id:"grafico6",nome:"Grafico 6",ruolo:"nuovo assunto: storia e premi a fumetto",reparto:"grafica",stato:"lavoro",
+     ora:"Animazioni a fumetto di Giulio, Leo e Lollo.",
+     impara:["L'oggetto che fa riconoscere il personaggio va fuori dal contorno del corpo.", "I ricci si fanno con un contorno a festoni e pochi archetti dentro; il contorno a giunture tonde però costa, usane uno solo.", "Dopo ogni giro riguarda tutti i tuoi disegni, non solo l'ultimo toccato."],
      rapporto:"",consegna:""},
     {id:"grafico2",nome:"Spompinei",ruolo:"grafica: nemici e scagnozzi",reparto:"grafica",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
+     impara:["Le comparse devono avere meno dettagli e meno contrasto dei protagonisti, e una misura chiaramente diversa."],
      rapporto:"Dodici personaggi ridisegnati; in partita il disegno dei nemici costa meno di prima (2,8 ms contro 5,0 per 40 nemici). Provato solo al computer, a fotogrammi fermi.",consegna:"Nemici e scagnozzi disegnati: in anteprima."},
-    {id:"ricercatore3",nome:"Sboccolina",ruolo:"grafica: stile dei personaggi · viene dall'Est",reparto:"grafica",stato:"finito",
-     ora:"Consegnati il pugile, la meccanica e il mago a fumetto, nella tavola del cast.",
+    {id:"ricercatore3",nome:"Sboccolina",ruolo:"grafica: stile dei personaggi · viene dall'Est",reparto:"grafica",stato:"lavoro",
+     ora:"Animazioni a fumetto del Ciotto, del pugile, della meccanica e del mago.",
+     impara:["Costruisci prima un kit (testa, mani, scarpe, spessore del contorno) e poi i personaggi: è il kit che li fa sembrare della stessa mano.", "Contorno unico, colori piatti, un'ombra sola sempre dallo stesso lato.", "Disegna i tracciati con Path2D creati una volta e tenuti in memoria; sotto una certa scala salta i dettagli fini.", "Porta tre varianti e consigliane una, con il motivo.", "Controlla cosa ricordano forme e colori messi insieme: possono dire una cosa che non volevi."],
      rapporto:"Scritte a schermo da 7-46 di media a 2-6, tetto di 8; effetto dedicato solo per le tre combinazioni; 77 partite identiche prima e dopo.",consegna:"Scritte sfoltite: applicate al gioco."},
     {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: come si animano i personaggi",reparto:"ricerca",stato:"finito",
      ora:"Consegnata la ricerca sulle armi: inventario delle 30 armi come sono oggi, dove si vedono nel gioco, regole e colori per rifarle a fumetto, piano di lavoro.",
+     impara:["Prima l'inventario completo, poi le regole: le regole scritte su metà delle cose si rifanno.", "Di ogni elemento segna tutte le grandezze a cui compare: la regola si scrive per la più piccola.", "Dichiara da dove viene ogni regola: fonte letta, riassunto o esperienza."],
      rapporto:"Dodici regole pratiche: gesto al tocco in tre pose sotto il secondo, battute di una frase, pausa di 10 secondi, interruttore per spegnerle. Le pagine web non si aprivano: ha lavorato dai riassunti.",consegna:"Ricerca sulle animazioni."},
     {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"finito",
      ora:"Consegnata la prova delle armi a fumetto: Borsone Petardi, Bobina Tesla, Cannone del Circo e Ambulanza, con tiro e micromovimenti.",
+     impara:["Uno sparo si racconta in cinque tempi: carica, scoppio, rinculo, fumo, ritorno.", "Da fermo muovi due o tre parti piccole con tempi diversi: con un tempo solo sembra un metronomo.", "Un'informazione va detta prima con la forma e poi con il colore: si legge anche in piccolo e da chi distingue male i colori.", "Il canvas non aspetta i font: caricali con document.fonts.load prima di disegnare.", "Scrivi il rapporto man mano, non alla fine: se il lavoro si interrompe non si perde niente."],
      rapporto:"Sette gesti da 0,7-0,85 secondi provati su copia a fotogrammi fermi, 56 esclamazioni, piano tecnico. Non visto in movimento né su telefono.",consegna:"Schede dei gesti e delle battute."},
     {id:"supervisore",nome:"Il supervisore",ruolo:"controlla, tira le somme e cerca idee nuove",reparto:"guida",stato:"finito",
      ora:"Consegnate 24 idee, 12 sull'online, con i buchi del duello trovati nel codice. Da adesso lavora a turni brevi: 5 minuti ogni 15.",
+     impara:["Separa sempre tre cose: letto, dedotto, supposto. Chi lavora dopo sa di cosa fidarsi.", "Prima i buchi, poi le idee nuove: si trovano chiedendosi \"come vincerebbe uno che fa il furbo?\".", "A ogni idea scrivi sforzo, rischi e da cosa dipende: così si può scegliere l'ordine."],
      rapporto:"1.636 partite per versione con gli stessi semi: 93% di vittorie prima e dopo, nessun errore. Tre scelte: resistenza in percentuale, critico a contatore, critico dopo la corazza. Resta fuori obiettivo la 6-5 (58%).",consegna:"Rapporto finale e 24 sostituzioni: applicate da Chicco."}
   ]
 };
@@ -776,7 +792,7 @@ function apri(p){
     h=testaHTML(d.nome,d.ruolo)+'<div class="pillole"><span class="pill rep">'+esc(rep(d).nome)+(d.ospite?" · ospite":"")+'</span><span class="pill '+esc(STATI[d.stato]?d.stato:"attesa")+'">'+sta(d).nome+'</span></div>'+
       '<dl class="voci"><dt>Cosa sta facendo adesso</dt><dd>'+esc(d.ora||"—")+'</dd><dt>Ultimo rapporto</dt>'+
       (d.rapporto?'<dd>'+esc(d.rapporto)+'</dd>':'<dd class="vuoto">'+(d.stato==="lavoro"?"Nessun rapporto ancora: è al lavoro.":"Nessun rapporto ancora.")+'</dd>')+
-      (d.consegna?'<dt>Cosa ha consegnato</dt><dd>'+esc(d.consegna)+'</dd>':'')+'</dl>';
+      (d.consegna?'<dt>Cosa ha consegnato</dt><dd>'+esc(d.consegna)+'</dd>':'')+(d.impara&&d.impara.length?'<dt>Cosa ha imparato ('+d.impara.length+')</dt><dd>'+d.impara.map(x=>'<div class="lez">'+esc(x)+'</div>').join("")+'</dd>':'')+'</dl>';
   }else if(p.tipo==="chicco"){c="#8fd9cb";
     h=testaHTML("Chicco","capo della squadra · parla lui con gli agenti")+'<div class="pillole"><span class="pill lavoro">Fase '+SQUADRA.fase+' di 3 · '+esc(FASI[SQUADRA.fase-1]||"")+'</span></div>'+numeriHTML()+
       '<dl class="voci"><dt>Riepilogo</dt><dd>'+esc(SQUADRA.nota)+'</dd></dl>'+
@@ -804,7 +820,7 @@ function riempiElenco(){const n=conta();
     '<p><b>Fase '+SQUADRA.fase+' di 3: '+esc(FASI[SQUADRA.fase-1]||"")+'.</b> Aggiornato alle '+esc(SQUADRA.aggiornato)+'. '+n.lavoro+' al lavoro, '+n.attesa+' in attesa, '+n.finito+' finiti'+(n.bloccato?', '+n.bloccato+' bloccati':'')+'.</p>'+
     '<p>'+esc(SQUADRA.nota)+'</p><p>Gerarchia: tu (il boss), poi Chicco che guida la squadra e parla con gli agenti. La pagina è una fotografia aggiornata a ogni cambio di fase, non in diretta.</p>'+
     '<ul>'+SQUADRA.agenti.map(a=>'<li style="--c:'+rep(a).col+'"><div class="riga1"><h3>'+esc(a.nome)+'<small>'+esc(a.ruolo)+' · '+esc(rep(a).nome)+(a.ospite?' · ospite':'')+'</small></h3><span class="pill '+esc(STATI[a.stato]?a.stato:"attesa")+'">'+sta(a).nome+'</span></div>'+
-      '<p><span>Adesso</span>'+esc(a.ora||"—")+'</p>'+(a.rapporto?'<p><span>Rapporto</span>'+esc(a.rapporto)+'</p>':'')+(a.consegna?'<p><span>Consegnato</span>'+esc(a.consegna)+'</p>':'')+
+      '<p><span>Adesso</span>'+esc(a.ora||"—")+'</p>'+(a.rapporto?'<p><span>Rapporto</span>'+esc(a.rapporto)+'</p>':'')+(a.consegna?'<p><span>Consegnato</span>'+esc(a.consegna)+'</p>':'')+(a.impara&&a.impara.length?'<p><span>Ha imparato</span>'+a.impara.map(esc).join(' · ')+'</p>':'')+
       (punti.some(p=>p.id===a.id)?'<button type="button" data-vai="'+esc(a.id)+'">Vai alla scrivania</button>':'')+'</li>').join("")+'</ul>';
 }
 document.getElementById("apriElenco").addEventListener("click",()=>{riempiElenco();if(elenco.showModal)elenco.showModal();else elenco.setAttribute("open","")});
