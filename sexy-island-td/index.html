@@ -2,12 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Sexy Island: Il Colpo</title>
-<meta name="claude:search" content="Sexy Island: Il Colpo è un gioco tower defense in italiano su una rapina finita male: la banda si riprende il malloppo dai sette boss. Si piazzano torrette fatte con i botti (borsone dei petardi, cassa di razzi, albero Tesla, spumante, roulette di fuoco, camino mortaio) su un'isola innevata con palme per difendere la fortezza con un biker personalizzabile in quattro classi da elfi ribelli, pinguini pirata, pupazzi di neve, Krampus e sette boss gnomi mafiosi con mosse speciali. Grafica disegnata su canvas, sette mappe che si sbloccano battendo i boss, torrette con barra vita che i boss possono distruggere, potenziamenti e un potere speciale Gran Finale.">
+<title>Il Colpo: America</title>
+<meta name="claude:search" content="Il Colpo: America è un gioco tower defense in italiano su una rapina finita male: la banda si riprende il malloppo dai sette boss. Si piazzano torrette fatte con i botti (borsone dei petardi, cassa di razzi, albero Tesla, spumante, roulette di fuoco, camino mortaio) in sette città americane, da Miami a New York.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sexy Island">
+<meta name="apple-mobile-web-app-title" content="Il Colpo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#4d0716">
 <link rel="manifest" href="manifest.webmanifest">
@@ -105,6 +105,17 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .tile{background:linear-gradient(#24307a,#151b4d);border:2px solid #ffd76a99;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tile span{font-size:26px;line-height:1}.tile b{font-size:15px}.tile small{font-size:11px;opacity:.8}
 .tile:active,.ch:active{transform:scale(.97)}
+.tile.wide{grid-column:1/3;flex-direction:row;align-items:center;gap:12px;padding:12px 14px;text-align:left}.tile.wide span{font-size:32px}.tile.wide div{flex:1;display:flex;flex-direction:column;gap:2px}.tile.wide b{font-size:18px}.tile.wide small{font-size:12px}.tile.wide em{font-style:normal;font-weight:900;font-size:17px;white-space:nowrap}
+.tile.gold{background:linear-gradient(#ffd23b,#f0a018);color:#3a1500;border-color:#fff;box-shadow:0 4px 0 #8a5a04}.tile.gold small{opacity:1;font-weight:700}
+#ovColl,#ovCards,#ovProg,#ovGuide,#ovLook,#ovMap{background:radial-gradient(#3a0b4d,#0a0c28)}
+.alb{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(440px,96%);margin:8px auto}
+.fig{position:relative;background:var(--tc,#555);border:3px solid #fff;border-radius:11px;padding:0 0 5px;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;box-shadow:0 4px 0 #0009;color:#fff}
+.fig:nth-child(3n+1){transform:rotate(-1.6deg)}.fig:nth-child(3n){transform:rotate(1.4deg)}.fig:active{transform:scale(.95)}
+.fig .fn{background:#fff;color:#1b1030;font-weight:900;font-size:10.5px;text-transform:uppercase;padding:3px 2px;white-space:nowrap;overflow:hidden;letter-spacing:-.2px}
+.fig canvas{width:100%;height:auto;aspect-ratio:1;background:radial-gradient(circle at 50% 38%,#fff8,#0002);margin:3px 3px 0;width:calc(100% - 6px);border-radius:6px}
+.fig .fl{font-size:12px;font-weight:900;margin-top:3px;letter-spacing:1px;color:#ffd23b;text-shadow:0 1px 0 #0009}.fig .fc{font-size:10.5px;font-weight:700;opacity:.95}
+.fig .fx{position:absolute;right:-4px;top:22px;background:#e0245e;border:2px solid #fff;border-radius:999px;font-size:10px;font-weight:900;padding:1px 6px;transform:rotate(8deg)}
+.fig.lk{filter:grayscale(1) brightness(.7)}.fig.lk canvas{filter:brightness(0) opacity(.45)}
 .back{margin:12px 0;padding:8px 18px;font-size:15px}
 .optrow{margin:8px 0;text-align:left}.optrow>b{display:block;font-size:13px;color:#ffd23b;margin-bottom:4px}
 .opt{background:#1b2b66;border:2px solid #ffffff44;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;margin:0 5px 5px 0}.opt.on{background:#ffd23b;color:#3a1500;border-color:#fff}
@@ -161,8 +172,8 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <div class="row"><button id="up"></button><button id="rep"></button><button id="sell"></button><button id="pi" style="flex:none;width:38px;color:#14082e;font-size:17px" title="Dettagli">ⓘ</button><button id="cl" style="flex:none;width:38px">✕</button></div>
     </div>
     <div class="ov" id="ovStart" style="justify-content:flex-start">
-      <h1 style="margin-top:8px">SEXY ISLAND</h1>
-      <h2>Il Colpo · riprenditi il malloppo</h2>
+      <h1 style="margin-top:8px">IL COLPO</h1>
+      <h2>America · riprenditi il malloppo</h2>
       <canvas id="hero" width="300" height="300" style="width:170px;height:170px"></canvas>
       <div id="chips" class="chips"></div>
       <button class="opt on" id="dailyCh" style="display:none;margin:4px 0"></button>
@@ -170,8 +181,9 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <button class="big" id="resume" style="display:none">▶ RIPRENDI PARTITA</button>
       <button class="big" id="play">GIOCA 🎆</button>
       <div class="tiles">
-        <button class="tile" id="mCards" style="grid-column:1/3;border-color:#ffd23b"><span>🃏</span><b>Carte ed eroi</b><small id="cardsSub">Sali di livello</small></button>
-        <button class="tile" id="mMaps"><span>🗺️</span><b>Capitoli</b><small>7 capitoli, 35 missioni</small></button>
+        <button class="tile wide gold" id="mCards"><span>⬆️</span><div><b>Potenzia le armi</b><small id="cardsSub">Spendi le monete d'oro</small></div><em id="coinsM"></em></button>
+        <button class="tile wide" id="mMaps"><span>🗺️</span><div><b>Capitoli</b><small id="mapsSub">7 capitoli, 35 missioni</small></div><em>›</em></button>
+        <button class="tile" id="mColl"><span>🃏</span><b>Collezione carte</b><small id="collSub">Le tue figurine</small></button>
         <button class="tile" id="mProg"><span>🏆</span><b>Progressi</b><small>Livelli superati e bonus</small></button>
         <button class="tile" id="mArmi"><span>🧨</span><b>Armi</b><small>Statistiche e punti forti</small></button>
         <button class="tile" id="mCatt"><span>👹</span><b>Cattivi e boss</b><small>Debolezze e mosse</small></button>
@@ -194,11 +206,18 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <button class="big" id="packOk" style="display:none">Continua</button>
     </div>
     <div class="ov" id="ovCards" style="display:none;justify-content:flex-start">
-      <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">CARTE</h1>
+      <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">POTENZIA</h1>
       <div class="chips"><span class="chip" id="coinC"></span></div>
-      <p style="font-size:12.5px;opacity:.85;margin:2px 0">Vinci un pacchetto a ogni mappa superata. Con le carte e le monete d'oro fai salire di livello eroi e armi, per sempre.</p>
+      <p style="font-size:12.5px;opacity:.85;margin:2px 0">Qui spendi le monete d'oro. Per salire di livello servono le carte di quell'arma più le monete: il potenziamento resta per sempre.</p>
       <div id="cardL" style="width:100%"></div>
       <button class="hb back" data-close="ovCards">← Menu</button>
+    </div>
+    <div class="ov" id="ovColl" style="display:none;justify-content:flex-start">
+      <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">COLLEZIONE</h1>
+      <div class="chips"><span class="chip" id="collC"></span></div>
+      <p style="font-size:12.5px;opacity:.85;margin:2px 0">Le figurine che hai trovato nei pacchetti. Tocca una figurina per potenziarla.</p>
+      <div id="collL" class="alb"></div>
+      <button class="hb back" data-close="ovColl">← Menu</button>
     </div>
     <div class="ov" id="ovProg" style="display:none;justify-content:flex-start">
       <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">PROGRESSI</h1>
@@ -248,13 +267,13 @@ const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
 
 /* ---------- percorso ---------- */
 const MAPS=[
-  {n:'Spiaggia del Siciliano',wp:[[1,-1],[1,2],[7,2],[7,4],[1,4],[1,6],[7,6],[7,8],[1,8],[1,10],[7,10],[7,12],[4,12],[4,13]],th:{g1:'#ecd6a2',g2:'#f6e6bd',b1:'#e2c88c',pe:'#8fbfdc',pa:'#d3e9f6',pb:'#f4fbff'}},
-  {n:'Lido Spumante',wp:[[7,-1],[7,3],[5,3],[5,1],[3,1],[3,3],[1,3],[1,6],[7,6],[7,8],[1,8],[1,10],[7,10],[7,12],[4,12],[4,13]],th:{g1:'#fbe6b0',g2:'#fff3d2',b1:'#f1d592',pe:'#6e4a2a',pa:'#9a6b3f',pb:'#c08a56'}},
-  {n:'Bosco Fumoso',wp:[[8,-1],[8,10],[6,10],[6,1],[4,1],[4,10],[2,10],[2,1],[0,1],[0,12],[4,12],[4,13]],th:{g1:'#5d8c66',g2:'#79a97f',b1:'#4a7855',pe:'#3d2a18',pa:'#8a6a48',pb:'#b39772'}},
-  {n:'Passerella degli Specchi',wp:[[1,-1],[1,1],[7,1],[7,5],[3,5],[3,3],[1,3],[1,7],[7,7],[7,9],[1,9],[1,11],[4,11],[4,13]],th:{g1:'#fbe3ef',g2:'#fff3f8',b1:'#f6cfe1',pe:'#ffd23b',pa:'#a8183f',pb:'#d8264f'}},
-  {n:'Leonessa by Night',wp:[[6,-1],[6,3],[2,3],[2,1],[0,1],[0,6],[8,6],[8,9],[2,9],[2,11],[4,11],[4,13]],th:{g1:'#4c5880',g2:'#5b6790',b1:'#3e4970',pe:'#20263c',pa:'#9aa3b8',pb:'#c3cad8'}},
-  {n:'Officina dei Ricci',wp:[[2,-1],[2,4],[5,4],[5,1],[8,1],[8,7],[0,7],[0,10],[6,10],[6,12],[4,12],[4,13]],th:{g1:'#c9ced4',g2:'#dde1e5',b1:'#b3b9c1',pe:'#ffd23b',pa:'#3f444d',pb:'#585e69'}},
-  {n:'Pista da Ballo',wp:[[7,-1],[7,2],[1,2],[1,4],[7,4],[7,6],[5,6],[5,10],[3,10],[3,6],[1,6],[1,12],[4,12],[4,13]],th:{g1:'#2b1d52',g2:'#35246a',b1:'#241746',pe:'#00e5ff',pa:'#0e0820',pb:'#180e32'}}
+  {n:'Miami Beach',wp:[[1,-1],[1,2],[7,2],[7,4],[1,4],[1,6],[7,6],[7,8],[1,8],[1,10],[7,10],[7,12],[4,12],[4,13]],th:{g1:'#ecd6a2',g2:'#f6e6bd',b1:'#e2c88c',pe:'#8fbfdc',pa:'#d3e9f6',pb:'#f4fbff'}},
+  {n:'Molo di Santa Monica',wp:[[7,-1],[7,3],[5,3],[5,1],[3,1],[3,3],[1,3],[1,6],[7,6],[7,8],[1,8],[1,10],[7,10],[7,12],[4,12],[4,13]],th:{g1:'#fbe6b0',g2:'#fff3d2',b1:'#f1d592',pe:'#6e4a2a',pa:'#9a6b3f',pb:'#c08a56'}},
+  {n:'Boschi del Colorado',wp:[[8,-1],[8,10],[6,10],[6,1],[4,1],[4,10],[2,10],[2,1],[0,1],[0,12],[4,12],[4,13]],th:{g1:'#5d8c66',g2:'#79a97f',b1:'#4a7855',pe:'#3d2a18',pa:'#8a6a48',pb:'#b39772'}},
+  {n:'Passerella di Las Vegas',wp:[[1,-1],[1,1],[7,1],[7,5],[3,5],[3,3],[1,3],[1,7],[7,7],[7,9],[1,9],[1,11],[4,11],[4,13]],th:{g1:'#fbe3ef',g2:'#fff3f8',b1:'#f6cfe1',pe:'#ffd23b',pa:'#a8183f',pb:'#d8264f'}},
+  {n:'New York by Night',wp:[[6,-1],[6,3],[2,3],[2,1],[0,1],[0,6],[8,6],[8,9],[2,9],[2,11],[4,11],[4,13]],th:{g1:'#4c5880',g2:'#5b6790',b1:'#3e4970',pe:'#20263c',pa:'#9aa3b8',pb:'#c3cad8'}},
+  {n:'Officina di Detroit',wp:[[2,-1],[2,4],[5,4],[5,1],[8,1],[8,7],[0,7],[0,10],[6,10],[6,12],[4,12],[4,13]],th:{g1:'#c9ced4',g2:'#dde1e5',b1:'#b3b9c1',pe:'#ffd23b',pa:'#3f444d',pb:'#585e69'}},
+  {n:'Club di Chicago',wp:[[7,-1],[7,2],[1,2],[1,4],[7,4],[7,6],[5,6],[5,10],[3,10],[3,6],[1,6],[1,12],[4,12],[4,13]],th:{g1:'#2b1d52',g2:'#35246a',b1:'#241746',pe:'#00e5ff',pa:'#0e0820',pb:'#180e32'}}
 ];
 const WPL=5,MWAVES=[4,4,5,5,6],NMIS=5,TOT=35,isBM=(L,m)=>m>=2,wavesOf=(L,m)=>L===0&&m===2?3:MWAVES[m],bossTier=()=>G.endless||G.mis===4?1:G.mis===3?.72:.5;
 const MNAME=L=>L===0?['Primi passi (tutorial)','Punti deboli (tutorial)','','','']:['Sulle sue tracce','Alle porte del covo','','',''];
@@ -342,7 +361,7 @@ const TT={
 const TK=Object.keys(TT);
 const HEROES={santa:{get n(){return heroName()},tx:'Il tuo personaggio: tira petardi dal covo. Ogni livello: +20% danno e tiro più rapido. La classe si sceglie in Personaggio.'},mamma:{n:'La Basista',tx:'La basista dell\'isola: si unisce alla banda a storia finita. Lancia baci che rallentano il bersaglio.'}};
 const CNEED=[2,4,7,10],CCOST=[200,400,800,1500],CMAX=5;
-const clv=k=>(P.clv&&P.clv[k])||1,cname=k=>HEROES[k]?HEROES[k].n:TT[k].name,heroOk=k=>k==='santa'||P.cleared>=7;
+const clv=k=>(P.clv&&P.clv[k])||1,cname=k=>HEROES[k]?HEROES[k].n:TT[k].name,heroOk=k=>k==='santa';
 /* scagnozzi: uno per boss, ognuno con un'arma che lo distrugge e una a cui resiste */
 const SCAG=[
   {n:'Picciotto',tx:'I ragazzi di Gigio, cresciuti tra i fornelli: al fuoco sono abituati, ma sulla schiuma gelata scivolano e si bloccano. Tirano mestoli alle torrette vicine.'},
@@ -431,7 +450,7 @@ function startLevel(L,m,endless,daily){
 function bestCells(){const o=[];for(let r=1;r<14;r++)for(let c=0;c<12;c++)if(canBuild(c,r)){let sc=0;for(let d=0;d<PLEN;d+=20){const q=pathPos(d);if(Math.hypot(q.x-(c*60+30),q.y-(r*60+30))<125)sc++}o.push([sc-r*.3,c,r])}return o.sort((a,b)=>b[0]-a[0])}
 const tCell=n=>()=>{const b=bestCells()[n||0];return b?{c:b[1],r:b[2]}:null},tTower=()=>G.towers[0]?{c:G.towers[0].c,r:G.towers[0].r}:null;
 const TUT=[[
-  {tx:'Benvenuto a Sexy Island! 🏍️ I cattivi sbarcano in alto e seguono il sentiero fino al cancello della fortezza, in basso. Il tuo compito: fermarli prima che entrino.',ok:1},
+  {tx:'Benvenuto in America! 🏍️ Gli scagnozzi escono dal portone in alto e seguono il sentiero fino alla serranda del covo, in basso. Il tuo compito: fermarli prima che entrino.',ok:1},
   {tx:'❤️ Queste sono le tue vite. Ogni nemico che entra nel cancello te ne ruba: se arrivano a zero, hai perso.',ok:1,hl:'#lives'},
   {tx:'💵 Questi sono i dollari, i soldi che usi in partita. Servono per comprare e potenziare le armi; ne guadagni una manciata per ogni nemico sconfitto.',ok:1,hl:'#gold'},
   {tx:'Tocca il 🔥 Borsone Petardi nella barra delle armi: è l\'arma base, economica, spara veloce a un nemico per volta.',hl:'#bar [data-k=pet]',cond:()=>build==='pet'||G.towers.length>0},
@@ -911,7 +930,7 @@ function drawBg(){
   for(const lx of[gx-62,gx+62]){const lg=c.createRadialGradient(lx,fy+24,2,lx,fy+40,46);lg.addColorStop(0,'#ffe9a8aa');lg.addColorStop(1,'#ffe9a800');c.fillStyle=lg;c.beginPath();c.moveTo(lx-6,fy+22);c.lineTo(lx+6,fy+22);c.lineTo(lx+30,fy+90);c.lineTo(lx-30,fy+90);c.fill();c.fillStyle='#2b2b31';rr(c,lx-7,fy+15,14,8,3);c.fill();circ(c,lx,fy+24,3.5,'#fff3c4')}
   // insegna al neon, tubo e grata
   rr(c,10,fy+34,150,44,9);c.fillStyle='#1a0626';c.fill();c.strokeStyle='#ff3b9d';c.lineWidth=3;c.stroke();
-  c.font="21px 'Lilita One',system-ui,sans-serif";c.textAlign='center';c.textBaseline='middle';c.shadowColor='#ff3b9d';c.shadowBlur=14;c.fillStyle='#ffd0ea';c.fillText('SEXY ISLAND',85,fy+57);c.shadowBlur=0;
+  c.font="27px 'Lilita One',system-ui,sans-serif";c.textAlign='center';c.textBaseline='middle';c.shadowColor='#ff3b9d';c.shadowBlur=14;c.fillStyle='#ffd0ea';c.fillText('IL COVO',85,fy+58);c.shadowBlur=0;
   c.fillStyle='#55565e';c.fillRect(170,fy+14,6,H-fy);c.fillStyle='#3b3c43';c.fillRect(168,fy+40,10,4);c.fillRect(168,fy+84,10,4);
   c.fillStyle='#24120e';rr(c,20,fy+88,46,22,3);c.fill();c.strokeStyle='#8d8d93';c.lineWidth=2;for(let x=26;x<66;x+=8){c.beginPath();c.moveTo(x,fy+88);c.lineTo(x,fy+110);c.stroke()}
   // pedana del personaggio
@@ -1028,14 +1047,14 @@ function showStory(pages,done,rec){
   go();
 }
 const INTRO=[
-  {k:'PROLOGO',title:'Ci devono dei soldi',art:art([{w:'santa',x:160}]),text:()=>'Sexy Island, una notte d\'estate. '+heroName()+' e la banda hanno un conto in sospeso con i sette boss della Famiglia: Gigio, Giacomino, Jacopino, Gianluca, Giulio, Leo e Lollo. Tanti soldi. E nessuno di loro risponde più al telefono.'},
+  {k:'PROLOGO',title:'Ci devono dei soldi',art:art([{w:'santa',x:160}]),text:()=>'New York, una notte d\'estate. '+heroName()+' e la banda hanno un conto in sospeso con i sette boss della Famiglia: Gigio, Giacomino, Jacopino, Gianluca, Giulio, Leo e Lollo. Tanti soldi. E nessuno di loro risponde più al telefono.'},
   {k:'PROLOGO',title:'Sette boss, sette covi',art:art([{w:'boss',i:0,x:50},{w:'boss',i:3,x:105},{w:'boss',i:6,x:215,flip:1},{w:'boss',i:4,x:270,flip:1}]),text:'Cosa è successo davvero quella notte? I ricordi torneranno un pezzo alla volta. Per ora basta sapere una cosa: la banda rivuole la sua parte, e se la va a prendere covo per covo. Come si comincia?',choices:[
     {label:'🛡️ Prima studio il piano',desc:'+60 💵 sulla prima mappa',fn:()=>{P.bank+=60;return 'Piano studiato: 60 dollari in più.'}},
     {label:'🔥 Subito all\'attacco!',desc:'Sgasata di rabbia: +8% danno a tutte le torrette',fn:()=>{P.dmgMul*=1.08;P.honor++;return 'Sgasata di rabbia: +8% danno!'}}]}
 ];
 const fb=(i,title,text)=>[{k:'📼 FLASHBACK · LA NOTTE DEL COLPO',title,art:art([{w:'santa',x:95},{w:'boss',i,x:225,flip:1}]),text,end:'Torna al presente ▶'}];
 const FLASH=[
-  fb(0,'L\'ingaggio','Una settimana prima. Gigio il Siciliano serve la pasta alla banda: «Picciotti, c\'è un lavoretto. I gioielli del caveau di Sexy Island. Noi sette mettiamo il piano, voi le mani. Si divide in parti uguali, parola di Gigio.» Nel sugo, però, c\'era qualcosa di strano.'),
+  fb(0,'L\'ingaggio','Una settimana prima. Gigio il Siciliano serve la pasta alla banda: «Picciotti, c\'è un lavoretto. I gioielli del caveau più sorvegliato d\'America. Noi sette mettiamo il piano, voi le mani. Si divide in parti uguali, parola di Gigio.» Nel sugo, però, c\'era qualcosa di strano.'),
   fb(1,'Il palo','Giacomino doveva fare il palo dal bancone del lido: un fischio se arrivava qualcuno. Invece ha offerto da bere alle guardie… e ha indicato loro la porta sul retro. «Era per tenerle occupate», giura ancora oggi.'),
   fb(2,'Il botto sbagliato','Jacopino doveva far saltare la cassaforte. La cassaforte si è aperta, sì. Ma la seconda carica ha fatto crollare il tunnel di fuga. Con la banda dentro.'),
   fb(3,'Il diversivo','Gianluca era il diversivo: sfilare al galà mentre la banda lavorava. Ha sfilato, certo. Con addosso metà dei gioielli, dritto fuori dalla porta principale, tra gli applausi.'),
@@ -1071,7 +1090,7 @@ function bossStory(i){
     {k,title:'La gara di ballo',art:art([{w:'santa',x:95},{w:'boss',i:6,x:225,flip:1}]),text:'Lollo il Breakdancer tenta un ultimo calcio in volo… e atterra nella jacuzzi. «Ok, ok! Avete vinto voi. Il malloppo è nella stanza dei botti!»'},
     {k:'EPILOGO',title:'Il malloppo',art:art([{w:'fire'},{w:'star',x:160,y:46},{w:'santa',x:160}]),text:()=>heroName()+' sfonda la porta: sette sacchi di gioielli, uno per boss. La banda si guarda in silenzio. Poi '+(cls()==='mec'?'il Mago':'Jessica')+': «Ci hai messo un po\'. E fatti una doccia.»'},
     {k:'EPILOGO',title:()=>'',art:art([{w:'fire'},{w:'boss',i:0,x:35,s:1.6,y:126},{w:'boss',i:1,x:80,s:1.6,y:126},{w:'santa',x:160},{w:'boss',i:5,x:250,s:1.6,y:126,flip:1},{w:'boss',i:6,x:292,s:1.6,y:126,flip:1}]),
-     text:()=>good()?'Avete trattato la Famiglia con onore: i boss pagano fino all\'ultimo gioiello, chiedono scusa e propongono un nuovo colpo. Stavolta soci alla pari. Si festeggia tutti insieme a Sexy Island!':'Spennati e umiliati, i sette boss scappano in gommone giurando vendetta. La banda si tiene tutto il malloppo. E stanotte si festeggia.',end:'Fine 🎆'}
+     text:()=>good()?'Avete trattato la Famiglia con onore: i boss pagano fino all\'ultimo gioiello, chiedono scusa e propongono un nuovo colpo. Stavolta soci alla pari. Si festeggia tutti insieme a New York!':'Spennati e umiliati, i sette boss scappano in gommone giurando vendetta. La banda si tiene tutto il malloppo. E stanotte si festeggia.',end:'Fine 🎆'}
   ].map(p=>({...p,title:typeof p.title==='function'?(good()?'Soci alla pari':'Tutto il malloppo'):p.title})),()=>{delete P.pend;saveP();showEnd(true,true)});
 }
 
@@ -1523,9 +1542,20 @@ function givePack(n,title,done){
       if(i===cs.length-1)setTimeout(()=>{$('packOk').style.display='inline-block'},450)},350+i*650))};
   $('packOk').onclick=()=>{$('ovPack').style.display='none';done()};
 }
+function openColl(){
+  $('ovColl').style.display='flex';const L=$('collL');L.innerHTML='';let tot=0,un=0;
+  for(const k of['santa',...TK]){const isH=!!HEROES[k],ok=isH?heroOk(k):isUnl(k),lv=clv(k),have=P.cards[k]||0;tot++;if(ok)un++;
+    const d=document.createElement('button');d.className='fig'+(ok?'':' lk');d.style.setProperty('--tc',isH?'#e0245e':TT[k].col);
+    const n=document.createElement('div');n.className='fn';n.textContent=ok?(isH?heroName():cname(k)):'???';
+    const l=document.createElement('div');l.className='fl';l.textContent=ok?'★'.repeat(lv)+'☆'.repeat(CMAX-lv):'🔒';
+    const c=document.createElement('div');c.className='fc';c.textContent=ok?(lv>=CMAX?'Livello massimo':'Liv. '+lv+' · '+have+'/'+CNEED[lv-1]+' carte'):(isH?'':unlTxt(k));
+    d.append(n,cardIcon(k,84),l,c);if(ok&&have>0){const x=document.createElement('div');x.className='fx';x.textContent='x'+have;d.append(x)}
+    d.onclick=()=>{initAudio();if(!ok){S.err();return}$('ovColl').style.display='none';openCards()};L.append(d)}
+  $('collC').textContent='🃏 '+un+'/'+tot+' figurine sbloccate · 🪙 '+(P.coins||0);
+}
 function openCards(){
   $('ovCards').style.display='flex';$('coinC').textContent='🪙 '+P.coins+' monete d\'oro';const L=$('cardL');L.innerHTML='';
-  for(const k of['santa','mamma',...TK]){const lv=clv(k),have=P.cards[k]||0,isH=!!HEROES[k],ok=isH?heroOk(k):isUnl(k),mx=lv>=CMAX,need=CNEED[lv-1],cost=CCOST[lv-1];
+  for(const k of['santa',...TK]){const lv=clv(k),have=P.cards[k]||0,isH=!!HEROES[k],ok=isH?heroOk(k):isUnl(k),mx=lv>=CMAX,need=CNEED[lv-1],cost=CCOST[lv-1];
     const d=document.createElement('div');d.className='card';d.style.opacity=ok?1:.55;d.style.borderColor=isH?'#ff6b8a':TT[k].col;
     const r=document.createElement('div');r.style.flex='1';const b=document.createElement('b');b.textContent=(isH?'🦸 ':'')+cname(k)+' · Liv. '+lv+(mx?' (MAX)':'');
     const a=document.createElement('div');a.className='st';a.textContent=isH?HEROES[k].tx:'Bonus attuale: +'+(lv-1)*10+'% danno, +'+(lv-1)*8+'% vita · '+TT[k].mode+' · '+TT[k].dt;r.append(b,a);
@@ -1550,12 +1580,12 @@ function dailyBonus(){
   const c=Math.min(250,50+(P.streak-1)*30);P.coins=(P.coins||0)+c;let ex='';if(P.streak%7===0){const k=pick(TK.filter(isUnl));P.cards[k]=(P.cards[k]||0)+2;ex=' + 2 carte '+TT[k].name}saveP();
   const el=$('daily');el.style.display='block';el.textContent='🎁 Bonus giornaliero: +'+c+' 🪙'+ex+' · giorno '+P.streak+' di fila'+(P.streak%7?' (al 7° giorno: carte in regalo)':'');
 }
-function shareGame(){const stars=Object.values(P.st||{}).reduce((a,b)=>a+b,0),txt='Su Sexy Island ho completato '+P.prog+'/'+TOT+' missioni con '+stars+' ⭐ riprendendomi il malloppo dai sette boss a colpi di botti. Riesci a battermi?',url=/^https?:/.test(location.href)?location.href:'';
+function shareGame(){const stars=Object.values(P.st||{}).reduce((a,b)=>a+b,0),txt='In Il Colpo: America ho completato '+P.prog+'/'+TOT+' missioni con '+stars+' ⭐ riprendendomi il malloppo dai sette boss a colpi di botti. Riesci a battermi?',url=/^https?:/.test(location.href)?location.href:'';
   const fb=()=>{try{navigator.clipboard.writeText(txt+(url?' '+url:'')).then(()=>info('📋 Testo copiato: incollalo dove vuoi!',3),()=>info(txt,6))}catch(e){info(txt,6)}};
-  try{if(navigator.share)navigator.share(url?{title:'Sexy Island',text:txt,url}:{title:'Sexy Island',text:txt}).catch(()=>{});else fb()}catch(e){fb()}}
+  try{if(navigator.share)navigator.share(url?{title:'Il Colpo: America',text:txt,url}:{title:'Il Colpo: America',text:txt}).catch(()=>{});else fb()}catch(e){fb()}}
 function openMenu(){
   dailyBonus();
-  {const up=['santa','mamma',...TK].filter(k=>clv(k)<CMAX&&(P.cards[k]||0)>=CNEED[clv(k)-1]&&P.coins>=CCOST[clv(k)-1]&&(HEROES[k]?heroOk(k):isUnl(k))).length;$('cardsSub').textContent=up?'⬆ '+up+(up===1?' potenziamento pronto!':' potenziamenti pronti!'):'Fai salire di livello eroi e armi'}
+  {const up=['santa',...TK].filter(k=>clv(k)<CMAX&&(P.cards[k]||0)>=CNEED[clv(k)-1]&&P.coins>=CCOST[clv(k)-1]&&(HEROES[k]?heroOk(k):isUnl(k))).length;$('cardsSub').textContent=up?up+(up===1?' potenziamento pronto!':' potenziamenti pronti!'):'Spendi qui le monete d\'oro';$('coinsM').textContent=(P.coins||0)+' 🪙';$('mapsSub').textContent=P.prog>=TOT?'Storia completata · rigioca le missioni':'Sei al capitolo '+(Math.floor(P.prog/NMIS)+1)+' · missione '+(P.prog%NMIS+1)+' di '+NMIS;{const ks=['santa',...TK];$('collSub').textContent=ks.filter(k=>HEROES[k]?heroOk(k):isUnl(k)).length+'/'+ks.length+' figurine'}}
   for(const id of['ovMap','ovProg','ovLook','ovGuide','ovEnd','ovCards'])$(id).style.display='none';$('ovStart').style.display='flex';$('ovStart').scrollTop=0;
   allArm=false;$('rAll').textContent='🗑️ Ricomincia tutto da capo';$('rMis').style.display=G&&(G.wave>0||G.towers.length)?'inline-block':'none';$('rMis').textContent='🔄 Ricomincia la missione '+(G.level+1)+'-'+(G.mis+1);
   const inGame=G&&G.wave>0&&!G.over;$('resume').style.display=inGame?'inline-block':'none';$('resume').textContent='▶ RIPRENDI · Cap. '+(G.level+1)+'-'+(G.mis+1)+', ondata '+G.wave+'/'+wl();
@@ -1586,8 +1616,8 @@ function openLook(){
 }
 $('menuB').onclick=()=>openMenu();$('resume').onclick=()=>{$('ovStart').style.display='none'};
 $('mMaps').onclick=()=>{if(!P.intro){$('play').click();return}openMaps()};$('mapBack').onclick=()=>openMenu();
-$('mCards').onclick=()=>openCards();$('mShare').onclick=shareGame;$('mProg').onclick=()=>openProg();$('mArmi').onclick=()=>openGuide('armi');$('mCatt').onclick=()=>openGuide('cattivi');$('mLook').onclick=()=>openLook();
-$('mHelp').onclick=()=>{const h=$('helpTx');h.style.display=h.style.display==='none'?'block':'none';h.textContent='1) Scegli un\'arma in basso e tocca la neve per piazzarla. 2) Premi ▶ Ondata. 3) Tocca una torretta per potenziarla, ripararla o venderla. 4) Ogni mappa ha 5 ondate: alla quinta arriva il boss, che può distruggerti le torrette. 5) Ogni nemico ha armi che lo distruggono e armi a cui resiste: guardale in Armi e Cattivi. 6) Il Gran Finale colpisce tutti i nemici. 7) Batti il boss per sbloccare la mappa successiva e proseguire la storia.'};
+$('mCards').onclick=()=>openCards();$('mColl').onclick=()=>openColl();$('mShare').onclick=shareGame;$('mProg').onclick=()=>openProg();$('mArmi').onclick=()=>openGuide('armi');$('mCatt').onclick=()=>openGuide('cattivi');$('mLook').onclick=()=>openLook();
+$('mHelp').onclick=()=>{const h=$('helpTx');h.style.display=h.style.display==='none'?'block':'none';h.textContent='La storia: i sette boss vi hanno incastrati dopo la rapina e si sono tenuti il malloppo. Non c\'è nessuno da salvare: ci sono solo soldi da riprendere, un boss alla volta. 1) Scegli un\'arma in basso e trascinala sul terreno libero. 2) Premi ▶ Ondata. 3) Tocca una torretta per potenziarla, ripararla o venderla. 4) Nelle ultime tre missioni di ogni capitolo, all\'ultima ondata arriva il boss, che può distruggerti le torrette. 5) Ogni nemico ha armi che lo distruggono e armi a cui resiste: guardale in Armi e Cattivi. 6) La mossa finale del tuo personaggio colpisce tutti i nemici. 7) Batti il boss tre volte per passare al capitolo successivo.'};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).style.display='none';openMenu()});
 $('gClose').onclick=()=>{$('ovGuide').style.display='none'};
 document.querySelectorAll('#ovGuide [data-tab]').forEach(b=>b.onclick=()=>openGuide(b.dataset.tab));
@@ -1662,7 +1692,7 @@ function start(d){
 }
 window.claude?.hot?.snapshot?.(()=>({P}));
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-window.__td={spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
+window.__td={openMenu,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 </script>
 </body>
