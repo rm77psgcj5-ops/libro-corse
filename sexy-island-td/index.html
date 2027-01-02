@@ -45,16 +45,16 @@ button{font:inherit;color:#fff;border:0;cursor:pointer}
 .tiles.icx{grid-template-columns:repeat(6,1fr);gap:12px 4px;align-items:end;margin:6px 0 8px}
 .tiles.icx .tile.icb{background:none;border:0;box-shadow:none;padding:0 0 2px;grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;min-height:64px;min-width:64px;width:100%;color:#fff;text-align:center;border-radius:0}
 .tiles.icx .tile.icb.xl,.tiles.icx .tile.icb.half{grid-column:span 3}
-.tiles.icx .tile.icb .ig{width:auto;height:100px;display:block;font-size:0}
-.tiles.icx .tile.icb.xl .ig{height:146px}
+.tiles.icx .tile.icb .ig{width:auto;height:84px;display:block;font-size:0}
+.tiles.icx .tile.icb.xl .ig{height:112px}
 .tiles.icx .tile.icb .ig>svg{height:100%;width:auto;display:block;overflow:visible;filter:none}
 .tiles.icx .tile.icb b{font-size:15px;line-height:1.15;white-space:nowrap;display:block}
 .tiles.icx .tile.icb.xl b{font-size:17px}
 .tiles.icx .tile.icb small{font-size:13px;white-space:nowrap;display:block}
 .tiles.icx .tile.icb em{position:absolute;top:-8px;right:-2px;white-space:nowrap;font:400 14px var(--LF);font-style:normal;background:#24093a;border:2px solid #ffd23b;border-radius:999px;padding:2px 9px;color:#ffd23b;-webkit-text-stroke:0;box-shadow:0 3px 0 #0006;z-index:2}
 .tiles.icx .tile.icb em svg{display:inline-block;width:1.15em!important;height:1.15em!important;vertical-align:-.22em;filter:none}
-@media(max-width:389px){.tiles.icx .tile.icb b{font-size:12.5px}.tiles.icx .tile.icb.xl b{font-size:13.5px}.tiles.icx .tile.icb small{font-size:11.5px;white-space:normal;line-height:1.15}.tiles.icx .tile.icb .ig{height:86px}.tiles.icx .tile.icb.xl .ig{height:124px}}
-@media(min-width:390px) and (min-height:820px){.tiles.icx{gap:22px 4px;margin-top:14px}.tiles.icx .tile.icb .ig{height:116px}.tiles.icx .tile.icb.xl .ig{height:156px}}
+@media(max-width:389px){.tiles.icx .tile.icb b{font-size:12.5px}.tiles.icx .tile.icb.xl b{font-size:13.5px}.tiles.icx .tile.icb small{font-size:11.5px;white-space:normal;line-height:1.15}.tiles.icx .tile.icb .ig{height:72px}.tiles.icx .tile.icb.xl .ig{height:96px}}
+@media(min-width:390px) and (min-height:820px){.tiles.icx{gap:20px 4px;margin-top:14px}.tiles.icx .tile.icb .ig{height:92px}.tiles.icx .tile.icb.xl .ig{height:122px}}
 .tiles.icx .tile.icb:active{transform:translateY(3px) scale(.97);box-shadow:none}
 .p3 .tile.icb b{color:#ffd23b;-webkit-text-stroke:0;text-shadow:none;background:#1d2b6e;border:2px dashed #ffc21f;outline:2.5px solid #24093a;border-radius:7px;padding:1px 7px 2px;margin-top:3px;box-shadow:0 3px 0 #24093a}.p3 .tile.icb.xl b{font-size:16px}.p3 .tile.icb small{margin-top:3px}
 /* stile toppa cucita: riquadri, pannello e barra allineati ai pulsanti di Banda e armi */
@@ -63,7 +63,7 @@ button{font:inherit;color:#fff;border:0;cursor:pointer}
 .tiles:not(.icx) .tile:active,.ch:active{transform:translateY(3px);box-shadow:0 0 0 3px var(--ink),0 3px 0 3px var(--ink)}
 .tiles:not(.icx) .tile b,.ch b{color:#ffd23b}
 #mDemo{background:repeating-linear-gradient(38deg,#ffffff12 0 1.2px,#0000 1.2px 2.6px),linear-gradient(#c93a63,#8a1238)!important}
-section.pg .pan{padding:16px 18px}
+section.pg .pan{padding:16px 18px}#progPan .row b{color:#ffd23b;font-weight:400}#progPan .row{min-height:32px}
 .rib{outline:2px dashed #ffffffb0;outline-offset:-6px}
 nav#nav{background:repeating-linear-gradient(38deg,#ffffff12 0 1.2px,#0000 1.2px 2.6px),linear-gradient(#2b3a86,#141a45);border-top:3px solid #e8a512;box-shadow:0 -3px 0 var(--ink)}
 nav#nav button.on{background:repeating-linear-gradient(38deg,#ffffff12 0 1.2px,#0000 1.2px 2.6px),linear-gradient(#3f55b8,#27358f);outline:2px dashed #ffd23b;outline-offset:-5px;box-shadow:none}
@@ -424,6 +424,8 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
             <div class="row"><span>Ondate automatiche</span><button class="tog" id="setAuto"></button></div>
             <div class="row"><span>Velocità di partenza</span><button class="tog" id="setSp"></button></div>
           </div>
+          <div class="rib">PROGRESSI</div>
+          <div class="pan" id="progPan"></div>
           <div class="rib">INFO</div>
           <div class="tiles">
             <button class="tile" id="mHelp"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="20" fill="#5ad1ff"/><path d="M17 19c0-9 14-9 14-1 0 5-7 5-7 11" fill="none" stroke="#fff" stroke-width="5"/><circle cx="24" cy="36" r="2.500" fill="#fff" stroke="#fff"/></svg></span><b>Come si gioca</b><small>Regole in breve</small></button>
@@ -3164,6 +3166,9 @@ function openShop(){
   if(!L.children.length){const e=document.createElement('p');e.textContent='Hai già tutto al massimo!';L.append(e)}
 }
 function chip(box,t){const d=document.createElement('span');d.className='chip';d.textContent=t;box.append(d)}
+function progPan(){const b=$('progPan');if(!b)return;b.innerHTML='';const row=(l,v,f)=>{const r=document.createElement('div');r.className='row';const a=document.createElement('span');a.textContent=l;const c=document.createElement(f?'button':'b');c.textContent=v;if(f){c.className='tog';c.onclick=f}r.append(a,c);b.append(r)};
+  row('📖 Capitoli',P.cleared+'/7');row('🎯 Missioni',P.prog+'/'+TOT);row('⭐ Stelle',Object.values(P.st||{}).reduce((a,b)=>a+b,0)+'/'+TOT*3);row('❤️ Vite a inizio missione',Math.max(12,P.lives));row('💰 Malloppo ripreso',lootPct()+'% ›',()=>openLoot());
+  if(P.dmgMul>1)row('💥 Danno','+'+Math.round((P.dmgMul-1)*100)+'%');if(P.rngMul>1)row('🎯 Gittata','+'+Math.round((P.rngMul-1)*100)+'%');if(P.hpMul>1)row('🛡️ Vita torrette','+'+Math.round((P.hpMul-1)*100)+'%');if(P.finMax<45)row('🎆 Mossa finale','ogni '+P.finMax+'s')}
 function bonusChips(box){
   chip(box,'🪙 '+(P.coins||0));chip(box,'📖 Capitoli '+P.cleared+'/7');chip(box,'🎯 Missioni '+P.prog+'/'+TOT);chip(box,'⭐ '+Object.values(P.st||{}).reduce((a,b)=>a+b,0)+'/'+TOT*3);chip(box,'❤️ Vite '+Math.max(12,P.lives));
   if(P.dmgMul>1)chip(box,'💥 Danno +'+Math.round((P.dmgMul-1)*100)+'%');if(P.rngMul>1)chip(box,'🎯 Gittata +'+Math.round((P.rngMul-1)*100)+'%');
@@ -3190,7 +3195,7 @@ function openMenu(){setTimeout(()=>mpGo(),0);setUi();bandRow();
   allArm=false;$('rAll').textContent='🗑️ Ricomincia tutto da capo';$('rMis').style.display=G&&(G.wave>0||G.towers.length)?'inline-block':'none';$('rMis').textContent='🔄 Ricomincia la missione '+(G.level+1)+'-'+(G.mis+1);
   const inGame=G&&G.wave>0&&!G.over;$('resume').style.display=inGame?'inline-block':'none';if(inGame)$('resume').innerHTML='RIPRENDI<small>Cap. '+(G.level+1)+'-'+(G.mis+1)+' · ondata '+G.wave+'/'+wl()+'</small>';$('coinsTop').textContent='🪙 '+(P.coins||0);
   $('play').innerHTML=P.cleared>=7?'RIGIOCA':P.intro?'CONTINUA<small>Capitolo '+(P.cleared+1)+' · Missione '+(P.prog%NMIS+1)+'</small>':'GIOCA';
-  const c=$('chips');c.innerHTML='';bonusChips(c);{const m=document.createElement('span');m.className='chip';m.textContent='💰 Malloppo '+lootPct()+'% ›';m.style.cursor='pointer';m.style.borderColor='#ffd23b';m.onclick=()=>openLoot();c.append(m)}
+  $('chips').innerHTML='';progPan();
 }
 function mapThumb(M){const c=document.createElement('canvas');c.width=288;c.height=384;c.style.cssText='width:42px;height:56px;border-radius:6px;flex:none';const x=c.getContext('2d');x.scale(3,3);x.fillStyle=M.th.g1;x.fillRect(0,0,96,128);x.fillStyle='#1fb7c9';x.fillRect(0,0,96,8);x.fillStyle='#c8203f';x.fillRect(0,112,96,16);
   x.strokeStyle=M.th.pa;x.lineWidth=6;x.lineJoin='round';x.beginPath();M.wp.forEach(([cc,r],k)=>x[k?'lineTo':'moveTo'](cc*8+4,r*8+4));x.stroke();return c}
