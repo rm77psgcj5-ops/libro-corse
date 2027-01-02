@@ -38,11 +38,11 @@ button{font:inherit;color:#fff;border:0;cursor:pointer}
 
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#0b1030}
 canvas#cv{display:block;touch-action:none;border-radius:6px}
-#bar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:5px;flex:1;min-width:0}
+#bar{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px 2px 4px 3px;flex:1;min-width:0}
 #dock{display:flex;background:linear-gradient(#4d0716,#2a030b);border-top:2px solid #ffd76a}
 #pwBox{display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:6px 7px 10px 3px;gap:6px}
-.tb{background:#fff1;border:2px solid #ffffff33;border-radius:10px;padding:3px 1px 4px;display:flex;flex-direction:column;align-items:center;font-size:9.5px;min-width:0;line-height:1.15;font-weight:600}
-.tb canvas{width:44px;height:44px}
+.tb{position:relative;background:#fff1;border:2px solid #ffffff33;border-radius:10px;padding:2px 0 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;min-width:0;line-height:1.2;font-weight:700;overflow:hidden}.tb .nm{white-space:nowrap;max-width:100%;overflow:hidden;letter-spacing:-.2px}.tb .el{position:absolute;left:2px;top:1px;font-size:11px}
+.tb canvas{width:100%;max-width:58px;height:auto;aspect-ratio:1}
 .tb .c{color:#ffd23b;font-weight:800;font-size:12px}
 .tb.sel{background:#ffd23b33;border-color:#ffd23b;box-shadow:0 0 10px #ffd23b88}
 .tb.no{opacity:.45}
@@ -91,9 +91,9 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .ov p,.card .tx{font-size:15px}.card .st,.card .mv{font-size:13.5px}.card{width:min(620px,96%)}.card canvas{width:110px;height:110px}.tiles{width:min(620px,96%)}.tile b{font-size:18px}.tile small{font-size:13px}
 #panel{font-size:15px;min-width:360px}#info{font-size:16px}
 }
-body.inmenu #dock{display:none}body.inmenu #hud .stat,body.inmenu #hud .hb:not(#music):not(#mute){display:none}body.inmenu #hud{padding:2px 6px;gap:4px;border-bottom-width:1px;min-height:0}body.inmenu #hud .hb{padding:2px 7px;font-size:12px;border-width:1px;opacity:.85}
+#zoomB,#music,#mute{display:none}body.inmenu #dock,body.inmenu #hud{display:none}body.inmenu #hud{padding:2px 6px;gap:4px;border-bottom-width:1px;min-height:0}body.inmenu #hud .hb{padding:2px 7px;font-size:12px;border-width:1px;opacity:.85}
 @media (min-width:900px) and (min-aspect-ratio:1/1){body.inmenu #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}body.inmenu #hud{grid-column:1;grid-row:1;border-left:none;padding:2px 8px}body.inmenu #stage{grid-column:1;grid-row:2}}
-@media (max-width:520px){#hud .hb{padding:5px 5px;font-size:12px;min-width:0;border-width:1.5px}#hud{gap:3px}}
+@media (max-width:520px){#hud .hb{padding:5px 8px;font-size:13px;min-width:0;border-width:1.5px}#hud{gap:4px;flex-wrap:nowrap;padding:4px 5px}#hud .stat{font-size:13px;padding:4px 7px}#hud .stat.lv{display:none}}
 #ovCards,#ovProg,#ovLook,#ovGuide,#ovPack{background:linear-gradient(#1d0d3d,#120726)}
 .gift{font-size:96px;background:none;border:none;display:flex;flex-direction:column;align-items:center;animation:wig .9s infinite;filter:drop-shadow(0 0 18px #ffd23b)}
 .gift small{font-size:14px;font-weight:700;color:#fff}
@@ -112,7 +112,7 @@ body.inmenu #dock{display:none}body.inmenu #hud .stat,body.inmenu #hud .hb:not(#
   <div id="hud">
     <span class="stat">🎁 <span id="lives">20</span></span>
     <span class="stat">✨ <span id="gold">0</span></span>
-    <span class="stat">🗺️ <span id="lvl">1</span></span>
+    <span class="stat lv">🗺️ <span id="lvl">1</span></span>
     <span class="stat">🌊 <span id="wave">0/5</span></span>
     <span class="sp"></span>
     <button class="hb" id="next">▶ Ondata</button>
@@ -425,7 +425,7 @@ const TUT=[[
   {tx:'L\'altro tasto tondo è la mossa finale del tuo personaggio: colpisce TUTTI i nemici sullo schermo, poi si ricarica. Cambia con la classe. Provala adesso!',hl:'#finale',cond:()=>G.finCd>0||G.wave>=2},
   {tx:'Il tasto tondo con la 🦨, accanto alle armi, è la Puzza: premilo e poi tocca il punto del sentiero pieno di nemici. Li stordisce e li ferisce.',hl:'#heroB',cond:()=>G.heroCd>0||(G.wave>=2&&!G.active)},
   {tx:'Le barre verdi sopra le torrette sono la loro vita. Boss e Krampus le attaccano: se una è danneggiata, toccala e premi 🔧 Ripara prima che venga distrutta.',ok:1},
-  {tx:'Con 🔍 (o con due dita) ingrandisci la mappa; quando è ingrandita la sposti trascinando con un dito.',ok:1,hl:'#zoomB'},
+  {tx:'Con due dita (o con la rotella del mouse) ingrandisci la mappa; quando è ingrandita la sposti trascinando con un dito.',ok:1},
   {tx:'A fine missione ricevi fino a 3 stelle (⭐ vittoria, ⭐ nessun regalo perso, ⭐ nessuna torretta persa), monete 🪙 e un pacchetto di carte: con le carte potenzi armi ed eroi per sempre, dal menu ☰ → Carte.',ok:1},
   {tx:'Finisci la missione! Subito dopo sblocchi lo ❄️ Spumante, l\'arma giusta contro il boss Gigio.',cond:()=>false}]];
 let tutShown=-2,tutEl=null;
@@ -1371,8 +1371,8 @@ function dragEnd(ev){if(!DR||ev.pointerId!==DR.id)return;const d=DR,q=d.on?dragC
 function buildBar(){
   const bar=$('bar');bar.innerHTML='';
   for(const k of TK){const b=document.createElement('button');b.className='tb';b.dataset.k=k;const lk=!isUnl(k);
-    const c=document.createElement('canvas');c.width=c.height=88;const x=c.getContext('2d');x.setTransform(1.5,0,0,1.5,44,50);drawTower(x,k,0,-Math.PI/2,0,0);
-    const n=document.createElement('span');n.textContent=EL[WEL[k]].i+' '+TT[k].name;const co=document.createElement('span');co.className='c';co.textContent=lk?'🔒 '+unlTxt(k).replace('Missione ','M').replace(' · ',' '):'✨'+TT[k].cost;if(lk){b.dataset.lk=1;b.style.filter='grayscale(1)'}
+    const c=document.createElement('canvas');c.width=c.height=88;const x=c.getContext('2d');x.setTransform(1.72,0,0,1.72,44,55);drawTower(x,k,0,-Math.PI/2,0,0);
+    const n=document.createElement('span');n.className='nm';n.textContent=innerWidth<900?{pet:'Petardi',raz:'Razzi',tes:'Tesla',spu:'Spumante',gir:'Girandola',mor:'Camino',off:'Officina'}[k]:TT[k].name;const eb=document.createElement('span');eb.className='el';eb.textContent=EL[WEL[k]].i;b.append(eb);const co=document.createElement('span');co.className='c';co.textContent=lk?'🔒 '+unlTxt(k).replace('Cap. ','').replace(' · Missione ','-'):'✨'+TT[k].cost;if(lk){b.dataset.lk=1;b.style.filter='grayscale(1)'}
     b.style.borderBottom='6px solid '+TT[k].col;b.append(c,n,co);b.style.touchAction='none';b.onpointerdown=ev=>{if(lk||!G||G.over||G.gold<TT[k].cost)return;DR={k,id:ev.pointerId,sx:ev.clientX,sy:ev.clientY,on:false,touch:ev.pointerType!=='mouse'};try{b.setPointerCapture(ev.pointerId)}catch(e){}};b.onpointermove=dragMove;b.onpointerup=dragEnd;b.onpointercancel=()=>{if(DR&&DR.on){build=null;hover=null;ui()}DR=null};
     b.onclick=()=>{if(skipClick){skipClick=false;return}initAudio();if(lk){S.err();info('🔒 '+TT[k].name+': si sblocca completando '+unlTxt(k),3);return}build=build===k?null:k;sel=null;hover=null;info(build?elTag(k)+' · '+TT[k].name+' · '+TT[k].mode+' · '+TT[k].dt+(vsList(k,1)?' · forte contro '+vsList(k,1):''):'',build?6:0);ui()};bar.append(b)}
 }
