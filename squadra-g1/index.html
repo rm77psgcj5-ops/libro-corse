@@ -110,12 +110,12 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"19:25",
+  aggiornato:"20:00",
   fase:2,
-  nota:"Squadra ridotta per consumare meno senza perdere qualità: chi non ha un compito vero è a riposo, in cassa integrazione, e rientra quando il suo caporeparto lo chiama. Al lavoro adesso: Spompilova con i tre grafici sulla tavola a fumetto, il supervisore sulle idee, De Rossi sul piano.",
+  nota:"Consegne di oggi: tavola a fumetto di Spompilova (due palette, in attesa della scelta del capo), idee del supervisore e piano di De Rossi. Chicco ha messo nel gioco la nuova pagina Banda e armi e il duello con orologio e schermo dell'avversario. Il resto della squadra è a riposo.",
   agenti:[
-    {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva e controlla",reparto:"guida",stato:"lavoro",
-     ora:"Aspetta le idee del supervisore per scrivere il piano: responsabili di reparto e compiti. Poi resta a chiamata: interviene solo quando c'è un pacco nuovo di lavoro da distribuire.",
+    {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva e controlla",reparto:"guida",stato:"finito",
+     ora:"Consegnato il piano: un responsabile per reparto e i primi cinque compiti. A chiamata: rientra quando c'è un pacco nuovo da distribuire.",
      rapporto:"Mappa del codice del critico, dei nemici e dei boss, più un comando su misura per ognuno degli otto.",consegna:"Otto comandi su misura."},
     {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
@@ -132,17 +132,17 @@ const SQUADRA={
     {id:"analista3",nome:"Fancazzista",ruolo:"jolly: dà una mano a chi serve",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"attesa",
      ora:"Fermo per ordine del capo: è il jolly, entra solo quando tutti gli altri sono già al lavoro e serve davvero un paio di mani in più.",
      rapporto:"8.520 partite sulla copia nuova. Vita dei boss per capitolo e sangue iniziale dei capitoli 4 e 6. Non rispettabile: il giocatore scarso nel finale resta al 5%.",consegna:"Taratura dei boss: applicata, da ritoccare dopo le famiglie."},
-    {id:"grafico1",nome:"Spompilova",ruolo:"responsabile di grafica e design (promossa)",reparto:"grafica",stato:"lavoro",
-     ora:"Promossa responsabile. Ha assunto tre grafici e guida il cambio di stile: tutto a vignette da fumetto, in tema rapina e gioielli, senza più cuciture, e con colori nuovi (due palette tra cui scegliere). Prepara un paio di esempi per il capo.",
+    {id:"grafico1",nome:"Spompilova",ruolo:"responsabile di grafica e design (promossa)",reparto:"grafica",stato:"finito",
+     ora:"Consegnata la tavola del nuovo stile: il gioco come un albo a fumetti di rapina, senza cuciture, in due palette (Notte del colpo e Albo d'epoca). Aspetta la scelta del capo.",
      rapporto:"Sette boss ridisegnati, provati in guida, storia, partita e Capitoli senza errori. Tre punti aperti: costano fino al doppio da disegnare, in campo restano più bassi degli eroi, nella lista della guida la testa è tagliata.",consegna:"Boss disegnati: in anteprima."},
-    {id:"grafico4",nome:"Grafico 4",ruolo:"nuovo assunto: menu a vignette",reparto:"grafica",stato:"lavoro",
-     ora:"Assunto da Spompilova. Ridisegna la schermata del menu come una pagina di fumetto di rapina.",
+    {id:"grafico4",nome:"Grafico 4",ruolo:"nuovo assunto: menu a vignette",reparto:"grafica",stato:"finito",
+     ora:"Consegnato l'esempio a fumetto per il menu. Ora a riposo finché il capo non sceglie la palette.",
      rapporto:"",consegna:""},
-    {id:"grafico5",nome:"Grafico 5",ruolo:"nuovo assunto: partita a fumetto",reparto:"grafica",stato:"lavoro",
-     ora:"Assunto da Spompilova. Prova lo stile fumetto dentro la partita: barra in alto, carte delle armi, scritte ed effetti.",
+    {id:"grafico5",nome:"Grafico 5",ruolo:"nuovo assunto: partita a fumetto",reparto:"grafica",stato:"finito",
+     ora:"Consegnato l'esempio a fumetto per la partita. Ora a riposo finché il capo non sceglie la palette.",
      rapporto:"",consegna:""},
-    {id:"grafico6",nome:"Grafico 6",ruolo:"nuovo assunto: storia e premi a fumetto",reparto:"grafica",stato:"lavoro",
-     ora:"Assunto da Spompilova. Prova lo stile fumetto su scena di storia, premio di fine missione e carta di un personaggio.",
+    {id:"grafico6",nome:"Grafico 6",ruolo:"nuovo assunto: storia e premi a fumetto",reparto:"grafica",stato:"finito",
+     ora:"Consegnato l'esempio a fumetto per storia, premio e carta RICERCATO. Ora a riposo finché il capo non sceglie la palette.",
      rapporto:"",consegna:""},
     {id:"grafico2",nome:"Spompinei",ruolo:"grafica: nemici e scagnozzi",reparto:"grafica",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
@@ -156,8 +156,8 @@ const SQUADRA={
     {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"attesa",
      ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
      rapporto:"Sette gesti da 0,7-0,85 secondi provati su copia a fotogrammi fermi, 56 esclamazioni, piano tecnico. Non visto in movimento né su telefono.",consegna:"Schede dei gesti e delle battute."},
-    {id:"supervisore",nome:"Il supervisore",ruolo:"controlla, tira le somme e cerca idee nuove",reparto:"guida",stato:"lavoro",
-     ora:"Sta chiudendo il primo elenco di idee (online in testa). Da qui in poi lavora a turni brevi: 5 minuti ogni 15, e solo mentre si lavora al progetto.",
+    {id:"supervisore",nome:"Il supervisore",ruolo:"controlla, tira le somme e cerca idee nuove",reparto:"guida",stato:"finito",
+     ora:"Consegnate 24 idee, 12 sull'online, con i buchi del duello trovati nel codice. Da adesso lavora a turni brevi: 5 minuti ogni 15.",
      rapporto:"1.636 partite per versione con gli stessi semi: 93% di vittorie prima e dopo, nessun errore. Tre scelte: resistenza in percentuale, critico a contatore, critico dopo la corazza. Resta fuori obiettivo la 6-5 (58%).",consegna:"Rapporto finale e 24 sostituzioni: applicate da Chicco."}
   ]
 };
