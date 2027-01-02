@@ -1867,20 +1867,23 @@ function spawn(t,boss,mn){
   if(t==='scag'&&mn==null)mn=G.level;const sg=t==='scag'?SCAG[mn]:null,b=sg?Object.assign({},ET.scag,sg.sp?{sp:sg.sp}:{},sg.armor?{armor:sg.armor}:{}):ET[t],m=hpMult(diff())*(boss==null&&G.mod&&G.mod.hp||1)*(1+.03*Math.min(G.level,5)),hp=b.hp*m*(boss!=null?(1+boss*.28)*bossTier()*(lastBoss()?FBHP:1):1);
   G.enemies.push({t,d:-rnd(0,8),hp,max:hp,sp:b.sp*rnd(.94,1.06)*(boss==null&&G.mod&&G.mod.sp||1),slow:0,r:b.r,armor:(b.armor||0)*(1+diff()*.05),x:0,y:-40,dx:0,ph:rnd(0,9),hit:0,fast:0,boss:boss,mn:mn,wt:0,mv:0,ab:6,at:1.5});if(boss!=null&&!mn)heroSay('boss');if(boss!=null)S.bossIn();
 }
-let HW=null;const CR={pet:[5,1.5],fio:[25,3],spa:[3,1.5],hot:[6,1.5],raz:[6,1.6],spu:[4,1.5],gom:[5,1.5],tes:[7,1.6],neo:[9,1.7],din:[7,1.7],gel:[5,1.5],est:[4,1.5],idr:[5,1.5],bal:[12,1.8],gir:[5,1.6],bbq:[5,1.6],fri:[6,1.7],mor:[8,2],bzk:[12,1.8],jbx:[6,1.6],gra:[6,1.6],slt:[16,2],cir:[8,2.1],tel:[12,1.9],ben:[7,1.8],pia:[10,2.4],lsr:[18,2.3]},CG={slt:2,bal:2,lsr:2},
-critC=k=>!CR[k]||BT(k)==='off'?0:CR[k][0]+(CG[k]||1)*(clv(k)-1),critM=k=>CR[k]?CR[k][1]:1.5,ECR={ping:[2,0],pupa:[0,15],zenz:[2,25],kramp:[3,30]},ecr=t=>ECR[t]||[0,0],BCR=[[2,10],[2,15],[3,20],[3,25],[4,60],[4,40],[5,50]],
-BPEC=['Dopo ogni sua mossa resta scoperto 2,5 secondi: i critici entrano facili e pieni','Le armi elettriche lo colpiscono di critico più spesso','Finché c\'è il suo fumo non subisce critici','Ogni critico lo lascia segnato per un attimo','Corazzato contro i critici, ma sotto metà vita la difesa crolla','Ogni critico gli toglie un po\' di difesa; se si cura la recupera','Il più resistente: bagnalo o rallentalo per aprirlo ai critici'];
-function bcr(e,src){const b=e.boss,R=(BCR[b]||[5,40]).slice(),el=WEL[src];
- if(b===0&&e.opn>0){R[0]=-5;R[1]=0}
- if(b===1&&el==='elec')R[0]-=5;
- if(b===2&&e.smk>0)R[0]=99;
- if(b===4&&e.hp<e.max*.5)R[1]=20;
- if(b===5)R[1]=Math.max(0,R[1]-5*(e.dn||0));
- if(b===6&&(e.wet>0||e.slow>0))R[0]=2;
- return R}
+let HW=null;const CR={pet:[5,1.5],fio:[25,3],spa:[3,1.5],hot:[6,1.5],raz:[6,1.6],spu:[4,1.5],gom:[5,1.5],tes:[7,1.6],neo:[9,1.7],din:[7,1.7],gel:[5,1.5],est:[4,1.5],idr:[5,1.5],bal:[12,1.8],gir:[5,1.6],bbq:[5,1.6],fri:[6,1.7],mor:[8,2],bzk:[12,1.8],jbx:[6,1.6],gra:[6,1.6],slt:[16,2],cir:[8,2.1],tel:[12,1.9],ben:[7,1.8],pia:[10,2.4],lsr:[22,2.5]},CG={slt:2,bal:2,lsr:2,fio:0},
+critC=(k,l)=>{const c=CR[k];return c?Math.min(40,c[0]+(CG[k]==null?1:CG[k])*((l||clv(k))-1)):0},critM=k=>CR[k]?Math.min(3,CR[k][1]):1,ECR={ping:[10,0],pupa:[0,10],zenz:[5,15],kramp:[10,15]},ecr=t=>ECR[t]||[0,0],BCR=[[15,15],[20,20],[25,25],[30,30],[35,50],[40,40],[50,60]],
+BPEC=['Mani in pasta: per 2,5 secondi dopo ogni sua mossa è scoperto e non para né attutisce i critici.','Fradicio: i critici delle armi elettriche ignorano la sua resistenza e la sua difesa.','Nuvola di fumo: finché dura la Fumata gigante para tutti i critici.','Piega rovinata: un critico lo manda in crisi: +30% di danni subiti per 1,5 secondi (al massimo una volta ogni 6).','Porta blindata: sotto metà vita la porta cede e la difesa dal danno critico scende al 20%.','Ammaccature: ogni critico gli toglie 4 punti di difesa dal danno critico; la Cassetta degli attrezzi la ripara tutta.','Schiva a tempo: il più duro di tutti, e in rabbia para il 60% dei critici. Se è bagnato, rallentato o congelato scivola: resistenza dimezzata.'];
+function bcr(e,src){const b=e.boss,R=(BCR[b]||[30,30]).slice();
+  if(b===0){if(e.opn>0)R[0]=R[1]=0}
+  else if(b===1){if(WEL[src]==='elec')R[0]=R[1]=0}
+  else if(b===2){if(e.smk>0)R[0]=100}
+  else if(b===4){if(e.hp<e.max*.5)R[1]=20}
+  else if(b===5)R[1]=Math.max(0,R[1]-4*(e.dn||0));
+  else if(b===6){if(e.rage)R[0]=60;if(e.wet>0||e.slow>0||e.frz>0)R[0]/=2}
+  return R}
 function hurt(e,dmg,pierce,src){
-  if(e.hp<=0)return;
-  if(src){const wk=HW&&BT(HW)===src?HW:src,R=e.boss!=null?bcr(e,src):ecr(e.t),ch=Math.max(0,critC(wk)-R[0])/100;if(ch>0&&Math.random()<ch){dmg*=1+(critM(wk)-1)*(1-R[1]/100);e.crF=1;if(e.boss===3)e.mk=Math.max(e.mk||0,1.5);if(e.boss===5)e.dn=(e.dn||0)+1}}
+  if(e.hp<=0)return;let cm=1;
+  if(src){const wk=HW&&BT(HW)===src?HW:src,c=critC(wk);
+    if(c>0){const q=G.cq||(G.cq={});if(q[wk]==null)q[wk]=Math.random();
+      if((q[wk]+=c/100)>=1){q[wk]-=1;const R=e.boss!=null?bcr(e,src):ecr(e.t);
+        if(!(R[0]>0&&Math.random()*100<R[0])){cm=1+(critM(wk)-1)*(1-R[1]/100);if(e.boss===3&&!(e.pcd>0)){e.mk=Math.max(e.mk||0,1.5);e.pcd=6}else if(e.boss===5)e.dn=(e.dn||0)+1}}}}
   const vm=src&&vsOf(e)&&vsOf(e)[src]||1;dmg*=vm;if(e.mk>0)dmg*=1.3;
   {const el=src&&WEL[src];let cb=null;
     if(el==='elec'&&e.wet>0){dmg*=1.5;cb='cc'}
@@ -1889,8 +1892,9 @@ function hurt(e,dmg,pierce,src){
     if(el==='ice'){e.wet=3.5;e.burn=0}else if(el==='fire'){e.burn=2.5;if(e.wet>0)e.wet=Math.max(0,e.wet-1)}
     if(cb&&!(e.ct>0)){e.ct=1.2;combo(e,cb,rnd(-8,8),rnd(-.16,.16))}}
   if(vm!==1){e.vk=vm>1?1:-1;e.vt=1.6;if(!(e.wt>0)){e.wt=1;rnd(0,1);rnd(0,1)}}
-  if(src){const dd=G.dm||(G.dm={});dd[src]=(dd[src]||0)+Math.min(e.hp,Math.max(1,dmg-(pierce?0:e.armor)))}
-  e.hp-=Math.max(1,dmg-(pierce?0:e.armor));e.hit=.12;if(e.crF){e.crF=0;if(!(e.crT>0)){e.crT=.5;fcrit(e,Math.round(Math.max(1,dmg-(pierce?0:e.armor))),rnd(-6,6))}}
+  const fin=Math.max(1,dmg-(pierce?0:e.armor))*cm;
+  if(src){const dd=G.dm||(G.dm={});dd[src]=(dd[src]||0)+Math.min(e.hp,fin)}
+  e.hp-=fin;e.hit=.12;if(cm>1&&!(e.crT>0)){e.crT=.5;fcrit(e,Math.round(fin),rnd(-6,6))}
   if(e.hp<=0){
     const b=ET[e.t],g=Math.round(b.rw*(G.mod&&G.mod.rw||1));G.gold+=g;G.kills=(G.kills||0)+1;
     const big=e.t==='kramp'||e.t==='gnomo';burst(e.x,e.y,null,big?40:10,140);if(e.t==='gnomo')info(BOSSES[e.boss].n+' è stato sconfitto! 🎆',2.5);if(big){ftext(e.x,e.y-e.r-30,'+'+g);firework(e.x,e.y,true);S.bigBoom();S.coin();G.shake=.4}
@@ -1966,7 +1970,7 @@ function update(dt){
   for(const e of G.enemies){
     if(e.hp<=0)continue;
     if(e.slow>0)e.slow-=dt;if(e.hit>0)e.hit-=dt;if(e.wt>0)e.wt-=dt;if(e.vt>0)e.vt-=dt;if(e.wet>0)e.wet-=dt;if(e.ct>0)e.ct-=dt;if(e.burn>0)e.burn-=dt;
-    if(e.fast>0)e.fast-=dt;if(e.kb>0)e.kb-=dt;if(e.crT>0)e.crT-=dt;if(e.smk>0)e.smk-=dt;if(e.opn>0)e.opn-=dt;
+    if(e.fast>0)e.fast-=dt;if(e.kb>0)e.kb-=dt;if(e.crT>0)e.crT-=dt;if(e.smk>0)e.smk-=dt;if(e.opn>0)e.opn-=dt;if(e.pcd>0)e.pcd-=dt;
     if(e.t==='scag'&&e.d>40){e.at=(e.at==null?1.5+Math.random()*2:e.at)-dt;if(e.at<=0){e.at=3;let tw=null,td=95;for(const t of G.towers){const q=Math.hypot(t.x-e.x,t.y-e.y);if(q<td&&!t.dead){td=q;tw=t}}
       if(tw){const dm=4+G.level*1.6;G.shots.push({k:'e',sx:e.x,sy:e.y-8,x:e.x,y:e.y,tx:tw.x,ty:tw.y,t:0,dur:.35,col:'#ffb08a',fn:()=>{if(!tw.dead)hurtTower(tw,dm)}})}}}
     if((e.t==='gnomo'||e.t==='kramp')&&e.d>40){e.at-=dt;if(e.at<=0){e.at=e.t==='gnomo'?BAT:1.6;const bo=e.t==='gnomo',rg=bo?190:78;let tw=null,td=rg;for(const t of G.towers){const q=Math.hypot(t.x-e.x,t.y-e.y);if(q<td&&!t.dead){td=q;tw=t}}
@@ -2002,7 +2006,7 @@ function update(dt){
     if(t.cd>0)continue;
     t.cd=s.rate;t.fl=.1;
     const mx=t.x+Math.cos(t.ang)*22,my=t.y-8+Math.sin(t.ang)*22;
-    if(BT(t.type)==='pet'){{const cr=ty==='fio'&&Math.random()<.25;G.shots.push({wk:t.type,k:'pet',x:mx,y:my,tg:best,sp:520,dmg:s.dmg*(cr?3:1),cr,src:'pet',pc:ab(t.type,1)||ty==='spa',mk:ty==='hot'})}if(ab(t.type,0))G.shots.push({wk:t.type,k:'pet',x:mx-Math.cos(t.ang)*14,y:my-Math.sin(t.ang)*14,tg:best,sp:520,dmg:s.dmg,src:'pet',pc:ab(t.type,1)});S.pet()}
+    if(BT(t.type)==='pet'){{G.shots.push({wk:t.type,k:'pet',x:mx,y:my,tg:best,sp:520,dmg:s.dmg,src:'pet',pc:ab(t.type,1)||ty==='spa',mk:ty==='hot'})}if(ab(t.type,0))G.shots.push({wk:t.type,k:'pet',x:mx-Math.cos(t.ang)*14,y:my-Math.sin(t.ang)*14,tg:best,sp:520,dmg:s.dmg,src:'pet',pc:ab(t.type,1)});S.pet()}
     else if(BT(t.type)==='raz'){G.shots.push({wk:t.type,k:'raz',x:mx,y:my,tg:best,tx:best.x,ty:best.y,sp:300,dmg:s.dmg,spl:s.splash,col:pick(FW)});S.rocket()}
     else if(BT(t.type)==='spu'){G.shots.push({wk:t.type,k:'spu',x:mx,y:my,tg:best,tx:best.x,ty:best.y,sp:380,dmg:s.dmg,spl:s.splash});S.cork()}
     else if(BT(t.type)==='mor'){const lead=pathPos(best.d+best.sp*.55);G.shots.push({wk:t.type,k:'mor',sx:t.x,sy:t.y-8,x:t.x,y:t.y,tx:lead.x,ty:lead.y,t:0,dur:.7,dmg:s.dmg,spl:s.splash});if(ty==='cir'){const l2=pathPos(Math.max(0,best.d-55));G.shots.push({wk:ty,k:'mor',sx:t.x,sy:t.y-8,x:t.x,y:t.y,tx:l2.x,ty:l2.y,t:-.25,dur:.7,dmg:s.dmg,spl:s.splash})}S.mortar()}
@@ -2038,8 +2042,8 @@ function update(dt){
     p.ang=Math.atan2(ey,ex);
     if(dist<=st+6){
       p.dead=true;if(p.wk&&WX[p.wk]||p.hs)elHit(p);
-      if(p.k==='pet'){const g=p.tg;let dm=p.dmg;if(p.wk==='bal'&&g.hp>g.max*.8)dm*=1.6;if(p.wk==='lsr'&&(g.boss!=null||g.t==='kramp'))dm*=2;if(p.cr)fcrit(g,0,0);if(p.mk)g.mk=3;hurt(g,dm,!!p.pc,p.src);if(p.sl)g.slow=Math.max(g.slow,p.sl);if(p.wk==='gom'&&g.hp>0){g.glue=Math.max(g.glue||0,p.sl);if(!g.shr){g.shr=1;g.armor*=.5}}if(p.wk==='est'&&g.hp>0&&g.boss==null&&g.d>14&&!(g.kb>0)){g.d-=9;g.kb=.9}burst(p.tg.x,p.tg.y,'#ffd23b',4,90)}
-      else if(p.k==='raz'){splash(p.tx,p.ty,p.spl,p.dmg,false,'raz');if(p.wk==='bzk'&&p.tg&&p.tg.hp>0)hurt(p.tg,p.dmg,false,'raz');if(p.wk==='din'){const X=p.tx,Y=p.ty,R=p.spl,D=p.dmg*.6;G.shots.push({k:'e',sx:X,sy:Y,tx:X+rnd(-14,14),ty:Y+rnd(-14,14),x:X,y:Y,t:0,dur:.45,col:'#e23b3b',fn:()=>{splash(X,Y,R,D,false,'raz');firework(X,Y,false);S.boom()}})}if(ab(p.wk||'raz',1))splash(p.tx,p.ty,p.spl*1.35,p.dmg*.5,false,'raz');firework(p.tx,p.ty,false);S.boom()}
+      if(p.k==='pet'){const g=p.tg;let dm=p.dmg;if(p.wk==='bal'&&g.hp>g.max*.8)dm*=1.6;if(p.wk==='lsr'&&(g.boss!=null||g.t==='kramp'))dm*=2;if(p.mk)g.mk=3;hurt(g,dm,!!p.pc,p.src);if(p.sl)g.slow=Math.max(g.slow,p.sl);if(p.wk==='gom'&&g.hp>0){g.glue=Math.max(g.glue||0,p.sl);if(!g.shr){g.shr=1;g.armor*=.5}}if(p.wk==='est'&&g.hp>0&&g.boss==null&&g.d>14&&!(g.kb>0)){g.d-=9;g.kb=.9}burst(p.tg.x,p.tg.y,'#ffd23b',4,90)}
+      else if(p.k==='raz'){splash(p.tx,p.ty,p.spl,p.dmg,false,'raz');if(p.wk==='bzk'&&p.tg&&p.tg.hp>0)hurt(p.tg,p.dmg,false,'raz');if(p.wk==='din'){const X=p.tx,Y=p.ty,R=p.spl,D=p.dmg*.6;G.shots.push({k:'e',sx:X,sy:Y,tx:X+rnd(-14,14),ty:Y+rnd(-14,14),x:X,y:Y,t:0,dur:.45,col:'#e23b3b',fn:()=>{HW='din';splash(X,Y,R,D,false,'raz');HW=null;firework(X,Y,false);S.boom()}})}if(ab(p.wk||'raz',1))splash(p.tx,p.ty,p.spl*1.35,p.dmg*.5,false,'raz');firework(p.tx,p.ty,false);S.boom()}
       else{splash(p.tx,p.ty,p.spl,p.dmg,ab(p.wk||'spu',0)?4.4:2.2,'spu');if(p.wk==='gel'||p.wk==='gra')for(const e of G.enemies){if(e.hp>0&&e.d>0&&Math.hypot(e.x-p.tx,e.y-p.ty)<=p.spl+e.r){if(p.wk==='gel')e.glue=Math.max(e.glue||0,2.6);else e.frz=Math.max(e.frz||0,e.boss==null?.7:.25)}}for(let i=0;i<14;i++){const a=rnd(0,TAU),s=rnd(20,p.spl*1.6);part(p.tx,p.ty,Math.cos(a)*s,Math.sin(a)*s,rnd(.4,.8),pick(['#fff','#fff3c4','#d7fbe8']),rnd(4,8))}S.fizz()}
     }else{
       p.x+=ex/dist*st;p.y+=ey/dist*st;
@@ -2597,7 +2601,7 @@ const WINFO={
   slt:{sp:'Colpo pesante che ignora le corazze',tx:'Una slot machine portata via da Las Vegas. Tira la leva e spara un gettone d\'oro a lunghissima distanza: un colpo solo, lento, ma passa attraverso qualsiasi corazza. È l\'arma contro blindati e boss.'},
   off:{sp:'Non attacca: ripara ogni secondo la torretta più danneggiata nel raggio',tx:'Il garage dei meccanici della banda. Non spara: aggiusta da sola le torrette vicine, partendo da quella messa peggio, così non devi più toccare Ripara. Mettila al centro delle tue difese; non ripara sé stessa.'}
 };
-const WTR={fio:'Colpo critico: 1 tiro su 4 fa danno triplo',spa:'I chiodi bucano ogni corazza',hot:'La senape marchia: il bersaglio subisce +30% da tutti',din:'Doppio botto: seconda esplosione dopo mezzo secondo',bzk:'Centro pieno: danno doppio al bersaglio colpito',neo:'Abbaglia: il primo colpito resta fermo un attimo',jbx:'Il ritmo non cala: stesso danno a ogni salto',tel:'Chiama sempre il nemico con più vita',gel:'Appiccica: i colpiti vanno al 30% di velocità',gra:'Congela sul posto tutti quelli nell\'area',bbq:'Affumica: chi esce dal fumo continua a bruciare 3 secondi',fri:'Olio bollente: danno doppio ai nemici rallentati',ben:'Le fiamme ignorano le corazze',cir:'Spara due palle: una avanti e una dietro',pia:'Stordisce tutti quelli sotto il pianoforte',est:'Il getto respinge indietro i nemici',gom:'Incolla e dimezza la corazza del bersaglio',bal:'Colpo d\'apertura: +60% ai nemici quasi intatti',lsr:'Taglia i grossi: danno doppio ai boss',amb:'Ripara tre torrette insieme',caf:'Carica: le torrette vicine sparano il 35% più veloci'};
+const WTR={fio:'Biglia fortunata: il suo critico esce 1 tiro su 4 e fa danno triplo',spa:'I chiodi bucano ogni corazza',hot:'La senape marchia: il bersaglio subisce +30% da tutti',din:'Doppio botto: seconda esplosione dopo mezzo secondo',bzk:'Centro pieno: danno doppio al bersaglio colpito',neo:'Abbaglia: il primo colpito resta fermo un attimo',jbx:'Il ritmo non cala: stesso danno a ogni salto',tel:'Chiama sempre il nemico con più vita',gel:'Appiccica: i colpiti vanno al 30% di velocità',gra:'Congela sul posto tutti quelli nell\'area',bbq:'Affumica: chi esce dal fumo continua a bruciare 3 secondi',fri:'Olio bollente: danno doppio ai nemici rallentati',ben:'Le fiamme ignorano le corazze',cir:'Spara due palle: una avanti e una dietro',pia:'Stordisce tutti quelli sotto il pianoforte',est:'Il getto respinge indietro i nemici',gom:'Incolla e dimezza la corazza del bersaglio',bal:'Colpo d\'apertura: +60% ai nemici quasi intatti',lsr:'Taglia i grossi: danno doppio ai boss',amb:'Ripara tre torrette insieme',caf:'Carica: le torrette vicine sparano il 35% più veloci'};
 for(const k in WX){WX[k].sp=WTR[k]||WX[k].sp;WINFO[k]={sp:WX[k].sp,tx:WX[k].tx}}
 const EINFO={
   elfo:{sp:'Nessuna abilità: arrivano in massa',tx:'Il gradino più basso della Famiglia: ragazzi con la coppola mandati avanti a fare numero. Deboli, ma sono sempre tantissimi.'},
@@ -2623,7 +2627,7 @@ function openGuide(tab,keep){
     for(const e in EL){const q=mk('div','gele');q.style.setProperty('--ec',EL[e].c);const hd=mk('div','geln');hd.append(mk('i','',EL[e].i),mk('b','',EL[e].n));q.append(hd,mk('p','',EL[e].tx));const w=mk('div','gelw');Object.keys(WEL).filter(k=>WEL[k]===e).forEach(k=>w.append(mk('span','',TT[k].name)));q.append(w);g.append(q)}
     d.append(g,mk('h3','gelh','Le combinazioni'));
     for(const [e1,e2,n,tx] of[['ice','elec','Corto circuito','Un nemico bagnato prende il 50% di danno in più dall\'elettricità.'],['ice','boom','In frantumi','Un nemico bagnato prende il 35% in più dalle esplosioni, poi si asciuga.'],['fire','boom','Deflagrazione','Un nemico che brucia prende il 25% in più dalle esplosioni.']]){const q=mk('div','gelc');const ic=mk('div','gelx');const i1=mk('i','',EL[e1].i),i2=mk('i','',EL[e2].i);i1.style.background=EL[e1].c;i2.style.background=EL[e2].c;ic.append(i1,mk('u','','+'),i2);const t=mk('div','');t.append(mk('b','',n),mk('p','',tx));q.append(ic,t);d.append(q)}
-    d.append(mk('h3','gelh','Il colpo critico'));{const q=mk('div','gelc');const ic=mk('div','gelx');const i1=mk('i','','💥');i1.style.background='#ff4f6e';ic.append(i1);const t=mk('div','');t.append(mk('b','','Critico!'),mk('p','','Ogni colpo ha una probabilità di essere critico e fare più danno. Ogni arma ha la sua probabilità e il suo danno critico: Fionda, Laser del Caveau e Slot Machine sono le specialiste. Salgono con il livello della carta. I boss si difendono, ognuno a modo suo: leggi la loro scheda.'));q.append(ic,t);d.append(q)}d.append(mk('div','gela','Occhio: il fuoco asciuga i nemici bagnati e il ghiaccio spegne quelli che bruciano.'),mk('div','gelb','Ogni boss è debole a un elemento (danno x'+BW+') e resiste a un altro (danno x'+BR+'). Lo trovi nella scheda Boss e nell\'avviso quando arriva.'));L.append(d)}
+    d.append(mk('h3','gelh','Il colpo critico'));{const q=mk('div','gelc');const ic=mk('div','gelx');const i1=mk('i','','💥');i1.style.background='#ff4f6e';ic.append(i1);const t=mk('div','');t.append(mk('b','','Critico!'),mk('p','','Ogni arma ha la sua probabilità di critico e il suo danno critico, scritti nella scheda: Fionda, Balestra, Slot Machine e Laser del Caveau lo fanno spesso, i colpi lenti e pesanti di rado ma fortissimo; le cure mai. Non va a fortuna: un\'arma al 10% fa un critico ogni 10 colpi. I nemici ne parano una parte (Resistenza) e attutiscono il danno in più (Difesa): i boss sempre di più, e ognuno ha una peculiarità scritta nella sua scheda.'));q.append(ic,t);d.append(q)}d.append(mk('div','gela','Occhio: il fuoco asciuga i nemici bagnati e il ghiaccio spegne quelli che bruciano.'),mk('div','gelb','Ogni boss è debole a un elemento (danno x'+BW+') e resiste a un altro (danno x'+BR+'). Lo trovi nella scheda Boss e nell\'avviso quando arriva.'));L.append(d)}
   if(tab==='armi')for(const k of TK){const b=TT[k],I=WINFO[k],f={type:k,lvl:1},f3={type:k,lvl:3},s1=stat(f),s3=stat(f3);
     GI.push(gI(x=>{x.translate(42,50);x.scale(1.45,1.45);drawTower(x,k,3,-Math.PI/2,0,0)},b.name+' · 💵'+b.cost,
       (BT(k)==='off'?'Cura ':'Danno ')+Math.round(s1.dmg)+' → '+Math.round(s3.dmg)+' · Gittata '+Math.round(s1.range)+' → '+Math.round(s3.range)+' · '+(1/s1.rate).toFixed(1)+' → '+(1/s3.rate).toFixed(1)+' colpi/s · Vita '+towerMax(f)+' → '+towerMax(f3)+' (liv. 1 → 3)'+(critC(k)?' · Colpo critico '+critC(k)+'% · Danno critico x'+critM(k).toFixed(1):''),I.tx,[(isUnl(k)?'✅ Sbloccata':'🔒 Si sblocca completando '+unlTxt(k)),'Abilità (con le carte): liv. 3 '+ABIL[k][0][0]+' — '+ABIL[k][0][1]+' · liv. 5 '+ABIL[k][1][0]+' — '+ABIL[k][1][1],'Elemento: '+elTag(k)+' — '+EL[WEL[k]].tx,'Tiro: '+b.mode+' · '+b.dt,I.sp,'Forte contro: '+(vsList(BT(k),1)||'—'),'Debole contro: '+(vsList(BT(k),0)||'—'),'Potenziamenti: liv. 2 💵'+Math.round(b.cost*.75)+', liv. 3 💵'+Math.round(b.cost*1.5)+'. Ogni livello la ripara del tutto.']))}
@@ -3454,7 +3458,7 @@ $('netTy').onclick=()=>{const c=NET.inc;if(!c)return;initAudio();netP({ac:c.id,r
 $('netTn').onclick=()=>{const c=NET.inc;if(!c)return;NET.dec[c.id]=1;netP({rf:c.id});netTick()};
 setInterval(()=>{if(!NET.room)return;const D=NET.duel,st=D&&!D.done?'duel':$('ovStart').style.display!=='none'?'menu':'play',o={st};if(D&&!D.done&&G)o.d={id:D.id,w:G.wave|0,l:G.lives|0,atk:D.sent|0,over:0};const j=JSON.stringify(o);if(j!==NET.last){NET.last=j;netP(o)}if(D&&!D.done){if($('ovStart').style.display!=='none')duelEnd(false);else netTick()}},500);
 netInit();
-window.__td={MAXT,cntT,NET,netTick,openMenu,bossStory,rollCard,openGuide,openDeck,openLoot,deck,WX,BT,openShop,givePack,openSkin,SKN,drawMember,TT,TK,P,openColl,openLook,CORD,finale,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
+window.__td={hurt,setHW:v=>{HW=v},critC,critM,MAXT,cntT,NET,netTick,openMenu,bossStory,rollCard,openGuide,openDeck,openLoot,deck,WX,BT,openShop,givePack,openSkin,SKN,drawMember,TT,TK,P,openColl,openLook,CORD,finale,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 </script>
 </body>

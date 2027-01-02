@@ -110,25 +110,25 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"15:20",
+  aggiornato:"15:40",
   fase:2,
   nota:"Giro di oggi: le grafiche ridisegnano tutti i personaggi nello stile disegnato (boss, scagnozzi, e tre proposte di stile da far scegliere al capo). Il Fancazzista ricontrolla la difficoltà con Franchino e Marietto. Scritte sfoltite e ricerca sulle animazioni sono consegnate. Le modifiche al gioco vero le applica Chicco dopo averle ricontrollate.",
   agenti:[
     {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva e controlla",reparto:"guida",stato:"lavoro",
      ora:"Ha consegnato i comandi e adesso gira tra le scrivanie: chiede a ognuno come va e ascolta la risposta.",
      rapporto:"Mappa del codice del critico, dei nemici e dei boss, più un comando su misura per ognuno degli otto.",consegna:"Otto comandi su misura."},
-    {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"lavoro",
-     ora:"Conta migliaia di colpi per verificare che probabilità e danno critico siano quelli della formula, contro ogni tipo di nemico.",
-     rapporto:"",consegna:""},
-    {id:"collaudatore2",nome:"Collaudatore 2",ruolo:"critico e difficoltà",reparto:"collaudo",stato:"lavoro",
-     ora:"Gioca le stesse partite con e senza critico nei capitoli 5-7 per misurare quanto è cambiata la difficoltà.",
-     rapporto:"",consegna:""},
-    {id:"analista1",nome:"Franchino",ruolo:"analista: statistiche delle armi",reparto:"dinamiche",stato:"lavoro",
-     ora:"Calcola danno per dollaro delle 30 armi con e senza critico e prepara la tabella finale di probabilità e danno critico.",
-     rapporto:"",consegna:""},
-    {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"lavoro",
-     ora:"Assegna resistenza e difesa dal critico a nemici, scagnozzi e boss secondo il capitolo, con una peculiarità per ogni boss e il finale più forte.",
-     rapporto:"",consegna:""},
+    {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"finito",
+     ora:"Ha consegnato: cinque difetti del critico trovati, quattro confermati dal supervisore.",
+     rapporto:"Fionda con due critici, secondo botto della Dinamite col critico sbagliato, critico calcolato prima della corazza, armi comuni che non facevano mai critico ai boss.",consegna:"Difetti del critico: corretti nel gioco."},
+    {id:"collaudatore2",nome:"Collaudatore 2",ruolo:"critico e difficoltà",reparto:"collaudo",stato:"finito",
+     ora:"Ha consegnato: il critico non sposta la difficoltà dei capitoli 5-7.",
+     rapporto:"Stesse partite con critico acceso e spento: differenza dentro il margine (7-5 al 75% spento, 80% acceso su 120 partite).",consegna:"Prova che i valori dei boss si possono scegliere per carattere."},
+    {id:"analista1",nome:"Franchino",ruolo:"analista: statistiche delle armi",reparto:"dinamiche",stato:"finito",
+     ora:"Ha consegnato la tabella del critico arma per arma. Ora rivede i conti col Fancazzista.",
+     rapporto:"Tabella di 27 armi provata su 760 partite: non sposta le vittorie e dà un'identità a ogni arma. Il Laser resta la leggendaria più debole: serve un ritocco di base.",consegna:"Tabella del critico: nel gioco."},
+    {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"finito",
+     ora:"Ha consegnato resistenze e peculiarità dei sette boss. Ora rivede la curva dei boss col Fancazzista.",
+     rapporto:"Sette peculiarità provate in partita; scala crescente dal 15% del primo boss al 50% del finale.",consegna:"Regole dei boss: nel gioco."},
     {id:"analista3",nome:"Fancazzista",ruolo:"jolly: dà una mano a chi serve",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"lavoro",
      ora:"Affianca Franchino e Marietto: rigioca tutte le 35 missioni col tetto del sangue, il limite di torrette e il nuovo critico, e cerca come rimettere il boss del capitolo 6 sotto al finale.",
      rapporto:"",consegna:""},
@@ -147,9 +147,9 @@ const SQUADRA={
     {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"finito",
      ora:"Ha consegnato le schede dei sette: un gesto-firma a testa e 56 esclamazioni nuove.",
      rapporto:"Sette gesti da 0,7-0,85 secondi provati su copia a fotogrammi fermi, 56 esclamazioni, piano tecnico. Non visto in movimento né su telefono.",consegna:"Schede dei gesti e delle battute."},
-    {id:"supervisore",nome:"Il supervisore",ruolo:"controlla e tira le somme",reparto:"guida",stato:"attesa",
-     ora:"Aspetta i rapporti: poi prova i valori finali su migliaia di partite e scrive l'elenco delle modifiche.",
-     rapporto:"",consegna:""}
+    {id:"supervisore",nome:"Il supervisore",ruolo:"controlla e tira le somme",reparto:"guida",stato:"finito",
+     ora:"Ha chiuso il giro: ha rifatto le misure degli altri e scritto l'elenco finale delle modifiche.",
+     rapporto:"1.636 partite per versione con gli stessi semi: 93% di vittorie prima e dopo, nessun errore. Tre scelte: resistenza in percentuale, critico a contatore, critico dopo la corazza. Resta fuori obiettivo la 6-5 (58%).",consegna:"Rapporto finale e 24 sostituzioni: applicate da Chicco."}
   ]
 };
 /*DATI-FINE*/
