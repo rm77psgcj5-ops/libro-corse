@@ -110,9 +110,9 @@ dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
   e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
   "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
 const SQUADRA={
-  aggiornato:"23:05",
+  aggiornato:"23:20",
   fase:2,
-  nota:"Consegnata la tavola con tutti e 14 i personaggi a fumetto (prova, non nel gioco). Online: approvate le 12 proposte del supervisore; nel gioco ci sono armi pari, rivincita con punteggio della serata e fumetti-saluto. Al lavoro: Franchino e Marietto sui personaggi in azione, Armando sulla prova delle armi.",
+  nota:"Consegnata la tavola con tutti e 14 i personaggi a fumetto (prova, non nel gioco). Online: approvate le 12 proposte del supervisore; nel gioco ci sono armi pari, rivincita con punteggio della serata e fumetti-saluto. Al lavoro: Franchino e Marietto sui personaggi in azione. Armando ha consegnato la prova delle quattro armi, che aspetta la scelta del capo.",
   agenti:[
     {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva solo chi sta lavorando",reparto:"guida",stato:"lavoro",
      ora:"In giro tra i quattro grafici al lavoro sui personaggi.",
@@ -153,8 +153,8 @@ const SQUADRA={
     {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: come si animano i personaggi",reparto:"ricerca",stato:"finito",
      ora:"Consegnata la ricerca sulle armi: inventario delle 30 armi come sono oggi, dove si vedono nel gioco, regole e colori per rifarle a fumetto, piano di lavoro.",
      rapporto:"Dodici regole pratiche: gesto al tocco in tre pose sotto il secondo, battute di una frase, pausa di 10 secondi, interruttore per spegnerle. Le pagine web non si aprivano: ha lavorato dai riassunti.",consegna:"Ricerca sulle animazioni."},
-    {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"lavoro",
-     ora:"Ricerca sulle armi a fumetto: prova disegnata su quattro armi, con l'effetto di tiro e le grandezze vere in campo.",
+    {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"finito",
+     ora:"Consegnata la prova delle armi a fumetto: Borsone Petardi, Bobina Tesla, Cannone del Circo e Ambulanza, con tiro e micromovimenti.",
      rapporto:"Sette gesti da 0,7-0,85 secondi provati su copia a fotogrammi fermi, 56 esclamazioni, piano tecnico. Non visto in movimento né su telefono.",consegna:"Schede dei gesti e delle battute."},
     {id:"supervisore",nome:"Il supervisore",ruolo:"controlla, tira le somme e cerca idee nuove",reparto:"guida",stato:"finito",
      ora:"Consegnate 24 idee, 12 sull'online, con i buchi del duello trovati nel codice. Da adesso lavora a turni brevi: 5 minuti ogni 15.",

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Colpo: prova a fumetto dal vivo</title>
+<meta name="claude:search" content="Pagina di prova del gioco Il Colpo: America. Mostra quattro armi ridisegnate a fumetto che si muovono e sparano al tocco, a livello 1, 2 o 3, anche alla grandezza vera in campo, e i quattordici personaggi del gioco nello stesso stile. Colori da albo d'epoca: paglierino, senape, petrolio, rosso pomodoro.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ecd7a6;color:#2a1a12;color-scheme:light;font:600 16px/1.4 'Fredoka',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+h1{font:400 clamp(28px,8vw,46px)/1.05 'Bungee',sans-serif;color:#cc3018;margin:0 0 6px}
+p{margin:0 0 16px;max-width:60ch}
+h2{font:400 22px/1.1 'Bungee',sans-serif;margin:30px 0 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.a{background:#fcf6e6;border:3px solid #2a1a12;box-shadow:5px 5px 0 #2a1a12}
+.a header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-bottom:3px solid #2a1a12;background:#f3a01b}
+.a h3{font:400 16px/1.1 'Bungee',sans-serif;margin:0}.a header span{font-size:14px;text-align:right}
+canvas{display:block;width:100%;touch-action:manipulation}
+.c{display:flex;gap:8px;padding:10px;border-top:3px solid #2a1a12}
+button{flex:1;min-height:44px;font:400 14px 'Bungee',sans-serif;color:#2a1a12;background:#efe2c2;border:2.5px solid #2a1a12;box-shadow:2.5px 2.5px 0 #2a1a12;border-radius:0;cursor:pointer}
+button[aria-pressed=true]{background:#0f7378;color:#fcf6e6}button.f{flex:2;background:#cc3018;color:#fcf6e6}
+button:active{transform:translate(2px,2px);box-shadow:none}button:focus-visible{outline:3px solid #0f7378;outline-offset:2px}
+.p{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+.p figure{margin:0;background:#fcf6e6;border:3px solid #2a1a12;box-shadow:4px 4px 0 #2a1a12;text-align:center;padding-bottom:7px}
+.p b{display:block;font:400 13.5px/1.2 'Bungee',sans-serif;margin-top:6px}.p small{font-size:13px}
+</style></head><body><main>
+<h1>Prova dal vivo</h1>
+<p>Armi e personaggi a fumetto in movimento. Tocca un'arma per farla sparare e cambia il livello. Nella striscia sotto ogni arma la vedi alla grandezza vera del campo.</p>
+<div class="g" id="g"></div>
+<h2>La banda</h2><div class="p" id="b"></div>
+<h2>I sette boss</h2><div class="p" id="k"></div>
+</main>
+<script src="cast.js"></script><script src="armi.js"></script>
+<script>
+{
+const A=FUMARMI,INK='#2a1a12',dpr=Math.min(3,devicePixelRatio||1),$=i=>document.getElementById(i);
+const ARMI=[['pet','Borsone Petardi','Comune · fuoco',.45],['tes','Bobina Tesla','Rara · elettro',.55],['cir','Cannone del Circo','Mitica · esplosione',.85],['amb','Ambulanza','Leggendaria · cura',.75]];
+const FONDI=['#ecd7a6','#0f7378','#8a8577'],st=[];
+$('g').innerHTML=ARMI.map((a,i)=>`<section class="a"><header><h3>${a[1]}</h3><span>${a[2]}</span></header><canvas id="c${i}" style="height:290px" role="img" aria-label="${a[1]} in movimento"></canvas><div class="c"><button class="f" id="f${i}">Spara</button>${[1,2,3].map(l=>`<button data-i="${i}" data-l="${l}" aria-pressed="${l===1}" aria-label="Livello ${l}">${l}</button>`).join('')}</div></section>`).join('');
+ARMI.forEach((a,i)=>{const s={k:a[0],d:a[3],l:1,t:-9,next:1+i*.7,cv:$('c'+i)};st.push(s);const go=()=>{s.t=now();s.next=s.t+3.4};$('f'+i).onclick=go;s.cv.onclick=go});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{st[b.dataset.i].l=+b.dataset.l;b.parentNode.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const CAST=[['res','Il Ciotto','il biker'],['pic','Il Brasiliano','il pugile'],['mec','Jessica','la meccanica'],['tat','Il Mago','il prestigiatore'],['cas',"Dita d'Oro",'la scassinatrice'],['aut','Il Freccia',"l'autista"],['art','Miccia',"l'artificiere"],['b0','Gigio','capitolo 1'],['b1','Giacomino','capitolo 2'],['b2','Jacopino','capitolo 3'],['b3','Gianluca','capitolo 4'],['b4','Giulio','capitolo 5'],['b5','Leo','capitolo 6'],['b6','Lollo','boss finale']];
+CAST.forEach((c,i)=>$(i<7?'b':'k').insertAdjacentHTML('beforeend',`<figure><canvas id="p${i}" style="height:150px" role="img" aria-label="${c[1]}"></canvas><b>${c[1]}</b><small>${c[2]}</small></figure>`));
+function now(){return performance.now()/1000}
+function prep(cv){const w=cv.clientWidth,h=cv.clientHeight,W=Math.round(w*dpr),H=Math.round(h*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return[c,w,h]}
+function arma(c,s,x,y,z,bx,by,T,sp){const a=s.k==='amb'?-.5:Math.atan2(by-(y-(s.k==='tes'?38*z:10*z)),bx-x),u=(sp-.3)/.7,ca=Math.cos(a),sa=Math.sin(a);
+  if(s.k==='tes'&&u>=0&&u<.35&&sp>0){c.save();c.lineCap=c.lineJoin='round';c.strokeStyle=INK;A.fx.fulmine(c,x+ca*20*z,y-37*z+sa*20*z,bx,by,Math.max(1.1,1.15*z),Math.round(T*18),z>1?7:4);c.restore()}
+  A[s.k](c,x,y,z,a,T,s.l,sp);
+  if(sp>0&&u>=0&&s.k!=='tes'){const d=(s.k==='amb'?16:24)*z+u*190*z;A.colpo[s.k](c,x+ca*d,y-9*z+sa*d,z,a,T)}}
+const vis=new Set,io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{rootMargin:'80px'});
+st.forEach(s=>io.observe(s.cv));CAST.forEach((_,i)=>io.observe($('p'+i)));
+const fermo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function giro(){const T=now();
+  for(const s of st){if(!vis.has(s.cv))continue;if(!fermo&&T>s.next){s.t=T;s.next=T+3.4}
+    const[c,w,h]=prep(s.cv),q=(T-s.t)/s.d,sp=q<1?Math.max(.001,q):0,t=fermo&&!sp?0:T;
+    c.fillStyle='#f8eed3';c.fillRect(0,0,w,h);
+    const bx=w*.8,by=70+Math.sin(t*.9)*16;
+    c.lineWidth=2.5;c.strokeStyle=INK;c.fillStyle='#cc3018';c.beginPath();c.arc(bx,by,10,0,7);c.fill();c.stroke();c.fillStyle='#fcf6e6';c.beginPath();c.arc(bx,by,4.5,0,7);c.fill();
+    c.save();c.beginPath();c.rect(0,0,w,206);c.clip();arma(c,s,w*.36,142,2.3,bx,by,t,sp);c.restore();
+    FONDI.forEach((f,j)=>{const x0=w*j/3,W=w/3;c.save();c.beginPath();c.rect(x0,206,W+1,h-206);c.clip();c.fillStyle=f;c.fillRect(x0,206,W+1,h-206);arma(c,s,x0+W*.36,258,43/60,x0+W*.86,238+Math.sin(t+j)*6,t+j,sp);c.restore()});
+    c.fillStyle=INK;c.fillRect(0,205,w,3)}
+  CAST.forEach((k,i)=>{const e=$('p'+i);if(!vis.has(e))return;const[c,w,h]=prep(e);c.fillStyle=i<7?'#f6c45f':'#d9b98a';c.fillRect(0,0,w,h);c.fillStyle=i<7?'#0f7378':'#8a3a2a';c.fillRect(0,h-22,w,22);c.fillStyle=INK;c.fillRect(0,h-24,w,2.5);FUM[k[0]](c,w/2,h-10,1.05,fermo?0:T+i*.4)});
+  requestAnimationFrame(giro)}
+giro();
+}
+</script></body></html>
