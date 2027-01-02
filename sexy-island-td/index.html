@@ -129,6 +129,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
         <button class="tile" id="mLook"><span>🎅</span><b>Personaggio</b><small>Personalizza Babbo Natale</small></button>
         <button class="tile" id="mHelp"><span>❓</span><b>Come si gioca</b><small>Regole in breve</small></button>
       </div>
+      <div style="margin:4px 0 8px"><button class="hb" id="rMis" style="display:none">🔄 Ricomincia la missione</button> <button class="hb" id="rAll">🗑️ Ricomincia tutto da capo</button></div>
       <p id="helpTx" style="display:none;font-size:13px;text-align:left;background:#14082ecc;border-radius:12px;padding:10px 12px"></p>
     </div>
     <div class="ov" id="ovPack" style="display:none">
@@ -168,7 +169,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <h1 style="font-size:clamp(26px,7vw,40px);margin-top:6px">CAPITOLI</h1>
       <p id="mapMsg" style="font-size:13px"></p>
       <div id="mapL" style="width:100%"></div>
-      <div><button class="hb back" id="mapBack">← Menu</button> <button class="hb" id="resetP" style="margin:10px 0">Azzera progressi</button></div>
+      <div><button class="hb back" id="mapBack">← Menu</button> <button class="hb" id="resetP" style="margin:10px 0">🗑️ Ricomincia tutto da capo</button></div>
     </div>
     <div class="ov" id="ovGuide" style="display:none;justify-content:flex-start">
       <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">GUIDA</h1>
@@ -1067,7 +1068,7 @@ function showEnd(win,final){
 }
 let resetArm=false;
 function openMaps(msg){
-  $('ovEnd').style.display='none';$('ovStart').style.display='none';$('ovMap').style.display='flex';resetArm=false;$('resetP').textContent='Azzera progressi';
+  $('ovEnd').style.display='none';$('ovStart').style.display='none';$('ovMap').style.display='flex';resetArm=false;$('resetP').textContent='🗑️ Ricomincia tutto da capo';
   $('mapMsg').textContent=msg||('Missioni completate: '+P.prog+'/42 · Regali: '+Math.max(12,P.lives)+' 🎁'+(P.bank?' · Bottino da spendere: +'+P.bank+' ✨':''));
   const box=$('mapL');box.innerHTML='';let cur=null;
   MAPS.forEach((M,i)=>{const open=i*6<=P.prog,md=Math.min(6,Math.max(0,P.prog-i*6)),d=document.createElement('div');d.className='card';d.style.opacity=open?1:.5;if(open&&md<6){d.style.borderColor='#ffd23b';cur=d}
@@ -1138,6 +1139,7 @@ function bonusChips(box){
 function openMenu(){
   {const up=['santa','mamma',...TK].filter(k=>clv(k)<CMAX&&(P.cards[k]||0)>=CNEED[clv(k)-1]&&P.coins>=CCOST[clv(k)-1]&&(HEROES[k]?heroOk(k):isUnl(k))).length;$('cardsSub').textContent=up?'⬆ '+up+(up===1?' potenziamento pronto!':' potenziamenti pronti!'):'Fai salire di livello eroi e armi'}
   for(const id of['ovMap','ovProg','ovLook','ovGuide','ovEnd','ovCards'])$(id).style.display='none';$('ovStart').style.display='flex';$('ovStart').scrollTop=0;
+  allArm=false;$('rAll').textContent='🗑️ Ricomincia tutto da capo';$('rMis').style.display=G&&(G.wave>0||G.towers.length)?'inline-block':'none';$('rMis').textContent='🔄 Ricomincia la missione '+(G.level+1)+'-'+(G.mis+1);
   const inGame=G&&G.wave>0&&!G.over;$('resume').style.display=inGame?'inline-block':'none';$('resume').textContent='▶ RIPRENDI · Cap. '+(G.level+1)+'-'+(G.mis+1)+', ondata '+G.wave+'/'+G.wpl;
   $('play').textContent=P.cleared>=7?'RIGIOCA 🎆':P.intro?'CONTINUA · Cap. '+(P.cleared+1)+' Missione '+(P.prog%6+1)+' 🎆':'GIOCA 🎆';
   const c=$('chips');c.innerHTML='';bonusChips(c);
@@ -1177,7 +1179,11 @@ $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if
 $('music').onclick=()=>{musicOn=!musicOn;$('music').classList.toggle('on',musicOn);if(MUS)MUS.gain.value=musicOn?.7:0};
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button')){initAudio();S.click()}},true);
 $('play').onclick=()=>{initAudio();$('ovStart').style.display='none';if(!P.intro)showStory(INTRO,()=>{P.intro=1;saveP();openMaps('Ogni capitolo ha 6 missioni: l\'ultima è il boss. Si parte dal tutorial!')},'intro');else openMaps()};
-$('resetP').onclick=()=>{if(!resetArm){resetArm=true;$('resetP').textContent='Sicuro? Tocca di nuovo';return}P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:1,stats:{},ch:{},look:P.look,coins:P.coins,cards:P.cards,clv:P.clv,hero:'santa',prog:0};saveP();buildBar();openMaps()};
+function wipeAll(){P={cleared:0,honor:0,dmgMul:1,rngMul:1,finMax:45,hpMul:1,lives:20,bank:0,intro:0,stats:{},ch:{},look:P.look,coins:0,cards:{},clv:{},hero:'santa',prog:0};saveP();buildBar();startLevel(0,0);openMenu();info('Progressi azzerati: si riparte dal capitolo 1.',4)}
+let allArm=false;
+$('resetP').onclick=()=>{if(!resetArm){resetArm=true;$('resetP').textContent='Sicuro? Perdi tutto: tocca di nuovo';return}wipeAll()};
+$('rAll').onclick=()=>{if(!allArm){allArm=true;$('rAll').textContent='⚠️ Sicuro? Perdi capitoli, carte e monete: tocca di nuovo';return}wipeAll()};
+$('rMis').onclick=()=>{initAudio();$('ovStart').style.display='none';startLevel(G.level,G.mis)};
 $('again').onclick=()=>startLevel(G.level,G.mis);
 $('cont').onclick=()=>openMaps();
 
