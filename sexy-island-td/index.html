@@ -313,6 +313,11 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
 .tb .nm{grid-area:nm;position:static;align-self:end;background:none;color:#fff;font:400 9.5px/1.08 var(--LF);white-space:normal;text-align:left;padding:2px 0 0;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;letter-spacing:0;max-height:22px;overflow:hidden;text-transform:uppercase}
 .tb .c{grid-area:c;position:static;transform:none;justify-self:start;align-self:end;margin:2px 0 3px;font-size:13px;line-height:1;padding:3px 7px 2px;border-radius:8px;background:#14082ee6}
 .tb .el{grid-area:el;position:static;align-self:end;justify-self:end;margin:0 1px 4px 0;font-size:13px;line-height:1}.tb .c{font-size:12.5px;padding:3px 6px 2px}}
+#netT{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:90;width:min(92%,380px);background:linear-gradient(#3a1a7a,#24093a);border:3px solid #ffd23b;border-radius:16px;box-shadow:0 0 0 3px var(--ink),0 8px 0 var(--ink);padding:12px 12px 10px;text-align:center}#netT b{display:block;font:400 16px/1.25 var(--LF);color:#fff;margin-bottom:9px}#netT div{display:flex;gap:8px;justify-content:center}#netT .big{margin:0;padding:9px 18px;font-size:16px}#netT .hb{position:static}
+#duelH{position:absolute;left:50%;top:46px;transform:translateX(-50%);z-index:30;background:#24093ae8;border:2.5px solid #ff6b6b;border-radius:12px;padding:4px 11px 3px;font:400 12.5px/1.2 var(--LF);color:#fff;white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 var(--ink)}
+.netb{width:min(100%,440px);display:flex;flex-direction:column;gap:9px;text-align:left}.netb label{font:400 12px var(--LF);color:#ffd23b;letter-spacing:.5px}.netb input{width:100%;box-sizing:border-box;font:700 17px system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:#24093a}
+.nrow{display:flex;align-items:center;gap:10px;background:linear-gradient(#3c4fb4,#1f2a73);border:2.5px solid var(--ink);border-radius:14px;box-shadow:inset 0 2px 0 #ffffff40,0 4px 0 var(--ink);padding:10px 12px}.nrow i{width:12px;height:12px;border-radius:50%;background:#2fd27a;box-shadow:0 0 0 2.5px var(--ink);flex:none}.nrow div{flex:1;min-width:0}.nrow b{display:block;font:400 16px/1.15 var(--LF);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nrow small{font:700 12px system-ui,sans-serif;color:#cfd6ff}.nrow .big{margin:0;padding:8px 14px;font-size:14px;flex:none}.nrow.me{background:linear-gradient(#5a3aa8,#3a1a7a)}
+.netm{display:flex;flex-wrap:wrap;gap:6px}.netm .opt{margin:0;font-size:13px;padding:6px 9px}
 </style>
 </head>
 <body>
@@ -341,6 +346,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <h3 id="pt"></h3><p id="pd" style="display:none"></p>
       <div class="row"><button id="up"></button><button id="rep"></button><button id="sell"></button><button id="pi" style="flex:none;width:38px;color:#14082e;font-size:17px" title="Dettagli">ⓘ</button><button id="cl" style="flex:none;width:38px">✕</button></div>
     </div>
+    <div id="netT" style="display:none"><b id="netTt"></b><div><button class="big" id="netTy">Accetta</button><button class="hb" id="netTn">Rifiuta</button></div></div><div id="duelH" style="display:none"></div>
     <div class="ov" id="ovStart">
       <div class="mtop"><span class="chip" id="coinsTop"></span></div>
       <div id="pages">
@@ -369,6 +375,7 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
           <div id="daily" style="display:none"></div>
           <div id="chips" class="chips"></div>
           <div class="tiles">
+            <button class="tile wide" id="mOnline"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="15" cy="17" r="7" fill="#5ad1ff"/><path d="M4 40c0-8 5-12 11-12s11 4 11 12z" fill="#5ad1ff"/><circle cx="33" cy="17" r="7" fill="#ff6b6b"/><path d="M22 40c0-8 5-12 11-12s11 4 11 12z" fill="#ff6b6b"/><path d="M26 6l-5 9h6l-5 9" fill="none" stroke="#ffd23b" stroke-width="4"/></svg></span><div><b>Online</b><small id="netSub">Sfida un amico in diretta</small></div><em>›</em></button>
             <button class="tile wide" id="mLoot"><span><svg viewBox="0 0 48 48" stroke="#2a0b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 15c-7 5-11 12-11 19 0 7 6 9 18 9s18-2 18-9c0-7-4-14-11-19z" fill="#d9b06a"/><path d="M17 15l-3-8c4-2 6 0 10 0s6-2 10 0l-3 8z" fill="#b98a45"/><path d="M24 23v14M28 26c-1-2-8-2-8 1 0 4 8 2 8 6 0 3-7 3-9 1" fill="none" stroke="#7a5a1f"/></svg></span><div><b>Il malloppo</b><small id="lootSub">I gioielli ripresi ai boss</small></div><em>›</em></button>
           </div>
         </section>
@@ -411,6 +418,12 @@ canvas#cv{display:block;touch-action:none;border-radius:6px}
       <div id="elD" class="elb"></div>
       <div id="deckL" class="upg"></div>
       <button class="hb back" data-close="ovDeck">← Menu</button>
+    </div>
+    <div class="ov" id="ovNet" style="display:none;justify-content:flex-start">
+      <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">ONLINE</h1>
+      <p id="netS" style="margin:4px 0 8px"></p>
+      <div id="netB" class="netb"></div>
+      <button class="hb back" data-close="ovNet">← Menu</button>
     </div>
     <div class="ov" id="ovLoot" style="display:none;justify-content:flex-start">
       <h1 style="font-size:clamp(24px,6.5vw,36px);margin-top:6px">IL MALLOPPO</h1>
@@ -1744,7 +1757,7 @@ function flashMaybe(){const L=G.level;if(G.endless||G.daily||!P.intro||!FLASH[L]
   flashOn=true;showStory(FLASH[L],()=>{flashOn=false;(P.fl||(P.fl={}))[L]=1;saveP();info('📼 Flashback: rivivi quella notte. '+modOf(L,2).d,6)});return true}
 function startWave(){
   if(G.active||G.over)return;if(G.wave===0&&flashMaybe())return;
-  G.wave++;G.queue=makeWave(diff(),G.wave,G.level,isBW());G.wt=0;G.active=true;G.breakT=0;
+  G.wave++;G.queue=makeWave(diff(),G.wave,G.level,isBW());if(NET.duel&&NET.duel.extra){NET.duel.extra.forEach((t,i)=>G.queue.push({t,at:1+i*.6}));NET.duel.extra=null;G.queue.sort((a,b)=>a.at-b.at)}G.wt=0;G.active=true;G.breakT=0;
   const bw=isBW();info('');announce(bw?'boss':'wave',{n:G.wave,of:G.endless?0:G.wpl});S.wave(bw);ui();
 }
 function saveRun(){P.run={ms:G.minSp||1,L:G.level,m:G.mis,e:G.endless?1:0,dy:G.daily?1:0,w:G.wave,g:G.gold,l:G.lives,l0:G.lives0,lost:G.lost||0,kills:G.kills||0,f:G.finCd,h:G.heroCd,t:G.towers.filter(t=>!t.dead).map(t=>[t.c,t.r,t.type,t.lvl,t.spent,Math.round(t.hp)])};saveP()}
@@ -1753,7 +1766,7 @@ function loadRun(){const r=P.run;if(!r||r.L==null||!MAPS[r.L])return false;try{s
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},starTot=()=>Object.values(P.st||{}).reduce((a,b)=>a+b,0),STARR=[12,25,38,50,65,85,105];
 function dailyPick(){const n=Math.min(P.prog,TOT);if(n<3)return null;let h=0;for(const ch of today())h=(h*31+ch.charCodeAt(0))%9973;const idx=2+h%(n-2);return{L:Math.floor(idx/NMIS),m:idx%NMIS}}
 function endWave(){
-  G.active=false;
+  G.active=false;if(NET.duel&&!NET.duel.done)NET.duel.sent=G.wave;
   if(G.wave>=G.wpl){const L=G.level,m=G.mis,first=L*NMIS+m===P.prog,isB=isBM(L,m),fin=m===4;G.over=true;G.won=true;G.tut=null;delete P.run;
     S.jingle();
     if(isB){const st=P.stats||(P.stats={}),o=st[L]||{n:0};st[L]={n:o.n+1,lives:Math.max(o.lives||0,G.lives),lost:o.n?Math.min(o.lost,G.lost||0):(G.lost||0),kills:Math.max(o.kills||0,G.kills||0)};saveP()}
@@ -2720,6 +2733,7 @@ function showEnd(win,final){
   if(!win&&G.endless){const w=Math.max(0,G.wave-1),cc=w*14;if(!P.rec)P.rec={};const old=P.rec[G.level]||0,nr=w>old;if(nr)P.rec[G.level]=w;P.coins=(P.coins||0)+cc;saveP();$('et').textContent=nr?'NUOVO RECORD! 🏆':'FINE DELLA CORSA';$('ep').textContent='Sopravvivenza in '+MAPS[G.level].n+': hai superato '+w+' ondate'+(nr?' (prima '+old+')':' · record '+old)+'. Premio: +'+cc+' 🪙.'}
   else if(!win){const cc=15*G.wave;P.coins=(P.coins||0)+cc;saveP();$('ep').textContent+=' Premio di consolazione: +'+cc+' 🪙.'}
   if(!win)S.lose();else if(final){lastK.jingle=0;S.jingle()}
+  if(NET.duel&&!NET.duel.done&&!win)duelEnd(false);
   $('again').textContent=win?'Rigioca':'Riprova';$('cont').style.display='inline-block';$('cont').textContent='🗺️ Mappe';ui();
 }
 let resetArm=false;
@@ -3031,7 +3045,47 @@ function start(d){
 }
 window.claude?.hot?.snapshot?.(()=>({P}));
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-window.__td={openMenu,bossStory,rollCard,openGuide,openDeck,openLoot,deck,WX,BT,openShop,givePack,openSkin,SKN,drawMember,TT,TK,P,openColl,openLook,CORD,finale,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
+// ===== ONLINE: presenza e duello (solo stato assoluto nella presenza, niente di ciò che arriva è fidato) =====
+const NET={room:null,ok:null,peers:[],duel:null,out:null,inc:null,dec:{},ml:0,last:''};
+const nick=()=>String(P.nick||'').replace(/[\u0000-\u001f]/g,'').slice(0,14)||'Giocatore',pn=p=>{const n=p&&p.presence&&p.presence.n;return (typeof n==='string'?n.replace(/[\u0000-\u001f]/g,'').slice(0,14):'')||'Giocatore'};
+function netP(patch){if(NET.room)try{NET.room.presence(patch).catch(()=>{})}catch(e){}}
+async function netInit(){let r=null;try{r=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){}
+  if(!r){NET.ok=false;netUI();return}NET.room=r;NET.ok=true;netP({n:nick(),st:'menu',ch:null,ac:null,rf:null,d:null});
+  try{r.onPeers(c=>{NET.peers=(c.peers||[]).filter(p=>p&&p.kind==='viewer');netTick()},()=>{NET.ok=false;NET.room=null;NET.peers=[];netUI()})}catch(e){NET.ok=false}netUI()}
+const netMe=()=>NET.peers.find(p=>p.sameTab),netOth=()=>NET.peers.filter(p=>!p.sameTab);
+function netTick(){const me=netMe(),oth=netOth();
+  // sfida in arrivo
+  let inc=null;if(me&&!NET.duel)for(const p of oth){const c=p.presence&&p.presence.ch;if(c&&typeof c==='object'&&c.to===me.peer&&typeof c.id==='string'&&!NET.dec[c.id]){inc={peer:p.peer,id:c.id.slice(0,24),L:Math.max(0,Math.min(6,c.L|0)),n:pn(p)};break}}
+  NET.inc=inc;const T=$('netT');if(inc){$('netTt').textContent=inc.n+' ti sfida a duello in '+MAPS[inc.L].n+'!';T.style.display='block'}else T.style.display='none';
+  // sfida in uscita
+  if(NET.out&&!NET.duel){const t=oth.find(p=>p.peer===NET.out.to);if(!t){NET.out=null;netP({ch:null})}else if(t.presence.ac===NET.out.id){const o=NET.out;NET.out=null;duelStart(o.L,o.id,t.peer,pn(t))}else if(t.presence.rf===NET.out.id){NET.out=null;netP({ch:null});NET.msg=pn(t)+' ha rifiutato la sfida.'}}
+  // duello in corso
+  const D=NET.duel;if(D&&!D.done){const o=oth.find(p=>p.peer===D.opp);if(!o){D.gone=(D.gone||0)+1;if(D.gone>8)duelEnd(true,'se n\'è andato')}else{D.gone=0;const d=o.presence&&o.presence.d;if(d&&typeof d==='object'&&d.id===D.id){D.ow=d.w|0;D.ol=d.l|0;const a=Math.min(99,d.atk|0);while(D.got<a){D.got++;duelExtra(D.got)}if(d.over)duelEnd(true,'è caduto all\'ondata '+D.ow)}}
+    $('duelH').textContent='VS '+D.n+' · Ondata '+(D.ow||0)+' · Vite '+(D.ol==null?'?':D.ol)}
+  $('duelH').style.display=D&&!D.done?'block':'none';
+  $('netSub').textContent=NET.ok?(oth.length?oth.length+(oth.length===1?' giocatore online':' giocatori online'):'Sfida un amico in diretta'):'Sfida un amico in diretta';
+  if($('ovNet').style.display==='flex')netUI()}
+function duelExtra(k){const D=NET.duel,n=2+Math.floor(k/2),t=k<4?'elfo':k<8?'ping':'pupa';if(!G||G.over)return;if(G.active){for(let i=0;i<n;i++)G.queue.push({t,at:G.wt+.4+i*.6});G.queue.sort((a,b)=>a.at-b.at)}else D.extra=(D.extra||[]).concat(Array(n).fill(t));info(D.n+' ti manda '+n+' rinforzi nemici!',2.6)}
+function duelStart(L,id,opp,n){NET.duel={id,opp,n,L,got:0,sent:0,done:false};NET.inc=null;document.querySelectorAll('.ov').forEach(o=>o.style.display='none');$('netT').style.display='none';startLevel(L,0,true);netP({st:'duel',ch:null,d:{id,w:0,l:G.lives,atk:0,over:0}});info('Duello con '+n+': vince chi resiste di più. Ogni ondata che superi manda rinforzi a lui!',5);netTick()}
+function duelEnd(win,why){const D=NET.duel;if(!D||D.done)return;D.done=true;D.win=win;$('duelH').style.display='none';if(win&&G&&!G.over){G.over=true;showEnd(false)}
+  $('et').textContent=win?'DUELLO VINTO!':'DUELLO PERSO';$('ep').textContent=win?D.n+' '+why+'. Tu eri all\'ondata '+G.wave+' con '+G.lives+' vite.':D.n+' ha resistito più di te: sei caduto all\'ondata '+G.wave+'.';
+  netP({st:'menu',ac:null,d:{id:D.id,w:G.wave,l:G.lives,atk:D.sent,over:win?0:1}});setTimeout(()=>{if(NET.duel===D)NET.duel=null},1500)}
+function netUI(){const B=$('netB'),S0=$('netS');if(!B)return;const keep=document.activeElement&&document.activeElement.id==='netN';
+  if(NET.ok===null){S0.textContent='Mi collego…';B.replaceChildren();return}
+  if(!NET.ok){S0.textContent='Qui il gioco online non è disponibile.';const q=document.createElement('p');q.style.cssText='margin:0;line-height:1.45';q.textContent='Funziona quando apri il gioco dal suo link su Claude e l\'amico è stato invitato per nome dal tasto Condividi. Da un link pubblico o fuori da Claude si gioca da soli.';B.replaceChildren(q);return}
+  const oth=netOth();S0.textContent=NET.msg||(oth.length?'Scegli la mappa e sfida chi è online.':'Nessun altro è online adesso: manda il link a un amico e apritelo insieme.');
+  if(keep&&B.firstChild){B.querySelectorAll('.nrow,.netm,.nl2').forEach(e=>e.remove())}else B.replaceChildren();
+  if(!$('netN')){const l=document.createElement('label');l.textContent='IL TUO NOME';const inp=document.createElement('input');inp.id='netN';inp.maxLength=14;inp.value=P.nick||'';inp.placeholder='Giocatore';inp.autocomplete='off';inp.oninput=()=>{P.nick=inp.value.slice(0,14);saveP();netP({n:nick()})};B.append(l,inp)}
+  const l2=document.createElement('label');l2.className='nl2';l2.textContent='MAPPA DEL DUELLO';const mm=document.createElement('div');mm.className='netm';MAPS.forEach((m,i)=>{const b=document.createElement('button');b.className='opt'+(NET.ml===i?' on':'');b.textContent=m.n;b.onclick=()=>{NET.ml=i;netUI()};mm.append(b)});B.append(l2,mm);
+  const row=(p,me)=>{const r=document.createElement('div');r.className='nrow'+(me?' me':'');const dot=document.createElement('i'),d=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=pn(p)+(me?' (tu)':'');const st=p.presence&&p.presence.st;sm.textContent=st==='duel'?'in duello':st==='play'?'in partita':'nel menu';d.append(b,sm);r.append(dot,d);
+    if(!me){const bt=document.createElement('button');bt.className='big';const mine=NET.out&&NET.out.to===p.peer;bt.textContent=mine?'Annulla':'Sfida';bt.disabled=!mine&&(!!NET.out||st==='duel'||!!NET.duel);bt.style.opacity=bt.disabled?.45:1;bt.onclick=()=>{if(mine){NET.out=null;netP({ch:null})}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);NET.out={to:p.peer,id,L:NET.ml};NET.msg='';netP({ch:{to:p.peer,id,L:NET.ml}})}netUI()};if(mine)sm.textContent='sfida inviata, aspetto la risposta…';r.append(bt)}return r};
+  const me=netMe();if(me)B.append(row(me,true));oth.forEach(p=>B.append(row(p,false)))}
+$('mOnline').onclick=()=>{NET.msg='';$('ovNet').style.display='flex';netUI()};
+$('netTy').onclick=()=>{const c=NET.inc;if(!c)return;initAudio();netP({ac:c.id,rf:null});duelStart(c.L,c.id,c.peer,c.n)};
+$('netTn').onclick=()=>{const c=NET.inc;if(!c)return;NET.dec[c.id]=1;netP({rf:c.id});netTick()};
+setInterval(()=>{if(!NET.room)return;const D=NET.duel,st=D&&!D.done?'duel':$('ovStart').style.display!=='none'?'menu':'play',o={st};if(D&&!D.done&&G)o.d={id:D.id,w:G.wave|0,l:G.lives|0,atk:D.sent|0,over:0};const j=JSON.stringify(o);if(j!==NET.last){NET.last=j;netP(o)}if(D&&!D.done){if($('ovStart').style.display!=='none')duelEnd(false);else netTick()}},500);
+netInit();
+window.__td={NET,netTick,openMenu,bossStory,rollCard,openGuide,openDeck,openLoot,deck,WX,BT,openShop,givePack,openSkin,SKN,drawMember,TT,TK,P,openColl,openLook,CORD,finale,saveP,spawn,THM,mu,CLS,cls,drawSanta,drawGnome,drawTower,saveRun,loadRun,dailyPick,drawEnemy,heroCast,BVS,SCAG,UNLOCK,syncP,ab,givePack,openCards,openMenu,openProg,openLook,get G(){return G},get P(){return P},update,startWave,startLevel,openMaps,mkTower,canBuild,TT,stat,upCost,pathPos,diff,get PLEN(){return PLEN}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 </script>
 </body>

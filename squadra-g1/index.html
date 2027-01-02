@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squadra G1</title>
+<meta name="claude:search" content="Tabellone della squadra G1: dieci agenti che lavorano sul gioco Il Colpo: America. Mostra chi fa cosa, in che ordine lavorano e a che punto sono: un allenatore, otto specialisti tra collaudo, dinamiche, grafica e ricerca, e un supervisore. Organigramma, stato dei lavori, squadra di agenti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Lavagna da spogliatoio: campo scuro, gesso chiaro, una riga per reparto, stato a pastiglia */
+  --campo:#14231d; --lavagna:#1c3129; --riga:#2c4a3e; --gesso:#eef3ea; --tenue:#9db3a6;
+  --test:#ffb454; --din:#7cc7ff; --graf:#ff8fb1; --ric:#c9f27a; --capo:#f4e9c1;
+  --ok:#6fe3a1; --corso:#ffd166; --attesa:#7f958a;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--campo);color:var(--gesso);font:500 16px/1.45 var(--display)}
+main{max-width:760px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+header h1{font:800 clamp(34px,9vw,56px)/.95 var(--display);margin:0;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:10px 0 0;color:var(--tenue);max-width:58ch}
+.stato{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 13px var(--mono)}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;border:1.5px solid currentColor;font:600 12px var(--mono);white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.corso{color:var(--corso)}.pill.ok{color:var(--ok)}.pill.attesa{color:var(--attesa)}
+.pill.corso::before{animation:batte 1.4s ease-in-out infinite}
+@keyframes batte{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pill.corso::before{animation:none}}
+.fase{display:flex;flex-direction:column;gap:10px}
+.fase h2{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);margin:0;display:flex;gap:10px;align-items:center}
+.fase h2::after{content:"";flex:1;height:1px;background:var(--riga)}
+.griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.ag{background:var(--lavagna);border:1px solid var(--riga);border-left:5px solid var(--c,var(--capo));border-radius:10px;padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+.ag .testa{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ag b{font:800 18px/1.1 var(--display)}
+.ag small{font:400 12px var(--mono);color:var(--c,var(--capo))}
+.ag p{margin:0;color:var(--tenue);font-size:14.5px}
+.freccia{text-align:center;color:var(--riga);font:600 20px var(--mono);line-height:1}
+.nota{border:1px dashed var(--riga);border-radius:10px;padding:13px 14px;color:var(--tenue);font-size:14.5px}
+.nota b{color:var(--gesso)}
+footer{font:400 12px var(--mono);color:var(--attesa)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Squadra G1</h1>
+  <p>Dieci agenti al lavoro su Il Colpo: America. Esaminano una copia del gioco: non lo modificano, riferiscono cosa sistemare.</p>
+</header>
+
+<div class="stato"><span>Stato della squadra</span><span class="pill corso">Al lavoro</span><span id="agg">aggiornato alle 06:50</span></div>
+
+<section class="fase">
+  <h2>1 · Prima di tutti</h2>
+  <div class="griglia">
+    <div class="ag"><div class="testa"><div><b>L'allenatore</b><br><small>motiva e prepara</small></div><span class="pill corso">Al lavoro</span></div><p>Studia il gioco e scrive per ognuno degli otto un comando su misura: da dove partire, cosa non saltare, gli errori da evitare.</p></div>
+  </div>
+</section>
+<div class="freccia">↓</div>
+<section class="fase">
+  <h2>2 · Otto specialisti in parallelo</h2>
+  <div class="griglia">
+    <div class="ag" style="--c:var(--test)"><div class="testa"><div><b>Collaudatore 1</b><br><small>menu e percorsi</small></div><span class="pill attesa">In attesa</span></div><p>Prova ogni schermata e ogni pulsante fuori dalla partita, da giocatore nuovo, su schermi piccoli e grandi.</p></div>
+    <div class="ag" style="--c:var(--test)"><div class="testa"><div><b>Collaudatore 2</b><br><small>partita</small></div><span class="pill attesa">In attesa</span></div><p>Prova missioni, boss, sopravvivenza, mosse speciali, salvataggi e il duello online con due giocatori finti.</p></div>
+    <div class="ag" style="--c:var(--din)"><div class="testa"><div><b>Analista 1</b><br><small>economia e progressione</small></div><span class="pill attesa">In attesa</span></div><p>Conta monete, costi, premi e sblocchi: quante partite servono per arrivare dove, e dove ci si annoia.</p></div>
+    <div class="ag" style="--c:var(--din)"><div class="testa"><div><b>Analista 2</b><br><small>gioco e strategia</small></div><span class="pill attesa">In attesa</span></div><p>Guarda armi, elementi, nemici, boss e personaggi: scelte vere o finte, chiarezza per chi inizia.</p></div>
+    <div class="ag" style="--c:var(--graf)"><div class="testa"><div><b>Grafico 1</b><br><small>menu e interfaccia</small></div><span class="pill attesa">In attesa</span></div><p>Fotografa ogni schermata e la giudica da direttore artistico: allineamenti, testi, bottoni, icone.</p></div>
+    <div class="ag" style="--c:var(--graf)"><div class="testa"><div><b>Grafico 2</b><br><small>partita ed effetti</small></div><span class="pill attesa">In attesa</span></div><p>Giudica mappe, torri, nemici, proiettili ed effetti in partite affollate: si capisce cosa succede?</p></div>
+    <div class="ag" style="--c:var(--ric)"><div class="testa"><div><b>Ricercatore 1</b><br><small>giochi del genere</small></div><span class="pill attesa">In attesa</span></div><p>Cerca online cosa fanno bene i giochi di difesa più riusciti e porta dodici idee applicabili, con le fonti.</p></div>
+    <div class="ag" style="--c:var(--ric)"><div class="testa"><div><b>Ricercatore 2</b><br><small>resa, comandi, online</small></div><span class="pill attesa">In attesa</span></div><p>Cerca buone pratiche su tasti, effetti, fluidità sui telefoni lenti e sfide tra amici, con le fonti.</p></div>
+  </div>
+</section>
+<div class="freccia">↓</div>
+<section class="fase">
+  <h2>3 · Alla fine</h2>
+  <div class="griglia">
+    <div class="ag"><div class="testa"><div><b>Il supervisore</b><br><small>controlla e tira le somme</small></div><span class="pill attesa">In attesa</span></div><p>Verifica che ognuno abbia lavorato davvero, riprova i problemi più gravi e scrive un elenco unico delle cose da fare.</p></div>
+  </div>
+</section>
+
+<div class="nota"><b>Come leggere questa pagina.</b> È una fotografia che viene aggiornata a ogni passaggio di fase, non un contatore in diretta. Quando il supervisore chiude, qui sotto compare l'elenco delle cose da fare.</div>
+<footer>G1 · 1 allenatore · 8 specialisti · 1 supervisore</footer>
+</main>
+</body>
+</html>
