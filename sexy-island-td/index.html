@@ -541,7 +541,7 @@ const MAPS=[
   {n:'Officina di Detroit',wp:[[2,-1],[2,4],[5,4],[5,1],[8,1],[8,7],[0,7],[0,10],[6,10],[6,12],[4,12],[4,13]],th:{g1:'#c9ced4',g2:'#dde1e5',b1:'#b3b9c1',pe:'#ffd23b',pa:'#3f444d',pb:'#585e69'}},
   {n:'Club di Chicago',wp:[[7,-1],[7,2],[1,2],[1,4],[7,4],[7,6],[5,6],[5,10],[3,10],[3,6],[1,6],[1,12],[4,12],[4,13]],th:{g1:'#2b1d52',g2:'#35246a',b1:'#241746',pe:'#00e5ff',pa:'#0e0820',pb:'#180e32'}}
 ];
-const WPL=5,MWAVES=[4,4,5,5,6],NMIS=5,TOT=35,isBM=(L,m)=>m>=2,wavesOf=(L,m)=>L===0&&m===2?3:MWAVES[m],bossTier=()=>G.endless||G.mis===4?1:G.mis===3?.72:.5;
+const WPL=5,MWAVES=[4,4,5,5,6],NMIS=5,TOT=35,isBM=(L,m)=>m>=2,wavesOf=(L,m)=>L===0&&m===2?4:MWAVES[m],bossTier=()=>G.endless||G.mis===4?1:G.mis===3?.72:.5;
 const MNAME=L=>L===0?['Primi passi (tutorial)','Punti deboli (tutorial)','','','']:['Sulle sue tracce','Alle porte del covo','','',''];
 const MODS=[{d:'Nemici più veloci del 20%, ma più fragili',sp:1.2,hp:.85},{d:'Parti con meno 💵, ma ogni nemico ne dà il 30% in più',gold:.75,rw:1.3},{d:'Flashback: rivivi la notte del colpo e incontri il boss per la prima volta (facile)'},{d:'Primo scontro con il boss: livello medio'},{d:'Resa dei conti con il boss: livello difficile'}],EASYB={d:'Primo assaggio del boss: livello facile'};
 const isBW=()=>G.endless?G.wave%5===0:(isBM(G.level,G.mis)&&G.wave===G.wpl),wl=()=>G.endless?'∞':G.wpl,buzz=n=>{try{if(!muted&&P.vib!==0&&navigator.vibrate)navigator.vibrate(n)}catch(e){}};
@@ -551,7 +551,7 @@ const misName=(L,m)=>isBM(L,m)?'BOSS · '+BOSSES[L].n+['','',L>0?' · flashback 
 (function(window){
 window.WX_PART={
   // 1 · FIONDA (pet)
-  fio:{like:'pet',name:'Fionda',cost:38,range:165,rate:.62,dmg:10.5,col:'#c9803b',mode:'Automatico',dt:'Danno singolo',
+  fio:{like:'pet',name:'Fionda',cost:48,range:165,rate:.62,dmg:10.5,col:'#c9803b',mode:'Automatico',dt:'Danno singolo',
    desc:'Una fionda da cortile caricata a biglie: tira lontano, ma con calma.',sp:'Costa poco e tira molto lontano',
    tx:'Sequestrata a un ragazzino di dieci anni che non ha ancora perdonato la banda. Le biglie sono quelle buone, di vetro.',
    draw(c,lvl,ang,t,fl){const O='#24093a',G='#ffd23b',L2=lvl>=2,L3=lvl>=3,
@@ -677,7 +677,7 @@ window.WX_PART={
     c.restore()}},
 
   // 4 · CASSA DI DINAMITE (raz)
-  din:{like:'raz',name:'Cassa di Dinamite',cost:140,range:170,rate:2.1,dmg:48,splash:90,col:'#d8332f',mode:'Colpo singolo',dt:'Danno ad area',
+  din:{like:'raz',name:'Cassa di Dinamite',cost:160,range:170,rate:2.1,dmg:48,splash:90,col:'#d8332f',mode:'Colpo singolo',dt:'Danno ad area',
    desc:'Candelotti da cava con la sveglia legata sopra: botto lento ma larghissimo.',sp:'Esplosione larghissima, ricarica lenta',
    tx:'Comprata da un minatore in pensione che giurava fosse "solo un po\' umida". La sveglia è quella della nonna del capo.',
    draw(c,lvl,ang,t,fl){const O='#24093a',G='#ffd23b',L2=lvl>=2,L3=lvl>=3,
@@ -920,7 +920,7 @@ window.WX_PART={
     // scintille intorno
     if(L2||fl>0){c.save();c.translate(0,-6);c.rotate(t*2.2);const n=L3?6:4;for(let i=0;i<n;i++){c.rotate(TAU/n);circ(c,19,0,fl>0?2.6:1.9,'#ff8a3b');circ(c,19,0,.9,'#fff')}c.restore()}
     c.restore()}},
-  fri:{like:'gir',name:'Friggitrice',cost:220,range:75,rate:.25,dmg:9,col:'#f2b23b',mode:'Raffica continua',dt:'Area intorno a sé',desc:'Olio bollente da tavola calda: schizza vicino, ma dove arriva frigge.',sp:'Danno altissimo a corto raggio',tx:'Viene dalla cucina di un diner sulla statale, dove l\'olio non lo cambiano dal 1974. Per questo fa così male.',
+  fri:{like:'gir',name:'Friggitrice',cost:220,range:90,rate:.25,dmg:9,col:'#f2b23b',mode:'Raffica continua',dt:'Area intorno a sé',desc:'Olio bollente da tavola calda: schizza vicino, ma dove arriva frigge.',sp:'Danno altissimo a corto raggio',tx:'Viene dalla cucina di un diner sulla statale, dove l\'olio non lo cambiano dal 1974. Per questo fa così male.',
    draw(c,lvl,ang,t,fl){c.save();const K='#24093a',GD='#ffd23b',L2=lvl>=2,L3=lvl>=3;c.lineJoin='round';c.lineCap='round';
     const B=(f,w)=>{c.fillStyle=f;c.fill();c.lineWidth=w||2.2;c.strokeStyle=K;c.stroke()};
     // piedini
@@ -981,7 +981,7 @@ window.WX_PART={
     // fiammelle davanti
     for(let i=0;i<n;i++){const a=t*3+i*TAU/n,sn=Math.sin(a);if(sn>0)fm(Math.cos(a)*17,6+sn*8,(.82+sn*.28)*fz*(1+Math.sin(t*13+i)*.1))}
     c.restore()}},
-  cir:{like:'mor',name:'Cannone del Circo',cost:220,range:270,rate:1.8,dmg:60,splash:70,col:'#e23b5a',mode:'Colpo singolo',dt:'Area pesante',desc:'Il cannone dell\'uomo proiettile: picchia meno della Cassaforte, ma ricarica svelto.',sp:'Mortaio rapido a lunga gittata',tx:'Sparito da un circo di passaggio a Las Vegas insieme all\'incasso della serata. L\'uomo proiettile si è licenziato la mattina dopo.',
+  cir:{like:'mor',name:'Cannone del Circo',cost:260,range:270,rate:1.8,dmg:60,splash:70,col:'#e23b5a',mode:'Colpo singolo',dt:'Area pesante',desc:'Il cannone dell\'uomo proiettile: picchia meno della Cassaforte, ma ricarica svelto.',sp:'Mortaio rapido a lunga gittata',tx:'Sparito da un circo di passaggio a Las Vegas insieme all\'incasso della serata. L\'uomo proiettile si è licenziato la mattina dopo.',
    draw(c,lvl,ang,t,fl){c.save();const K='#24093a',GD='#ffd23b',L2=lvl>=2,L3=lvl>=3;c.lineJoin='round';c.lineCap='round';
     const B=(f,w)=>{c.fillStyle=f;c.fill();c.lineWidth=w||2.2;c.strokeStyle=K;c.stroke()};
     // affusto
@@ -1197,7 +1197,7 @@ window.WX_PART={
     c.restore()}},
 
   /* ---------- 5. AMBULANZA (like off) ---------- */
-  amb:{like:'off',name:'Ambulanza',cost:250,range:190,rate:1,dmg:24,col:'#35c9b4',mode:'Automatico',dt:'Ripara le torrette lontane',
+  amb:{like:'off',name:'Ambulanza',cost:180,range:190,rate:1,dmg:24,col:'#35c9b4',mode:'Automatico',dt:'Ripara le torrette lontane',
    desc:'Un\'ambulanza "presa in prestito": rimette in sesto le torrette anche da lontano.',
    sp:'Ripara tanto e da molto lontano',
    tx:'Il dottore della banda non ha la laurea ma ha la sirena. Finora nessuna torretta si è lamentata.',
@@ -1425,9 +1425,9 @@ const TT={
   raz:{mode:'Semiautomatico',dt:'Danno ad area',name:'Cassa Razzi',cost:120,range:190,rate:1.5,dmg:32,splash:62,col:'#3b7be2',desc:'Una cassa di botti su ruote: razzi che esplodono ad area.'},
   tes:{mode:'Semiautomatico',dt:'Danno a catena',name:'Bobina Tesla',cost:150,range:140,rate:.85,dmg:18,chain:3,col:'#8a5bff',desc:'La bobina truccata fulmina i nemici a catena.'},
   spu:{mode:'Semiautomatico',dt:'Area + rallentamento',name:'Spumante',cost:90,range:130,rate:1.1,dmg:10,splash:58,slow:.5,col:'#f2b90c',desc:'Il secchiello del ghiaccio: tappi e schiuma che rallentano.'},
-  gir:{mode:'Raffica continua',dt:'Area intorno a sé',name:'Roulette di Fuoco',cost:180,range:98,rate:.25,dmg:5.5,col:'#ff8a3b',desc:'La roulette del casinò con la girandola accesa: scintille tutto intorno.'},
-  mor:{mode:'Colpo singolo',dt:'Area pesante',name:'Cassaforte',cost:260,range:300,rate:3,dmg:100,splash:85,col:'#444b66',desc:'Una cassaforte trasformata in mortaio: colpi devastanti.'},
-  idr:{mode:'Automatico',dt:'Singolo + rallentamento',name:'Idrante',cost:110,range:150,rate:.5,dmg:9,col:'#19a7c9',desc:'L\'idrante rosso del marciapiede: un getto continuo che frena chi colpisce.'},
+  gir:{mode:'Raffica continua',dt:'Area intorno a sé',name:'Roulette di Fuoco',cost:180,range:98,rate:.25,dmg:8,col:'#ff8a3b',desc:'La roulette del casinò con la girandola accesa: scintille tutto intorno.'},
+  mor:{mode:'Colpo singolo',dt:'Area pesante',name:'Cassaforte',cost:230,range:300,rate:3,dmg:100,splash:85,col:'#444b66',desc:'Una cassaforte trasformata in mortaio: colpi devastanti.'},
+  idr:{mode:'Automatico',dt:'Singolo + rallentamento',name:'Idrante',cost:90,range:150,rate:.5,dmg:9,col:'#19a7c9',desc:'L\'idrante rosso del marciapiede: un getto continuo che frena chi colpisce.'},
   slt:{mode:'Colpo singolo',dt:'Perforante a lunga gittata',name:'Slot Machine',cost:210,range:230,rate:1.9,dmg:70,col:'#b3267a',desc:'La slot del casinò: spara gettoni pesanti che bucano le corazze.'},
   off:{mode:'Automatico',dt:'Ripara le torrette vicine',name:'Officina',cost:140,range:150,rate:1,dmg:16,col:'#2fd27a',desc:'I meccanici della banda riparano da soli le torrette vicine.'}
 };
@@ -1475,7 +1475,7 @@ const BOSSES=[
   {n:'Leo',from:'di Velletri',col:'#e67e22',acc:'#9aa4b5',m:[['Dai ricci esce di tutto!','minions',0],['Cassetta degli attrezzi!','heal',0]]},
   {n:'Lollo',from:'il Breakdancer',col:'#00b8d4',acc:'#2d3436',m:[['Calcio in volo!','dash',3],['Granate tatuate!','area',3]]}
 ];
-const BCD=9,BAT=2.2,FBHP=5.5,lastBoss=()=>G.level===6&&G.mis===4&&!G.endless&&!G.daily;
+const BCD=9,BAT=2.2,FBHP=4.6,lastBoss=()=>G.level===6&&G.mis===4&&!G.endless&&!G.daily;
 function bossMove(e){
   const B=BOSSES[e.boss],[name,kind,dur]=B.m[e.mv++%2];
   ftext(e.x,e.y-56,name,'#fff');S.bossMove();
@@ -1816,17 +1816,17 @@ function update(dt){
   for(const e of G.enemies){
     if(e.hp<=0)continue;
     if(e.slow>0)e.slow-=dt;if(e.hit>0)e.hit-=dt;if(e.wt>0)e.wt-=dt;if(e.wet>0)e.wet-=dt;if(e.ct>0)e.ct-=dt;if(e.burn>0)e.burn-=dt;
-    if(e.fast>0)e.fast-=dt;
+    if(e.fast>0)e.fast-=dt;if(e.kb>0)e.kb-=dt;
     if(e.t==='scag'&&e.d>40){e.at=(e.at==null?1.5+Math.random()*2:e.at)-dt;if(e.at<=0){e.at=3;let tw=null,td=95;for(const t of G.towers){const q=Math.hypot(t.x-e.x,t.y-e.y);if(q<td&&!t.dead){td=q;tw=t}}
       if(tw){const dm=4+G.level*1.6;G.shots.push({k:'e',sx:e.x,sy:e.y-8,x:e.x,y:e.y,tx:tw.x,ty:tw.y,t:0,dur:.35,col:'#ffb08a',fn:()=>{if(!tw.dead)hurtTower(tw,dm)}})}}}
     if((e.t==='gnomo'||e.t==='kramp')&&e.d>40){e.at-=dt;if(e.at<=0){e.at=e.t==='gnomo'?BAT:1.6;const bo=e.t==='gnomo',rg=bo?190:78;let tw=null,td=rg;for(const t of G.towers){const q=Math.hypot(t.x-e.x,t.y-e.y);if(q<td&&!t.dead){td=q;tw=t}}
       if(tw){if(bo)G.shots.push({k:'e',sx:e.x,sy:e.y-10,x:e.x,y:e.y,tx:tw.x,ty:tw.y,t:0,dur:.4,col:BOSSES[e.boss].acc,fn:()=>{hurtTower(tw,8+G.level*4);burst(tw.x,tw.y,'#ff6b6b',6,90)}});else{hurtTower(tw,14+diff()*1.5);burst(tw.x,tw.y,'#ff6b6b',8,100)}}}}
-    if(e.t==='gnomo'&&e.d>60){if(lastBoss()&&!e.rage&&e.hp<e.max*.5){e.rage=1;e.sp*=1.25;G.shake=.6;announce('rage')}e.ab-=dt;if(e.ab<=0){e.ab=lastBoss()?(e.rage?4.5:6):BCD;bossMove(e)}}
+    if(e.t==='gnomo'&&e.d>60){if(lastBoss()&&!e.rage&&e.hp<e.max*.5){e.rage=1;e.sp*=1.25;G.shake=.6;announce('rage')}e.ab-=dt;if(e.ab<=0){e.ab=lastBoss()?(e.rage?5.5:7):BCD;bossMove(e)}}
     if(e.mk>0)e.mk-=dt;if(e.glue>0)e.glue-=dt;if(e.dotT>0){e.dotT-=dt;e.dotA=(e.dotA||0)+e.dot*dt;if(e.dotA>=5){const q=e.dotA;e.dotA=0;hurt(e,q,true)}}
     if(e.frz>0)e.frz-=dt;else e.d+=e.sp*(e.slow>0?(e.glue>0?.3:.5):1)*(e.fast>0?1.5:1)*dt;
     const p=pathPos(e.d);e.x=p.x;e.y=p.y;if(p.dx)e.dx=p.dx;
-    if(e.d>=PLEN&&e.boss!=null&&G.lives>ET[e.t].life){G.lives-=ET[e.t].life;e.d=0;G.shake=.4;S.leak();uiDirty=true;info('💥 '+BOSSES[e.boss].n+' ha rubato '+ET[e.t].life+' vite e riparte dall\'inizio: abbattilo!',4)}
-    else if(e.d>=PLEN){e.hp=0;G.lives-=ET[e.t].life;G.shake=.3;S.leak();burst(e.x,e.y,'#ff3b3b',16,120);uiDirty=true;
+    if(e.d>=PLEN&&e.boss!=null&&G.lives>ET[e.t].life){G.lives=Math.max(0,G.lives-ET[e.t].life);e.d=0;G.shake=.4;S.leak();uiDirty=true;info('💥 '+BOSSES[e.boss].n+' ha rubato '+ET[e.t].life+' vite e riparte dall\'inizio: abbattilo!',4)}
+    else if(e.d>=PLEN){e.hp=0;G.lives=Math.max(0,G.lives-ET[e.t].life);G.shake=.3;S.leak();burst(e.x,e.y,'#ff3b3b',16,120);uiDirty=true;
       if(G.lives<=0&&!G.over){G.lives=0;G.over=true;showEnd(false)}}
   }
   G.enemies=G.enemies.filter(e=>e.hp>0);
@@ -1888,7 +1888,7 @@ function update(dt){
     p.ang=Math.atan2(ey,ex);
     if(dist<=st+6){
       p.dead=true;if(p.wk&&WX[p.wk]||p.hs)elHit(p);
-      if(p.k==='pet'){const g=p.tg;let dm=p.dmg;if(p.wk==='bal'&&g.hp>g.max*.8)dm*=1.6;if(p.wk==='lsr'&&(g.boss!=null||g.t==='kramp'))dm*=2;if(p.cr)ftext(g.x,g.y-g.r-20,'CRITICO!','#ffd23b');if(p.mk)g.mk=3;hurt(g,dm,!!p.pc,p.src);if(p.sl)g.slow=Math.max(g.slow,p.sl);if(p.wk==='gom'&&g.hp>0){g.glue=Math.max(g.glue||0,p.sl);if(!g.shr){g.shr=1;g.armor*=.5}}if(p.wk==='est'&&g.hp>0&&g.boss==null&&g.d>14)g.d-=9;burst(p.tg.x,p.tg.y,'#ffd23b',4,90)}
+      if(p.k==='pet'){const g=p.tg;let dm=p.dmg;if(p.wk==='bal'&&g.hp>g.max*.8)dm*=1.6;if(p.wk==='lsr'&&(g.boss!=null||g.t==='kramp'))dm*=2;if(p.cr)ftext(g.x,g.y-g.r-20,'CRITICO!','#ffd23b');if(p.mk)g.mk=3;hurt(g,dm,!!p.pc,p.src);if(p.sl)g.slow=Math.max(g.slow,p.sl);if(p.wk==='gom'&&g.hp>0){g.glue=Math.max(g.glue||0,p.sl);if(!g.shr){g.shr=1;g.armor*=.5}}if(p.wk==='est'&&g.hp>0&&g.boss==null&&g.d>14&&!(g.kb>0)){g.d-=9;g.kb=.9}burst(p.tg.x,p.tg.y,'#ffd23b',4,90)}
       else if(p.k==='raz'){splash(p.tx,p.ty,p.spl,p.dmg,false,'raz');if(p.wk==='bzk'&&p.tg&&p.tg.hp>0)hurt(p.tg,p.dmg,false,'raz');if(p.wk==='din'){const X=p.tx,Y=p.ty,R=p.spl,D=p.dmg*.6;G.shots.push({k:'e',sx:X,sy:Y,tx:X+rnd(-14,14),ty:Y+rnd(-14,14),x:X,y:Y,t:0,dur:.45,col:'#e23b3b',fn:()=>{splash(X,Y,R,D,false,'raz');firework(X,Y,false);S.boom()}})}if(ab(p.wk||'raz',1))splash(p.tx,p.ty,p.spl*1.35,p.dmg*.5,false,'raz');firework(p.tx,p.ty,false);S.boom()}
       else{splash(p.tx,p.ty,p.spl,p.dmg,ab(p.wk||'spu',0)?4.4:2.2,'spu');if(p.wk==='gel'||p.wk==='gra')for(const e of G.enemies){if(e.hp>0&&e.d>0&&Math.hypot(e.x-p.tx,e.y-p.ty)<=p.spl+e.r){if(p.wk==='gel')e.glue=Math.max(e.glue||0,2.6);else e.frz=Math.max(e.frz||0,e.boss==null?.7:.25)}}for(let i=0;i<14;i++){const a=rnd(0,TAU),s=rnd(20,p.spl*1.6);part(p.tx,p.ty,Math.cos(a)*s,Math.sin(a)*s,rnd(.4,.8),pick(['#fff','#fff3c4','#d7fbe8']),rnd(4,8))}S.fizz()}
     }else{
@@ -3025,7 +3025,7 @@ function wpick(a,rf){let t=0;for(const x of a)t+=RAR[rf(x)].w;let r=Math.random(
 function rarTag(d,r){d.dataset.r=r;d.style.setProperty('--rc',RAR[r].c);d.style.setProperty('--rg',RAR[r].g);const u=document.createElement('u');u.className='rr';u.textContent=RAR[r].n;d.append(u)}
 function rollCard(){const r=Math.random();
   if(r>.88){const lk=TK.filter(k=>!isUnl(k));if(lk.length)return{k:wpick(lk,k=>WRAR[k]),n:1,nw:1}}
-  if(r>.76&&r<=.88){const its=[];for(const o in ITR)LOOKOPT[o].o.forEach((v,i)=>{if(!itOk(o,i))its.push([o,i])});if(its.length){const x=wpick(its,x=>itRar(x[0],x[1]));return{k:'item',o:x[0],i:x[1]}}}
+  if(r>.76&&r<=.88){const its=[];for(const o in ITR)LOOKOPT[o].o.forEach((v,i)=>{if(!itOk(o,i,cls()))its.push([o,i])});if(its.length){const x=wpick(its,x=>itRar(x[0],x[1]));return{k:'item',o:x[0],i:x[1]}}}
   if(r<.3){const v=pick([100,100,150,150,200,300,500]);return{k:'coin',n:v}}
   if(r<.5)return{k:heroOk('mamma')&&Math.random()<.5?'mamma':'santa',n:1};
   return{k:wpick(TK.filter(isUnl),k=>WRAR[k]),n:Math.random()<.35?2:1}}
