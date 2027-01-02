@@ -122,7 +122,7 @@ body.inmenu #bar{display:none}body.inmenu #hud .stat,body.inmenu #hud .hb:not(#m
     <div id="tut" style="display:none"></div>
     <div id="panel">
       <h3 id="pt"></h3><p id="pd" style="display:none"></p>
-      <div class="row"><button id="up"></button><button id="rep"></button><button id="sell"></button><button id="pi" style="flex:none;width:38px" title="Dettagli">ⓘ</button><button id="cl" style="flex:none;width:38px">✕</button></div>
+      <div class="row"><button id="up"></button><button id="rep"></button><button id="sell"></button><button id="pi" style="flex:none;width:38px;color:#14082e;font-size:17px" title="Dettagli">ⓘ</button><button id="cl" style="flex:none;width:38px">✕</button></div>
     </div>
     <div class="ov" id="ovStart" style="justify-content:flex-start">
       <h1 style="margin-top:8px">SEXY ISLAND</h1>
@@ -1296,7 +1296,7 @@ function render(){
   // griglia di costruzione
   if(build){ctx.fillStyle='#19a34a22';ctx.strokeStyle='#19a34a55';ctx.lineWidth=1;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!blocked[r][c]&&!towerAt(c,r)){rr(ctx,c*CS+3,r*CS+3,CS-6,CS-6,8);ctx.fill();ctx.stroke()}}
   // gittata
-  const showR=(x,y,r,ok)=>{ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=ok?'#ffffff22':'#ff3b3b22';ctx.fill();ctx.strokeStyle=ok?'#ffd23b':'#ff3b3b';ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.stroke();ctx.setLineDash([])};
+  const showR=(x,y,r,ok)=>{const col=ok?'#ffd23b':'#ff3b3b',pu=.5+.5*Math.sin(performance.now()/260);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,TAU);const gr=ctx.createRadialGradient(x,y,r*.35,x,y,r);gr.addColorStop(0,ok?'rgba(255,210,59,.08)':'rgba(255,59,59,.1)');gr.addColorStop(1,ok?'rgba(255,210,59,'+(.3+.1*pu)+')':'rgba(255,59,59,.38)');ctx.fillStyle=gr;ctx.fill();ctx.strokeStyle='#000000aa';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=4.5;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=4.5;ctx.setLineDash([14,9]);ctx.lineDashOffset=-performance.now()/45;ctx.stroke();ctx.restore()};
   if(sel)showR(sel.x,sel.y,stat(sel).range,true);
   if(build&&hover){const ok=canBuild(hover.c,hover.r);showR(hover.c*CS+30,hover.r*CS+30,TT[build].range,ok);ctx.globalAlpha=.6;ctx.save();ctx.translate(hover.c*CS+30,hover.r*CS+30);drawTower(ctx,build,1,-Math.PI/2,t,0);ctx.restore();ctx.globalAlpha=1}
   // ordinamento per profondità
