@@ -1,0 +1,245 @@
+/* ==========================================================================
+   IL COLPO: AMERICA · direzione artistica "ALBO DI RAPINA"
+   base.css · variabili e classi base che i tre grafici DEVONO usare.
+   Regole complete in concetto.md. Prefisso delle classi: f- (fumetto),
+   scelto per non scontrarsi con le classi già presenti nel gioco.
+   Caricare prima font.css (i due @font-face del gioco), poi questo file.
+   Niente sfumature di volume, niente bagliori, niente tratteggi.
+   ========================================================================== */
+
+/* ---------- 1. PALETTE: due varianti, stessi ruoli ---------- */
+/* A · NOTTE DEL COLPO: pagina scura (blu notte), vignette in carta avorio. */
+.pal-a{
+  --fondo:#10243a;      /* la pagina e le canaline fra le vignette */
+  --fondo-2:#1c3a57;    /* mezzo tono del fondo (barre, zone spente) */
+  --carta:#f6eedb;      /* riempimento di vignette, nuvolette, carte */
+  --carta-2:#e3d6b8;    /* mezzo tono della carta (zone in ombra, disattivi) */
+  --ink:#0b0f17;        /* inchiostro: tutti i bordi, le ombre piene, il testo su carta */
+  --accento:#ffc41f;    /* giallo nastro: azione principale, didascalie, selezione */
+  --pericolo:#ff4a38;   /* rosso sirena: vite, sangue accumulato, avvisi, boss */
+  --pericolo-testo:#c4271a; /* lo stesso rosso, più scuro: SOLO quando il rosso è scritta o filetto sopra la carta (timbri) */
+  --premio:#2fcf9f;     /* verde smeraldo: bottino, gemme, conferme, "fatto" */
+  /* inchiostri di servizio: SOLO per gli elementi delle armi, mai per l'interfaccia */
+  --fuoco:#ff8a1f; --elettro:#6f9bff; --ghiaccio:#9be3ff;
+  /* testo da usare sopra ogni colore (contrasto verificato, vedi concetto.md) */
+  --su-fondo:var(--carta); --su-carta:var(--ink); --su-accento:var(--ink);
+  --su-pericolo:var(--ink); --su-premio:var(--ink); --su-elettro:var(--ink);
+  --tit-su-fondo:var(--accento);   /* colore dei titoli appoggiati sulla pagina */
+  --pt-fondo:#f6eedb24;            /* puntini del retino sopra il fondo */
+  --pt-carta:#0b0f1730;            /* puntini del retino sopra la carta */
+}
+/* B · ALBO D'EPOCA: pagina chiara (carta paglierina), stampa calda a quattro colori. */
+.pal-b{
+  --fondo:#ecd7a6;
+  --fondo-2:#dcc084;
+  --carta:#fcf6e6;
+  --carta-2:#efe2c2;
+  --ink:#2a1a12;        /* seppia scura */
+  --accento:#f3a01b;    /* senape */
+  --pericolo:#cc3018;   /* rosso pomodoro */
+  --pericolo-testo:#cc3018;
+  --premio:#0f7378;     /* petrolio */
+  --fuoco:#e8641a; --elettro:#3a5fc4; --ghiaccio:#7fc8d8;
+  --su-fondo:var(--ink); --su-carta:var(--ink); --su-accento:var(--ink);
+  --su-pericolo:var(--carta); --su-premio:var(--carta); --su-elettro:var(--carta);
+  --tit-su-fondo:var(--pericolo);
+  --pt-fondo:#2a1a1222;
+  --pt-carta:#2a1a122e;
+}
+
+/* ---------- 2. MISURE E FORME CONDIVISE ---------- */
+.pal-a,.pal-b{
+  --bordo:3px;          /* bordo di ogni vignetta, pulsante, carta */
+  --bordo-s:2.5px;      /* bordo dei pezzi piccoli: didascalie, barre, cartellini */
+  --ombra:4px;          /* ombra piena, in basso a destra, attaccata al bordo */
+  --canalina:10px;      /* spazio fra due vignette */
+  --T:'Bungee',system-ui,sans-serif;               /* titoli, numeri, onomatopee */
+  --F:'Fredoka',system-ui,-apple-system,sans-serif; /* testi */
+  --t-xs:13px; --t-s:15px; --t-m:17px; --t-l:22px; --t-xl:30px; --t-xxl:44px;
+  /* tre forme "tirate a mano": i lati non sono paralleli (scarti in px, non in %) */
+  --forma-1:polygon(0 3px,100% 0,calc(100% - 2px) calc(100% - 1px),2px 100%);
+  --forma-2:polygon(2px 0,calc(100% - 1px) 2px,100% 100%,0 calc(100% - 3px));
+  --forma-3:polygon(0 1px,calc(100% - 3px) 0,100% calc(100% - 2px),3px 100%);
+  --scoppio-1:polygon(48.5% 0%,57.1% 17.1%,72.4% 4.9%,73.4% 20.1%,89.9% 19.1%,83.6% 34.3%,96.2% 40.3%,87.6% 49.7%,93.9% 60.5%,82.0% 65.8%,91.0% 84.2%,73.1% 77.8%,71.5% 97.4%,57.9% 85.8%,48.8% 100%,42.5% 83.9%,28.3% 93.0%,29.1% 77.3%,12.8% 79.9%,16.8% 65.0%,0% 61.4%,15.8% 50.8%,1.2% 38.7%,19.7% 35.6%,15.4% 21.1%,28.1% 23.0%,26.7% 0.5%,42.6% 17.5%);
+  --scoppio-2:polygon(49.0% 0%,57.7% 9.9%,66.8% 2.1%,69.9% 17.1%,82.4% 10.6%,82.1% 22.0%,94.8% 24.0%,85.1% 36.6%,96.4% 41.0%,89.4% 49.3%,98.5% 59.1%,87.9% 63.6%,90.0% 73.7%,81.3% 77.2%,82.9% 90.0%,68.9% 81.6%,68.4% 100%,57.5% 91.9%,50.5% 100%,42.4% 90.4%,33.1% 98.2%,29.4% 86.7%,17.4% 88.2%,19.2% 76.3%,8.8% 73.3%,15.4% 63.2%,0% 58.0%,10.0% 49.9%,0% 41.4%,13.6% 37.4%,6.6% 23.7%,18.7% 23.0%,18.8% 12.2%,28.8% 13.0%,33.5% 2.4%,43.6% 13.3%);
+  --scoppio-3:polygon(48.2% 2.4%,59.2% 22.1%,75.0% 11.6%,74.3% 29.1%,100% 26.8%,79.2% 46.2%,94.2% 56.1%,79.6% 64.2%,85.8% 79.4%,66.0% 75.5%,63.7% 100%,50.2% 85.0%,34.9% 95.9%,32.7% 79.0%,15.8% 78.6%,23.6% 63.2%,0% 56.6%,14.0% 45.4%,0% 24.9%,28.7% 30.9%,22.5% 9.6%,40.6% 14.7%);
+  /* contorno d'inchiostro per le scritte (12 ombre a 2.5px: funziona ovunque) */
+  --contorno:2.5px 0 0 var(--ink),-2.5px 0 0 var(--ink),0 2.5px 0 var(--ink),0 -2.5px 0 var(--ink),1.8px 1.8px 0 var(--ink),-1.8px 1.8px 0 var(--ink),1.8px -1.8px 0 var(--ink),-1.8px -1.8px 0 var(--ink),2.3px 1px 0 var(--ink),-2.3px 1px 0 var(--ink),2.3px -1px 0 var(--ink),-2.3px -1px 0 var(--ink);
+}
+
+/* ---------- 3. PAGINA ---------- */
+.f-pagina{position:relative;background:var(--fondo);color:var(--su-fondo);font-family:var(--F);font-weight:600;font-size:var(--t-s);line-height:1.3;padding:12px;display:flex;flex-direction:column;gap:var(--canalina);box-sizing:border-box;overflow:hidden;isolation:isolate}
+.f-pagina *,.f-pagina *::before,.f-pagina *::after{box-sizing:border-box}
+.f-pagina button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ---------- 4. RETINO (puntini da stampa) ---------- */
+/* Solo l'immagine dei puntini: il colore di base lo mette l'elemento. Variabili: --pt colore, --p passo, --r raggio. */
+.f-retino{--pt:var(--pt-carta);--p:7px;--r:1.3px;background-image:radial-gradient(circle,var(--pt) 0 var(--r),#0000 calc(var(--r) + .6px)),radial-gradient(circle,var(--pt) 0 var(--r),#0000 calc(var(--r) + .6px));background-size:var(--p) var(--p);background-position:0 0,calc(var(--p)/2) calc(var(--p)/2)}
+.f-retino.f-fitto{--p:5px;--r:1.1px}
+.f-retino.f-largo{--p:11px;--r:2.4px}
+.f-retino.f-su-fondo{--pt:var(--pt-fondo)}
+.f-retino.f-pieno{--pt:var(--ink)}
+/* Mezzatinta: strato decorativo che sfuma (puntini grossi vicino all'angolo, piccoli più lontano). Mettere dentro un elemento position:relative. */
+.f-mezzatinta{position:absolute;inset:0;pointer-events:none;z-index:-1;--pt:var(--pt-carta);--da:to top left}
+.f-mezzatinta::before,.f-mezzatinta::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,var(--pt) 0 var(--r),#0000 calc(var(--r) + .6px)),radial-gradient(circle,var(--pt) 0 var(--r),#0000 calc(var(--r) + .6px));background-size:8px 8px;background-position:0 0,4px 4px}
+.f-mezzatinta::before{--r:2.6px;-webkit-mask:linear-gradient(var(--da),#000 0,#0000 38%);mask:linear-gradient(var(--da),#000 0,#0000 38%)}
+.f-mezzatinta::after{--r:1.3px;-webkit-mask:linear-gradient(var(--da),#0000 18%,#000 34%,#0000 72%);mask:linear-gradient(var(--da),#0000 18%,#000 34%,#0000 72%)}
+.f-mezzatinta.f-su-fondo{--pt:var(--pt-fondo)}
+.f-mezzatinta.f-da-basso{--da:to top}
+.f-mezzatinta.f-da-alto-sx{--da:to bottom right}
+
+/* ---------- 5. VIGNETTA (sostituisce toppe, riquadri e pannelli cuciti) ---------- */
+/* Due strati: inchiostro (con l'ombra piena attaccata) e carta. Il contenuto resta libero sopra. */
+.f-vig{position:relative;isolation:isolate;--forma:var(--forma-1);--riemp:var(--carta);color:var(--su-carta);padding:12px 14px;margin:0 var(--ombra) var(--ombra) 0}
+.f-vig::before{content:'';position:absolute;inset:0 calc(-1*var(--ombra)) calc(-1*var(--ombra)) 0;background:var(--ink);clip-path:var(--forma);z-index:-2}
+.f-vig::after{content:'';position:absolute;inset:var(--bordo);background:var(--riemp);clip-path:var(--forma);z-index:-1}
+.f-vig.f-v2{--forma:var(--forma-2)}
+.f-vig.f-v3{--forma:var(--forma-3)}
+.f-vig.f-accento{--riemp:var(--accento);color:var(--su-accento)}
+.f-vig.f-pericolo{--riemp:var(--pericolo);color:var(--su-pericolo)}
+.f-vig.f-premio{--riemp:var(--premio);color:var(--su-premio)}
+.f-vig.f-notte{--riemp:var(--fondo-2);color:var(--su-fondo)}
+.f-vig.f-ombrata{--riemp:var(--carta-2)}
+/* disegno a tutta vignetta (canvas, svg, scena): riempie fino al bordo e segue la stessa forma */
+.f-vig>.f-arte{position:absolute;inset:var(--bordo);clip-path:var(--forma);z-index:0;overflow:hidden;isolation:isolate;background:var(--riemp)}
+.f-vig>:not(.f-arte):not(.f-mezzatinta){position:relative;z-index:1}
+/* vignetta selezionata: secondo filetto d'accento dentro il bordo, mai bagliori */
+.f-vig.f-scelta::after{box-shadow:inset 0 0 0 4px var(--accento),inset 0 0 0 6.5px var(--ink)}
+.f-vig.f-scelta>.f-arte::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 4px var(--accento),inset 0 0 0 6.5px var(--ink)}
+
+/* ---------- 6. PULSANTE ---------- */
+/* Una vignetta piccola che sporge: colore pieno, etichetta in Bungee, ombra piena che si schiaccia al tocco. */
+.f-pagina .f-btn,.f-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:9px 18px 8px;margin:0 var(--ombra) var(--ombra) 0;font-family:var(--T);font-weight:400;font-size:var(--t-m);line-height:1.1;letter-spacing:.02em;text-transform:uppercase;text-align:center;color:var(--su-accento);--riemp:var(--accento);--forma:var(--forma-2);border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .06s}
+.f-btn::before{content:'';position:absolute;inset:0 calc(-1*var(--ombra)) calc(-1*var(--ombra)) 0;background:var(--ink);clip-path:var(--forma);z-index:-2;transition:inset .06s}
+.f-btn::after{content:'';position:absolute;inset:var(--bordo);background:var(--riemp);clip-path:var(--forma);z-index:-1}
+.f-btn:active{transform:translate(3px,3px)}
+.f-btn:active::before{inset:0 -1px -1px 0}
+.f-btn.f-grande{min-height:64px;font-size:var(--t-xl);padding:10px 26px;--forma:var(--forma-1)}
+.f-btn.f-piccolo{min-height:40px;font-size:var(--t-s);padding:6px 12px}
+.f-btn.f-carta{--riemp:var(--carta);color:var(--su-carta)}
+.f-btn.f-pericolo{--riemp:var(--pericolo);color:var(--su-pericolo)}
+.f-btn.f-premio{--riemp:var(--premio);color:var(--su-premio)}
+.f-btn.f-largo{display:flex;width:calc(100% - var(--ombra))}
+/* spento: carta ombrata con retino fitto, mai la sola trasparenza */
+.f-btn:disabled,.f-btn.f-spento{color:color-mix(in srgb,var(--ink) 62%,var(--carta-2));cursor:default;transform:none}
+.f-btn:disabled::after,.f-btn.f-spento::after{background:radial-gradient(circle,var(--pt-carta) 0 1.1px,#0000 1.7px) 0 0/5px 5px,radial-gradient(circle,var(--pt-carta) 0 1.1px,#0000 1.7px) 2.5px 2.5px/5px 5px,var(--carta-2)}
+.f-btn:disabled::before,.f-btn.f-spento::before{inset:0 -2px -2px 0}
+
+/* ---------- 7. DIDASCALIA (sostituisce nastri e fiocchi) ---------- */
+/* Il riquadro del narratore: rettangolo pieno, squadrato, un filo storto. */
+.f-dida{display:inline-block;position:relative;padding:4px 10px 3px;background:var(--accento);color:var(--su-accento);border:var(--bordo-s) solid var(--ink);box-shadow:2.5px 2.5px 0 var(--ink);font-family:var(--F);font-weight:700;font-size:var(--t-xs);line-height:1.2;letter-spacing:.05em;text-transform:uppercase;transform:rotate(-1deg)}
+.f-dida.f-carta{background:var(--carta);color:var(--su-carta)}
+.f-dida.f-ink{background:var(--ink);color:var(--carta)}
+.f-dida.f-pericolo{background:var(--pericolo);color:var(--su-pericolo)}
+.f-dida.f-premio{background:var(--premio);color:var(--su-premio)}
+.f-dida.f-grande{font-family:var(--T);font-weight:400;font-size:var(--t-m);padding:5px 12px 4px;letter-spacing:.03em}
+/* didascalia agganciata all'angolo in alto a sinistra di una vignetta, a cavallo del bordo */
+.f-vig>.f-dida.f-angolo{position:absolute;left:10px;top:-11px;z-index:2}
+
+/* ---------- 8. NUVOLETTA ---------- */
+.f-nuv{position:relative;display:inline-block;max-width:260px;padding:9px 14px 10px;background:var(--carta);color:var(--ink);border:var(--bordo) solid var(--ink);border-radius:22px 26px 24px 20px/20px 22px 26px 24px;font-family:var(--F);font-weight:700;font-size:var(--t-s);line-height:1.25;text-align:center}
+/* codino: di base in basso a sinistra; f-coda-dx in basso a destra; f-coda-su in alto a sinistra */
+.f-nuv::before,.f-nuv::after{content:'';position:absolute;left:26px;top:100%;width:22px;height:20px;clip-path:polygon(0 0,100% 0,18% 100%)}
+.f-nuv::before{background:var(--ink)}
+.f-nuv::after{background:var(--carta);left:29.5px;top:calc(100% - 4px);width:15px;height:15px}
+.f-nuv.f-coda-dx::before,.f-nuv.f-coda-dx::after{left:auto;right:26px;clip-path:polygon(0 0,100% 0,82% 100%)}
+.f-nuv.f-coda-dx::after{right:29.5px}
+.f-nuv.f-coda-su::before,.f-nuv.f-coda-su::after{top:auto;bottom:100%;clip-path:polygon(0 100%,100% 100%,18% 0)}
+.f-nuv.f-coda-su::after{bottom:calc(100% - 4px)}
+.f-nuv.f-senza-coda::before,.f-nuv.f-senza-coda::after{display:none}
+/* nuvoletta urlata (avvisi): scoppio a punte, testo in Bungee */
+.f-urlo{position:relative;isolation:isolate;display:inline-grid;place-items:center;padding:26px 34px;font-family:var(--T);font-size:var(--t-m);line-height:1.05;text-transform:uppercase;text-align:center;color:var(--ink);--riemp:var(--carta)}
+.f-urlo::before{content:'';position:absolute;inset:0;background:var(--ink);clip-path:var(--scoppio-2);z-index:-2}
+.f-urlo::after{content:'';position:absolute;inset:5px 6px;background:var(--riemp);clip-path:var(--scoppio-2);z-index:-1}
+.f-urlo.f-pericolo{--riemp:var(--pericolo);color:var(--su-pericolo)}
+.f-urlo.f-accento{--riemp:var(--accento)}
+
+/* ---------- 9. TITOLI ---------- */
+.f-tit{margin:0;font-family:var(--T);font-weight:400;font-size:var(--t-xl);line-height:.98;letter-spacing:.01em;text-transform:uppercase;color:var(--tit-su-fondo);text-shadow:var(--contorno),3px 6px 0 var(--ink);transform:rotate(-2deg)}
+.f-tit.f-xxl{font-size:var(--t-xxl);text-shadow:var(--contorno),4px 8px 0 var(--ink)}
+.f-tit.f-l{font-size:var(--t-l);text-shadow:var(--contorno),2px 4.5px 0 var(--ink)}
+.f-tit.f-accento{color:var(--accento)}
+.f-tit.f-carta{color:var(--carta)}
+.f-tit.f-pericolo{color:var(--pericolo)}
+.f-tit.f-premio{color:var(--premio)}
+/* titolo piatto da usare DENTRO una vignetta di carta (senza contorno): inchiostro o rosso pieno */
+.f-tit-piatto{margin:0;font-family:var(--T);font-weight:400;font-size:var(--t-l);line-height:1.02;text-transform:uppercase;color:var(--ink)}
+/* riga sopra il titolo, come l'occhiello di un giornale */
+.f-occhiello{font-family:var(--F);font-weight:700;font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- 10. ONOMATOPEA ---------- */
+/* Scritta urlata: una per schermata al massimo (in partita: una per volta). */
+.f-ono{display:inline-block;font-family:var(--T);font-weight:400;font-size:var(--t-xl);line-height:.9;letter-spacing:.02em;text-transform:uppercase;color:var(--accento);text-shadow:var(--contorno),4px 6px 0 var(--ink);transform:rotate(-7deg) skewX(-6deg)}
+.f-ono.f-pericolo{color:var(--pericolo)}
+.f-ono.f-premio{color:var(--premio)}
+.f-ono.f-carta{color:var(--carta)}
+.f-ono b{font-weight:400;font-size:1.28em}            /* lettera più grossa (la prima o l'ultima) */
+.f-ono small{display:block;font-family:var(--F);font-weight:700;font-size:var(--t-xs);letter-spacing:.06em;color:var(--carta);text-shadow:var(--contorno);margin-top:5px}
+/* scoppio pieno dietro a un'onomatopea o a un prezzo */
+.f-scoppio{position:relative;isolation:isolate;display:inline-grid;place-items:center;padding:30px 38px;--riemp:var(--pericolo);--sc:var(--scoppio-1)}
+.f-scoppio::before{content:'';position:absolute;inset:0;background:var(--ink);clip-path:var(--sc);z-index:-2}
+.f-scoppio::after{content:'';position:absolute;inset:6px 7px;background:var(--riemp);clip-path:var(--sc);z-index:-1}
+.f-scoppio.f-accento{--riemp:var(--accento)}
+.f-scoppio.f-carta{--riemp:var(--carta)}
+.f-scoppio.f-premio{--riemp:var(--premio)}
+.f-scoppio.f-s3{--sc:var(--scoppio-3)}
+
+/* ---------- 11. LINEE CINETICHE ---------- */
+/* Raggiera di messa a fuoco: strato decorativo dietro a un personaggio o a un premio. Ferma, o al massimo una rotazione lenta. */
+.f-raggi{position:absolute;inset:-20%;pointer-events:none;z-index:-1;--lc:var(--ink);background:repeating-conic-gradient(from 3deg,var(--lc) 0 1.1deg,#0000 1.1deg 5deg,var(--lc) 5deg 5.5deg,#0000 5.5deg 12deg,var(--lc) 12deg 13.6deg,#0000 13.6deg 19deg);-webkit-mask:radial-gradient(closest-side,#0000 34%,#000 80%);mask:radial-gradient(closest-side,#0000 34%,#000 80%)}
+/* raggiera piena a due toni (per i ritratti e i premi) */
+.f-raggiera{position:absolute;inset:-30%;pointer-events:none;z-index:-1;--c1:var(--accento);--c2:var(--carta);background:repeating-conic-gradient(from 4deg,var(--c1) 0 9deg,var(--c2) 9deg 18deg)}
+/* linee di velocità orizzontali: vanno dal lato da cui "arriva" l'oggetto */
+.f-cine{position:absolute;inset:0;pointer-events:none;z-index:-1;--lc:var(--ink);background:repeating-linear-gradient(0deg,#0000 0 6px,var(--lc) 6px 8px,#0000 8px 19px,var(--lc) 19px 20px,#0000 20px 27px,var(--lc) 27px 30px,#0000 30px 41px);-webkit-mask:linear-gradient(to right,#000,#0000 85%);mask:linear-gradient(to right,#000,#0000 85%)}
+.f-cine.f-da-dx{-webkit-mask:linear-gradient(to left,#000,#0000 85%);mask:linear-gradient(to left,#000,#0000 85%)}
+
+/* ---------- 12. BARRE ---------- */
+/* Barra piena: bordo d'inchiostro, colore piatto, vuoto in carta con retino. */
+.f-barra{position:relative;height:18px;border:var(--bordo-s) solid var(--ink);background:radial-gradient(circle,var(--pt-carta) 0 1.1px,#0000 1.7px) 0 0/5px 5px,var(--carta-2);transform:skewX(-10deg);overflow:hidden;--col:var(--premio)}
+.f-barra>i{display:block;height:100%;width:var(--v,50%);background:var(--col);border-right:var(--bordo-s) solid var(--ink)}
+.f-barra.f-pericolo{--col:var(--pericolo)}
+.f-barra.f-accento{--col:var(--accento)}
+/* Barra a tacche (statistiche da 1 a 5): <span class="f-tacche" style="--n:3"><i></i>x5</span>, piene le prime n con la classe f-on */
+.f-tacche{display:inline-flex;gap:4px;--col:var(--accento)}
+.f-tacche>i{display:block;width:26px;height:14px;border:var(--bordo-s) solid var(--ink);background:var(--carta-2);transform:skewX(-14deg)}
+.f-tacche>i.f-on{background:var(--col)}
+
+/* ---------- 13. PEZZI PICCOLI ---------- */
+/* Bollo: tondo con bordo d'inchiostro, per icone, ritratti e numeri. */
+.f-bollo{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:var(--bordo) solid var(--ink);background:var(--accento);color:var(--su-accento);font-family:var(--T);font-size:var(--t-s);line-height:1;box-shadow:2.5px 2.5px 0 var(--ink);overflow:hidden;flex:none}
+/* Ritratto a mezzo busto dentro un bollo: per le figure intere di figure.js (FIG.banda). Mettere data-k con la sigla del personaggio:
+   <span class="f-bollo" style="width:56px;height:56px"><img class="f-busto" data-k="res" src="..."></span> */
+.f-bollo{position:relative}
+.f-bollo>img.f-busto{position:absolute;left:50%;top:var(--ty,9%);height:270%;width:auto;max-width:none;transform:translateX(calc(-1*var(--tx,50%)))}
+img.f-busto[data-k="res"]{--tx:41%} img.f-busto[data-k="pic"]{--tx:50%} img.f-busto[data-k="mec"]{--tx:40%;--ty:3%}
+img.f-busto[data-k="tat"]{--tx:47%;--ty:-24%} img.f-busto[data-k="cas"]{--tx:52%} img.f-busto[data-k="aut"]{--tx:36%} img.f-busto[data-k="art"]{--tx:37%;--ty:-2%}
+/* Contorno d'inchiostro per le figure del gioco che non hanno bordo (boss, scagnozzi, torrette). SOLO per gli esempi fermi in HTML:
+   nel gioco vero il contorno si prepara una volta sola su una tela nascosta, mai con filtri a ogni fotogramma. */
+img.f-contorno{filter:drop-shadow(1.6px 0 0 var(--ink)) drop-shadow(-1.6px 0 0 var(--ink)) drop-shadow(0 1.6px 0 var(--ink)) drop-shadow(0 -1.6px 0 var(--ink))}
+/* Cartellino delle prove: prezzi, quantità, contatori. Angoli tagliati a sinistra e foro. */
+.f-tag{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 10px 2px 24px;font-family:var(--T);font-size:var(--t-s);line-height:1;color:var(--ink);--riemp:var(--carta);--tg:polygon(11px 0,100% 0,100% 100%,11px 100%,0 calc(100% - 9px),0 9px)}
+.f-tag::before{content:'';position:absolute;inset:0 -2.5px -2.5px 0;background:var(--ink);clip-path:var(--tg);z-index:-2}
+.f-tag::after{content:'';position:absolute;inset:2.5px;background:radial-gradient(circle at 9px 50%,var(--ink) 0 3px,#0000 3.6px),var(--riemp);clip-path:var(--tg);z-index:-1}
+.f-tag.f-accento{--riemp:var(--accento)}
+.f-tag.f-pericolo{--riemp:var(--pericolo);color:var(--su-pericolo)}
+.f-tag.f-premio{--riemp:var(--premio);color:var(--su-premio)}
+/* Nastro della polizia: contenuti chiusi, avvisi. Sempre inclinato, mai più di uno per schermata. */
+.f-nastro{display:block;padding:5px 0 4px;background:var(--accento);color:var(--ink);border-top:var(--bordo-s) solid var(--ink);border-bottom:var(--bordo-s) solid var(--ink);font-family:var(--T);font-size:var(--t-xs);line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-align:center;transform:rotate(-4deg)}
+/* Timbro: solo sopra la carta, inclinato. */
+.f-timbro{display:inline-block;padding:3px 9px 1px;border:3px solid var(--pericolo-testo);color:var(--pericolo-testo);font-family:var(--T);font-size:var(--t-m);line-height:1.1;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-9deg);background:none}
+.f-timbro.f-premio{border-color:var(--premio);color:var(--premio)}
+.f-timbro.f-ink{border-color:var(--ink);color:var(--ink)}
+
+/* ---------- 14. BARRA DI NAVIGAZIONE IN BASSO ---------- */
+/* Tre linguette da schedario: quella attiva è d'accento e sale di 8px. */
+.f-schede{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;align-items:end;padding:0 8px;border-bottom:6px solid var(--ink);background:none}
+.f-schede>button,.f-scheda{position:relative;isolation:isolate;min-height:58px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--T);font-size:12.5px;line-height:1.05;text-transform:uppercase;color:var(--ink);--riemp:var(--carta-2);--lg:polygon(9px 0,calc(100% - 9px) 0,100% 11px,100% 100%,0 100%,0 11px)}
+.f-schede>button::before,.f-scheda::before{content:'';position:absolute;inset:0;background:var(--ink);clip-path:var(--lg);z-index:-2}
+.f-schede>button::after,.f-scheda::after{content:'';position:absolute;inset:3px 3px 0 3px;background:var(--riemp);clip-path:var(--lg);z-index:-1}
+.f-schede>button.f-on,.f-scheda.f-on{--riemp:var(--accento);min-height:68px;font-size:13.5px}
+
+/* ---------- 15. MOVIMENTO ---------- */
+/* Solo transform e opacity. L'entrata tipica: la vignetta "sbatte" sulla pagina. */
+@keyframes f-sbatte{0%{transform:scale(1.25) rotate(-3deg);opacity:0}60%{transform:scale(.97) rotate(.6deg);opacity:1}100%{transform:none}}
+.f-entra{animation:f-sbatte .22s cubic-bezier(.2,.9,.3,1.2) both}
+@media (prefers-reduced-motion:reduce){.f-entra{animation:none}}

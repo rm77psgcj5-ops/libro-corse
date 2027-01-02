@@ -1,0 +1,46 @@
+{
+ "pet": {
+  "oggi_ferma_1": 0.2849,
+  "oggi_sparo_1": 0.3049,
+  "fum_ferma_1": 0.4496,
+  "fum_sparo_1": 0.4422,
+  "oggi_ferma_3": 0.4226,
+  "oggi_sparo_3": 0.4301,
+  "fum_ferma_3": 0.4815,
+  "fum_sparo_3": 0.5138
+ },
+ "tes": {
+  "oggi_ferma_1": 0.1908,
+  "oggi_sparo_1": 0.1944,
+  "fum_ferma_1": 0.2813,
+  "fum_sparo_1": 0.3388,
+  "oggi_ferma_3": 0.3898,
+  "oggi_sparo_3": 0.3741,
+  "fum_ferma_3": 0.3706,
+  "fum_sparo_3": 0.3951
+ },
+ "cir": {
+  "oggi_ferma_1": 0.4042,
+  "oggi_sparo_1": 0.4339,
+  "fum_ferma_1": 0.4415,
+  "fum_sparo_1": 0.5245,
+  "oggi_ferma_3": 0.5756,
+  "oggi_sparo_3": 0.6391,
+  "fum_ferma_3": 0.5235,
+  "fum_sparo_3": 0.5636
+ },
+ "amb": {
+  "oggi_ferma_1": 0.2341,
+  "oggi_sparo_1": 0.2574,
+  "fum_ferma_1": 0.5403,
+  "fum_sparo_1": 0.6088,
+  "oggi_ferma_3": 0.5297,
+  "oggi_sparo_3": 0.4037,
+  "fum_ferma_3": 0.6059,
+  "fum_sparo_3": 0.6537
+ },
+ "rif": {
+  "ciotto": 0.5243,
+  "vuoto": 0.0149
+ }
+}

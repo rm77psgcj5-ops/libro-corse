@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squadra G1</title>
+<meta name="claude:search" content="Ufficio della squadra G1: una pianta vista dall'alto in cui si cammina tra il proprio ufficio, quello di Chicco e la sala operativa. Mostra gli agenti che lavorano sul gioco Il Colpo: America, chi fa cosa e a che punto sono: un allenatore, otto specialisti tra collaudo, dinamiche, grafica e ricerca, e un supervisore. Organigramma, stato dei lavori, squadra di agenti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --campo:#14231d; --lavagna:#1c3129; --riga:#2c4a3e; --gesso:#eef3ea; --tenue:#9db3a6;
+  --ok:#6fe3a1; --corso:#ffd166; --attesa:#9aaba2; --blocco:#ff7b6b;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--campo);color:var(--gesso);font:500 16px/1.45 var(--display)}
+#scena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--corso);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+#barra{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:7px 12px;background:rgba(20,35,29,.94);border-bottom:1px solid var(--riga)}
+#barra h1{font:800 19px/1 var(--display);margin:0;letter-spacing:-.01em;white-space:nowrap}
+#agg{font:400 11.5px var(--mono);color:var(--tenue);white-space:nowrap}
+.fasi{order:3;flex:1 0 100%;list-style:none;margin:0;padding:0;display:flex;gap:4px;align-items:center;font:600 11px var(--mono);color:var(--attesa);white-space:nowrap}
+.fasi li{display:flex;align-items:center;gap:4px}
+.fasi li+li::before{content:"";width:9px;height:1.5px;background:var(--riga);margin-right:1px}
+.fasi b{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid currentColor;font-size:10px}
+.fasi .fatta{color:var(--ok)}
+.fasi .corrente{color:var(--corso)}
+.fasi .corrente b{background:var(--corso);color:var(--campo);border-color:var(--corso)}
+#apriElenco{margin-left:auto;background:var(--lavagna);border:1.5px solid var(--riga);border-radius:99px;padding:5px 14px;font:600 13px var(--mono);min-height:32px}
+#apriElenco:hover{border-color:var(--tenue)}
+@media (min-width:760px){
+  #barra{flex-wrap:nowrap;padding:9px 18px}
+  .fasi{order:0;flex:0 1 auto;font-size:12px;gap:6px}
+}
+
+#stanza{position:fixed;left:10px;z-index:4;padding:3px 10px;border-radius:99px;background:rgba(20,35,29,.82);border:1px solid var(--riga);font:600 11.5px var(--mono);color:var(--gesso);pointer-events:none}
+#aiuto{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:4;max-width:calc(100% - 24px);padding:8px 14px;border-radius:12px;background:rgba(20,35,29,.9);border:1px solid var(--riga);font:500 14px var(--display);text-align:center;pointer-events:none;transition:opacity .4s}
+#aiuto.via{opacity:0}
+
+#scheda{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0 auto;max-width:560px;max-height:48%;overflow:auto;background:var(--lavagna);border:1px solid var(--riga);border-top:4px solid var(--c,#f4e9c1);border-radius:16px 16px 0 0;padding:12px 16px 16px;transform:translateY(105%);visibility:hidden;transition:transform .22s ease-out,visibility .22s}
+#scheda.su{transform:none;visibility:visible}
+#scheda .testa{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+#scheda h2{font:800 21px/1.1 var(--display);margin:0}
+#scheda .ruolo{font:400 12.5px var(--mono);color:var(--c,#f4e9c1);margin-top:3px}
+#chiudi{flex:none;width:36px;height:36px;border-radius:50%;background:transparent;border:1.5px solid var(--riga);font:600 17px/1 var(--mono);color:var(--tenue)}
+.pillole{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:99px;border:1.5px solid currentColor;font:600 12px var(--mono);white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.lavoro{color:var(--corso)}.pill.finito{color:var(--ok)}.pill.attesa{color:var(--attesa)}.pill.bloccato{color:var(--blocco)}
+.pill.rep{color:var(--c,#f4e9c1)}.pill.rep::before{border-radius:2px}
+.voci{margin:8px 0 0}
+.voci dt{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);margin-top:10px}
+.voci dd{margin:2px 0 0;font-size:15px;line-height:1.4}
+.voci dd.vuoto{color:var(--tenue)}
+.numeri{display:flex;gap:8px;margin:12px 0 2px}
+.numeri div{flex:1;background:var(--campo);border:1px solid var(--riga);border-radius:10px;padding:7px 8px;text-align:center;font:600 10.5px var(--mono);color:var(--tenue)}
+.numeri b{display:block;font:800 24px/1.05 var(--display)}
+.numeri .lavoro b{color:var(--corso)}.numeri .attesa b{color:var(--attesa)}.numeri .finito b{color:var(--ok)}.numeri .bloccato b{color:var(--blocco)}
+.fine{margin:12px 0 0;font:400 12px/1.45 var(--mono);color:var(--tenue)}
+
+dialog#elenco{width:min(680px,100% - 20px);max-height:calc(100% - 28px);padding:0;border:1px solid var(--riga);border-radius:16px;background:var(--campo);color:var(--gesso)}
+dialog#elenco::backdrop{background:rgba(8,14,11,.72)}
+.el-testa{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 10px;background:var(--campo);border-bottom:1px solid var(--riga)}
+.el-testa h2{font:800 22px/1.1 var(--display);margin:0}
+.el-testa button{background:var(--lavagna);border:1.5px solid var(--riga);border-radius:99px;padding:6px 14px;font:600 13px var(--mono);min-height:34px}
+.el-corpo{padding:12px 16px 18px}
+.el-corpo p{margin:0 0 10px;color:var(--tenue);font-size:14.5px}
+.el-corpo p b{color:var(--gesso)}
+.el-corpo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.el-corpo li{background:var(--lavagna);border:1px solid var(--riga);border-left:5px solid var(--c,#f4e9c1);border-radius:10px;padding:10px 12px}
+.el-corpo li .riga1{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+.el-corpo h3{font:800 17px/1.15 var(--display);margin:0}
+.el-corpo h3 small{display:block;font:400 12px var(--mono);color:var(--c,#f4e9c1);margin-top:2px}
+.el-corpo li p{margin:6px 0 0;font-size:14px;color:var(--gesso)}
+.el-corpo li p span{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);margin-right:6px}
+.el-corpo li button{margin-top:8px;background:transparent;border:1.5px solid var(--riga);border-radius:99px;padding:4px 12px;font:600 12px var(--mono);color:var(--tenue);min-height:30px}
+@media (prefers-reduced-motion:reduce){#scheda,#aiuto{transition:none}}
+.lez{padding:4px 0 4px 12px;position:relative}.lez::before{content:'';position:absolute;left:0;top:12px;width:5px;height:5px;background:var(--c,#f4e9c1)}
+</style>
+</head>
+<body>
+<canvas id="scena" tabindex="0" role="application" aria-label="Pianta dell'ufficio della squadra G1 vista dall'alto. Cammina con le frecce o toccando un punto; avvicinati a una scrivania per leggere la scheda. Le stesse informazioni sono nel pulsante Elenco."></canvas>
+
+<header id="barra">
+  <h1>Squadra G1</h1>
+  <ol class="fasi" id="fasi" aria-label="Fase corrente"></ol>
+  <span id="agg"></span>
+  <button id="apriElenco" type="button">Elenco</button>
+</header>
+<div id="stanza" aria-hidden="true"></div>
+<div id="aiuto"></div>
+
+<section id="scheda" aria-live="polite" aria-label="Scheda">
+  <div id="schedaCorpo"></div>
+</section>
+
+<dialog id="elenco" aria-labelledby="elTitolo">
+  <div class="el-testa"><h2 id="elTitolo">Squadra G1 · elenco</h2><button type="button" id="chiudiElenco">Chiudi</button></div>
+  <div class="el-corpo" id="elCorpo"></div>
+</dialog>
+
+<script>
+"use strict";
+/*DATI-INIZIO
+  Tutto lo stato della pagina sta qui. Per aggiornare: cambia "aggiornato", "fase" (1, 2 o 3), "nota"
+  e, per ogni agente, "stato" ("lavoro" | "attesa" | "finito" | "bloccato"), "ora", "rapporto", "consegna".
+  "fumetto" (facoltativo) è il testo breve che compare sopra la scrivania; se manca si usa l'inizio di "ora". */
+const SQUADRA={
+  aggiornato:"23:55",
+  fase:2,
+  nota:"Cinque grafici al lavoro: quattro sulle animazioni a fumetto dei personaggi, Spompilova sui font e le scritte. Franchino e Marietto rifanno le prove in modo scrupoloso. Online: nel gioco ci sono dieci delle dodici proposte. Da oggi ogni agente ha il suo foglio del mestiere.",
+  agenti:[
+    {id:"allenatore",nome:"De Rossi",ruolo:"l'allenatore: motiva chi lavora e tiene i fogli del mestiere",reparto:"guida",stato:"lavoro",
+     ora:"In giro tra chi lavora; tiene i fogli del mestiere, dove ognuno scrive cosa ha imparato.",
+     impara:["Un incarico chiaro ha cinque parti: obiettivo, cosa leggere, cosa non toccare, cosa consegnare, come si capisce che è fatto.", "Alla consegna chiedi \"cosa faresti diverso la prossima volta?\", non \"cosa hai fatto?\".", "Una lezione è buona se serve anche in un altro progetto: se parla solo di questo gioco, toglila."],
+     rapporto:"Mappa del codice del critico, dei nemici e dei boss, più un comando su misura per ognuno degli otto.",consegna:"Otto comandi su misura."},
+    {id:"collaudatore1",nome:"Collaudatore 1",ruolo:"il critico funziona?",reparto:"collaudo",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
+     impara:["Controlla un calcolo un pezzo alla volta, con numeri facili da fare a mente, prima di provarlo tutto insieme.", "Per ogni difetto scrivi i passi esatti per rifarlo: senza quelli non si può correggere."],
+     rapporto:"Fionda con due critici, secondo botto della Dinamite col critico sbagliato, critico calcolato prima della corazza, armi comuni che non facevano mai critico ai boss.",consegna:"Difetti del critico: corretti nel gioco."},
+    {id:"collaudatore2",nome:"Collaudatore 2",ruolo:"critico e difficoltà",reparto:"collaudo",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
+     impara:["Fissa il seme del caso (Math.random con un seme): due versioni si confrontano sulle stesse partite.", "Con meno di 30 partite una differenza di pochi punti è fortuna: scrivi sempre quante ne hai fatte."],
+     rapporto:"Stesse partite con critico acceso e spento: differenza dentro il margine (7-5 al 75% spento, 80% acceso su 120 partite).",consegna:"Prova che i valori dei boss si possono scegliere per carattere."},
+    {id:"analista1",nome:"Franchino",ruolo:"analista: statistiche delle armi",reparto:"dinamiche",stato:"lavoro",
+     ora:"Misura la fluidità con i personaggi nuovi, in modo scrupoloso: ogni mappa, velocità e grandezza.",
+     impara:["Alterna vecchio e nuovo nello stesso giro e riporta mediana e intervallo: una misura sola non vale.", "Per imitare un telefono lento usa Emulation.setCPUThrottlingRate (4 e 6 volte) e di' che è una simulazione.", "Un disegno che non cambia si fa una volta su una tela nascosta e poi si copia con drawImage."],
+     rapporto:"Tabella di 27 armi provata su 760 partite: non sposta le vittorie e dà un'identità a ogni arma. Il Laser resta la leggendaria più debole: serve un ritocco di base.",consegna:"Tabella del critico: nel gioco."},
+    {id:"analista2",nome:"Marietto",ruolo:"analista: nemici e boss",reparto:"dinamiche",stato:"lavoro",
+     ora:"Consegnato il primo giro in azione. Ora il secondo, su tutte le piccole sfumature.",
+     impara:["Scomponi l'azione in 5 o 6 fotogrammi e guardali in fila: in movimento i difetti scappano.", "Metti il prima e il dopo uno sopra l'altro, stessa scena e stesso istante.", "Comanda tu l'orologio (chiama l'aggiornamento a passi fissi): le foto vengono uguali ogni volta.", "Un disegno va provato in tutti i riquadri dove compare: tagli e proporzioni si rompono lì."],
+     rapporto:"Sette peculiarità provate in partita; scala crescente dal 15% del primo boss al 50% del finale.",consegna:"Regole dei boss: nel gioco."},
+    {id:"analista3",nome:"Fancazzista",ruolo:"jolly: si muove solo quando De Rossi è in giro e serve una mano",reparto:"dinamiche",ospite:true,aiuta:["analista1","analista2"],stato:"attesa",
+     ora:"Fermo per ordine del capo: è il jolly, entra solo quando tutti gli altri sono già al lavoro e serve davvero un paio di mani in più.",
+     impara:["Prima di dare una mano chiedi quale pezzo è libero: due persone sullo stesso file si pestano i piedi."],
+     rapporto:"8.520 partite sulla copia nuova. Vita dei boss per capitolo e sangue iniziale dei capitoli 4 e 6. Non rispettabile: il giocatore scarso nel finale resta al 5%.",consegna:"Taratura dei boss: applicata, da ritoccare dopo le famiglie."},
+    {id:"grafico1",nome:"Spompilova",ruolo:"responsabile di grafica e design (promossa)",reparto:"grafica",stato:"lavoro",
+     ora:"Font e scritte a fumetto: quale font per cosa, onomatopee, ingresso del boss, punti esclamativi e interrogativi disegnati.",
+     impara:["Fai scegliere su schermate vere e complete, al massimo due strade: i campioni di colore da soli non dicono niente.", "Cambia una cosa per volta: o la grafica o l'impaginazione, mai tutte e due insieme.", "Tieni colori e spessori in un posto solo (variabili CSS): cambiare stile diventa una riga."],
+     rapporto:"Sette boss ridisegnati, provati in guida, storia, partita e Capitoli senza errori. Tre punti aperti: costano fino al doppio da disegnare, in campo restano più bassi degli eroi, nella lista della guida la testa è tagliata.",consegna:"Boss disegnati: in anteprima."},
+    {id:"grafico4",nome:"Grafico 4",ruolo:"nuovo assunto: menu a vignette",reparto:"grafica",stato:"lavoro",
+     ora:"Animazioni a fumetto di Dita d'Oro, Il Freccia e Miccia.",
+     impara:["In piccolo resta un segno solo: scegline uno e ingrandiscilo oltre il naturale.", "Quando una faccia non funziona, togli linee prima di aggiungerne.", "Passa il colore come parametro alla funzione del pezzo (pugno, orecchio, naso): non si ricopia niente."],
+     rapporto:"",consegna:""},
+    {id:"grafico5",nome:"Grafico 5",ruolo:"nuovo assunto: partita a fumetto",reparto:"grafica",stato:"lavoro",
+     ora:"Animazioni a fumetto di Gigio, Giacomino, Jacopino e Gianluca, più i mezzi busti dei boss.",
+     impara:["Prima di scegliere un oggetto guarda chi ce l'ha già nel gruppo: ogni sagoma deve essere unica.", "Uno specchio o un vetro si capisce solo se dentro c'è un riflesso disegnato.", "Pensa subito a come l'oggetto si muoverà: se poggia a terra darà problemi in camminata."],
+     rapporto:"",consegna:""},
+    {id:"grafico6",nome:"Grafico 6",ruolo:"nuovo assunto: storia e premi a fumetto",reparto:"grafica",stato:"lavoro",
+     ora:"Animazioni a fumetto di Giulio, Leo e Lollo.",
+     impara:["L'oggetto che fa riconoscere il personaggio va fuori dal contorno del corpo.", "I ricci si fanno con un contorno a festoni e pochi archetti dentro; il contorno a giunture tonde però costa, usane uno solo.", "Dopo ogni giro riguarda tutti i tuoi disegni, non solo l'ultimo toccato."],
+     rapporto:"",consegna:""},
+    {id:"grafico2",nome:"Spompinei",ruolo:"grafica: nemici e scagnozzi",reparto:"grafica",stato:"attesa",
+     ora:"A riposo, in cassa integrazione: rientra quando il suo caporeparto ha un lavoro che lo richiede.",
+     impara:["Le comparse devono avere meno dettagli e meno contrasto dei protagonisti, e una misura chiaramente diversa."],
+     rapporto:"Dodici personaggi ridisegnati; in partita il disegno dei nemici costa meno di prima (2,8 ms contro 5,0 per 40 nemici). Provato solo al computer, a fotogrammi fermi.",consegna:"Nemici e scagnozzi disegnati: in anteprima."},
+    {id:"ricercatore3",nome:"Sboccolina",ruolo:"grafica: stile dei personaggi · viene dall'Est",reparto:"grafica",stato:"lavoro",
+     ora:"Animazioni a fumetto del Ciotto, del pugile, della meccanica e del mago.",
+     impara:["Costruisci prima un kit (testa, mani, scarpe, spessore del contorno) e poi i personaggi: è il kit che li fa sembrare della stessa mano.", "Contorno unico, colori piatti, un'ombra sola sempre dallo stesso lato.", "Disegna i tracciati con Path2D creati una volta e tenuti in memoria; sotto una certa scala salta i dettagli fini.", "Porta tre varianti e consigliane una, con il motivo.", "Controlla cosa ricordano forme e colori messi insieme: possono dire una cosa che non volevi."],
+     rapporto:"Scritte a schermo da 7-46 di media a 2-6, tetto di 8; effetto dedicato solo per le tre combinazioni; 77 partite identiche prima e dopo.",consegna:"Scritte sfoltite: applicate al gioco."},
+    {id:"ricercatore1",nome:"Gigio San",ruolo:"ricerca: come si animano i personaggi",reparto:"ricerca",stato:"finito",
+     ora:"Consegnata la ricerca sulle armi: inventario delle 30 armi come sono oggi, dove si vedono nel gioco, regole e colori per rifarle a fumetto, piano di lavoro.",
+     impara:["Prima l'inventario completo, poi le regole: le regole scritte su metà delle cose si rifanno.", "Di ogni elemento segna tutte le grandezze a cui compare: la regola si scrive per la più piccola.", "Dichiara da dove viene ogni regola: fonte letta, riassunto o esperienza."],
+     rapporto:"Dodici regole pratiche: gesto al tocco in tre pose sotto il secondo, battute di una frase, pausa di 10 secondi, interruttore per spegnerle. Le pagine web non si aprivano: ha lavorato dai riassunti.",consegna:"Ricerca sulle animazioni."},
+    {id:"ricercatore2",nome:"Armando",ruolo:"ricerca: gesti e battute dei sette · ex muratore",reparto:"ricerca",stato:"finito",
+     ora:"Consegnata la prova delle armi a fumetto: Borsone Petardi, Bobina Tesla, Cannone del Circo e Ambulanza, con tiro e micromovimenti.",
+     impara:["Uno sparo si racconta in cinque tempi: carica, scoppio, rinculo, fumo, ritorno.", "Da fermo muovi due o tre parti piccole con tempi diversi: con un tempo solo sembra un metronomo.", "Un'informazione va detta prima con la forma e poi con il colore: si legge anche in piccolo e da chi distingue male i colori.", "Il canvas non aspetta i font: caricali con document.fonts.load prima di disegnare.", "Scrivi il rapporto man mano, non alla fine: se il lavoro si interrompe non si perde niente."],
+     rapporto:"Sette gesti da 0,7-0,85 secondi provati su copia a fotogrammi fermi, 56 esclamazioni, piano tecnico. Non visto in movimento né su telefono.",consegna:"Schede dei gesti e delle battute."},
+    {id:"supervisore",nome:"Il supervisore",ruolo:"controlla, tira le somme e cerca idee nuove",reparto:"guida",stato:"finito",
+     ora:"Consegnate 24 idee, 12 sull'online, con i buchi del duello trovati nel codice. Da adesso lavora a turni brevi: 5 minuti ogni 15.",
+     impara:["Separa sempre tre cose: letto, dedotto, supposto. Chi lavora dopo sa di cosa fidarsi.", "Prima i buchi, poi le idee nuove: si trovano chiedendosi \"come vincerebbe uno che fa il furbo?\".", "A ogni idea scrivi sforzo, rischi e da cosa dipende: così si può scegliere l'ordine."],
+     rapporto:"1.636 partite per versione con gli stessi semi: 93% di vittorie prima e dopo, nessun errore. Tre scelte: resistenza in percentuale, critico a contatore, critico dopo la corazza. Resta fuori obiettivo la 6-5 (58%).",consegna:"Rapporto finale e 24 sostituzioni: applicate da Chicco."}
+  ]
+};
+/*DATI-FINE*/
+
+const PROGETTO="Il Colpo: America";
+const REPARTI={
+  guida:{nome:"Guida",col:"#f4e9c1"},
+  collaudo:{nome:"Collaudo",col:"#ffb454"},
+  dinamiche:{nome:"Dinamiche",col:"#7cc7ff"},
+  grafica:{nome:"Grafica",col:"#ff8fb1"},
+  ricerca:{nome:"Ricerca",col:"#c9f27a"}
+};
+const STATI={lavoro:{nome:"Al lavoro",col:"#ffd166"},attesa:{nome:"A riposo",col:"#9aaba2"},finito:{nome:"Finito",col:"#6fe3a1"},bloccato:{nome:"Bloccato",col:"#ff7b6b"}};
+const FASI=["Allenatore","Specialisti","Supervisore"];
+const rep=a=>REPARTI[a.reparto]||{nome:a.reparto||"Squadra",col:"#cfd8d2"};
+const sta=a=>STATI[a.stato]||STATI.attesa;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const conta=()=>{const n={lavoro:0,attesa:0,finito:0,bloccato:0};SQUADRA.agenti.forEach(a=>{n[STATI[a.stato]?a.stato:"attesa"]++});return n};
+
+/* ---------- mappa ---------- */
+const T=32,GW=28,GH=36,MW=GW*T,MH=GH*T,INK="#25332c";
+const solido=new Uint8Array(GW*GH);
+const blocca=(c,r,w=1,h=1)=>{for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)if(x>=0&&y>=0&&x<GW&&y<GH)solido[y*GW+x]=1};
+const libera=(c,r,w=1,h=1)=>{for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)solido[y*GW+x]=0};
+const pieno=(c,r)=>c<0||r<0||c>=GW||r>=GH||solido[r*GW+c]===1;
+blocca(0,0,GW,3);blocca(0,0,1,GH);blocca(GW-1,0,1,GH);blocca(0,GH-1,GW,1);
+blocca(0,12,GW,3);blocca(13,0,1,13);
+libera(13,8,1,2);libera(6,12,2,3);libera(20,12,2,3);
+
+/* posti a sedere: colonna di sinistra della scrivania (larga 3) e riga */
+const POSTI={allenatore:[12,16],collaudatore1:[3,19],collaudatore2:[6,19],analista1:[19,19],analista2:[22,19],
+  grafico1:[3,24],grafico2:[6,24],ricercatore3:[9,24],analista3:[15,24],ricercatore1:[19,24],ricercatore2:[22,24],supervisore:[12,29],grafico4:[3,29],grafico5:[6,29],grafico6:[9,29]};
+const LIBERI=[[11,24],[11,20]];
+const PELLI=["#f2c9a5","#dca57c","#c48a5f","#8d5a3b","#f6d7bd","#a86f4a"];
+const CAPELLI=["#2b2320","#5a3a22","#8a5a2b","#d6ad5c","#a8442f","#3d3d4a","#d9d4c8"];
+const MAGLIE=["#e9ecef","#5d7a96","#d98e5f","#6c8f6b","#8b6fae","#c9575a","#3f5566","#e3c567"];
+const agenti=[];
+SQUADRA.agenti.forEach((a,i)=>{
+  const p=POSTI[a.id]||LIBERI.shift(); if(!p)return;
+  const o={d:a,i,col:p[0],riga:p[1],cx:(p[0]+1.5)*T,Y0:p[1]*T,c:rep(a).col,
+    pelle:PELLI[(i*5+1)%PELLI.length],capelli:CAPELLI[(i*3+2)%CAPELLI.length],maglia:MAGLIE[(i*3)%MAGLIE.length],stile:(i*2+i%3)%6,fase:i*1.7};
+  if(a.id==="ricercatore1"){o.cappello="pesca";o.stile=0}if(a.id==="ricercatore2"){o.cappello="coppola";o.stile=0}
+  if(a.id==="grafico1"||a.id==="grafico2"){o.donna=true;o.stile=2;o.capelli=a.id==="grafico1"?"#d6ad5c":"#a8442f"}
+  if(a.id==="ricercatore3"){o.donna=true;o.stile=2;o.capelli="#ecd58f";o.pelle="#f6d7bd"}
+  agenti.push(o); blocca(p[0],p[1],3,1); blocca(p[0]+1,p[1]+1);
+});
+/* arredo fisso */
+blocca(3,6,5,1);blocca(5,5);blocca(11,3,2,1);blocca(1,11);blocca(12,11);            /* ufficio del boss */
+blocca(17,6,6,2);blocca(14,3);blocca(25,3,2,1);blocca(26,11);                        /* ufficio di Chicco */
+blocca(23,15,3,1);blocca(4,15);blocca(1,15);blocca(26,15);blocca(1,34);blocca(26,34);blocca(2,33,3,1); /* sala */
+const PIANTE=[[1,11],[12,11],[14,3],[26,11],[1,15],[26,15],[1,34],[26,34]];
+const CHX=[584,640,696];
+
+/* punti di interesse */
+const punti=[];
+agenti.forEach(o=>{
+  const lati=[[o.col+2,o.riga+1],[o.col,o.riga+1],[o.col+1,o.riga+2]].filter(c=>!pieno(c[0],c[1]));
+  punti.push({id:o.d.id,tipo:"agente",o,x:o.cx,y:o.Y0+48,x2:o.cx,raggio:1.55,arrivo:lati[0]||[o.col+1,o.riga+2],
+    tocco:[o.col*T,o.Y0-20,3*T,88]});
+});
+punti.push({id:"chicco",tipo:"chicco",x:560,x2:720,y:240,raggio:2.1,arrivo:[16,7],tocco:[544,150,192,116]});
+punti.push({id:"bacheca",tipo:"bacheca",x:210,x2:334,y:96,raggio:1.9,arrivo:[8,4],tocco:[194,22,156,62]});
+
+function stanzaDi(x,y){const c=x/T,r=y/T;if(r>=12)return"Sala operativa";return c<13.5?"Il tuo ufficio":"Ufficio di Chicco"}
+
+/* ---------- utilità di disegno ---------- */
+function rr(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function box(g,x,y,w,h,r,fill,stroke,lw){rr(g,x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke!==false){g.strokeStyle=stroke||INK;g.lineWidth=lw||1.4;g.stroke()}}
+function cer(g,x,y,r,fill,stroke,lw){g.beginPath();g.arc(x,y,r,0,6.2832);if(fill){g.fillStyle=fill;g.fill()}if(stroke!==false){g.strokeStyle=stroke||INK;g.lineWidth=lw||1.4;g.stroke()}}
+function ell(g,x,y,rx,ry,fill){g.beginPath();g.ellipse(x,y,rx,ry,0,0,6.2832);g.fillStyle=fill;g.fill()}
+function lin(g,x1,y1,x2,y2,col,lw){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=col||INK;g.lineWidth=lw||1.4;g.lineCap="round";g.stroke()}
+function tono(hex,f){const n=parseInt(hex.slice(1),16),t=f<0?0:255,k=Math.abs(f);
+  const c=v=>Math.round(v+(t-v)*k);return"rgb("+c(n>>16&255)+","+c(n>>8&255)+","+c(n&255)+")"}
+function testo(g,s,x,y,px,col,fam,al,peso){g.font=(peso||600)+" "+px+"px "+(fam||'"IBM Plex Mono",monospace');g.textAlign=al||"center";g.textBaseline="middle";g.fillStyle=col;g.fillText(s,x,y)}
+function caso(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(a,b){let h=(a*374761393+b*668265263)|0;h=(h^h>>>13)*1274126177|0;return((h^h>>>16)>>>0)/4294967296}
+
+/* ---------- sfondo statico ---------- */
+function disegnaSfondo(g){
+  const n=conta(),R=caso(7);
+  g.fillStyle="#14231d";g.fillRect(0,0,MW,MH);
+  /* pavimenti */
+  g.fillStyle="#c89f72";g.fillRect(32,96,393,302);
+  for(let y=96;y<398;y+=15){g.fillStyle=R()<.5?"rgba(90,55,25,.07)":"rgba(255,235,200,.08)";g.fillRect(32,y,393,15);
+    lin(g,32,y,425,y,"rgba(90,55,25,.28)",1);for(let x=32+R()*60;x<425;x+=46+R()*50)lin(g,x,y,x,y+15,"rgba(90,55,25,.22)",1)}
+  g.fillStyle="#9db2b4";g.fillRect(439,96,425,302);
+  for(let r=3;r<13;r++)for(let c=13;c<27;c++)if((r+c)%2){g.fillStyle="rgba(255,255,255,.1)";g.fillRect(c*T,r*T,T,T)}
+  g.fillStyle="#e6decb";g.fillRect(32,480,832,640);
+  g.strokeStyle="rgba(120,104,70,.16)";g.lineWidth=1;g.beginPath();
+  for(let x=64;x<864;x+=T){g.moveTo(x,480);g.lineTo(x,1120)}for(let y=512;y<1120;y+=T){g.moveTo(32,y);g.lineTo(864,y)}g.stroke();
+  /* soglie delle porte */
+  g.fillStyle="#b89a76";g.fillRect(192,384,64,96);g.fillRect(640,384,64,96);g.fillRect(416,256,32,64);
+  g.fillStyle="rgba(60,40,20,.18)";g.fillRect(192,384,64,3);g.fillRect(640,384,64,3);
+  /* luce dalle finestre */
+  g.fillStyle="rgba(255,246,210,.24)";
+  [[68,156],[708,796]].forEach(w=>{g.beginPath();g.moveTo(w[0],96);g.lineTo(w[1],96);g.lineTo(w[1]+34,176);g.lineTo(w[0]+34,176);g.closePath();g.fill()});
+  /* tappeti delle stanze */
+  box(g,70,150,220,112,8,"#a65a4e","#6f342c",1.6);box(g,78,158,204,96,5,null,"#e8c9a6",1.2);
+  box(g,520,150,240,120,8,"#3f7f78","#24504b",1.6);box(g,528,158,224,104,5,null,"#a9d6cf",1.2);
+  /* pedana del supervisore */
+  box(g,288,902,288,134,6,"#b79f77",INK,1.6);box(g,288,896,288,134,6,"#d8c49d",INK,1.6);
+  for(let y=912;y<1028;y+=16)lin(g,294,y,570,y,"rgba(90,60,30,.14)",1);
+  /* tappeti di reparto */
+  const gruppi={};
+  agenti.forEach(o=>{const k=o.d.ospite?"ospite"+o.i:(o.d.reparto+"@"+o.riga);(gruppi[k]=gruppi[k]||[]).push(o)});
+  Object.keys(gruppi).forEach(k=>{const l=gruppi[k],o=l[0];if(o.d.reparto==="guida"&&!o.d.ospite&&o.d.id==="supervisore")return;
+    const x0=Math.min(...l.map(a=>a.col))*T-10,x1=(Math.max(...l.map(a=>a.col))+3)*T+10,y0=o.Y0-8,h=106;
+    box(g,x0,y0,x1-x0,h,10,tono(o.c,.35),tono(o.c,-.42),1.6);
+    if(o.d.ospite){g.setLineDash([5,4]);box(g,x0+5,y0+5,x1-x0-10,h-10,7,null,tono(o.c,-.42),1.3);g.setLineDash([])}
+    else box(g,x0+5,y0+5,x1-x0-10,h-10,7,null,tono(o.c,-.18),1.1);
+    const nome=o.d.ospite?"OSPITE":(o.d.reparto==="guida"?"":rep(o.d).nome.toUpperCase());
+    if(nome){g.save();try{g.letterSpacing="2px"}catch(e){}testo(g,nome,(x0+x1)/2,y0+h-11,8.5,tono(o.c,-.55));g.restore()}
+  });
+  /* pareti: facciate */
+  const faccia=(x,y,w,h)=>{g.fillStyle="#efe7d3";g.fillRect(x,y,w,h);g.fillStyle="#dccfb3";g.fillRect(x,y+h-16,w,16);
+    g.fillStyle="#8e7b5d";g.fillRect(x,y+h-4,w,4);lin(g,x,y+h-16,x+w,y+h-16,"rgba(90,70,40,.35)",1)};
+  faccia(32,14,393,82);faccia(439,14,425,82);
+  faccia(32,398,160,82);faccia(256,398,384,82);faccia(704,398,160,82);
+  faccia(425,236,14,20);
+  /* pareti: sommità */
+  const cima=(x,y,w,h)=>{g.fillStyle="#34483f";g.fillRect(x,y,w,h);g.fillStyle="#4d665a";g.fillRect(x,y,w,Math.min(3,h));g.strokeStyle=INK;g.lineWidth=1.2;g.strokeRect(x,y,w,h)};
+  cima(18,0,860,14);cima(18,0,14,1134);cima(864,0,14,1134);cima(18,1120,860,14);
+  cima(32,384,160,14);cima(256,384,384,14);cima(704,384,160,14);
+  cima(425,14,14,222);cima(425,320,14,64);
+  [[192,398],[256,398],[640,398],[704,398]].forEach(p=>lin(g,p[0],p[1],p[0],p[1]+82,INK,1.6));
+  /* finestre */
+  const finestra=(x,w)=>{box(g,x,26,w,48,3,"#bfe3ee",INK,1.8);g.fillStyle="rgba(255,255,255,.55)";g.beginPath();g.moveTo(x+8,72);g.lineTo(x+26,28);g.lineTo(x+38,28);g.lineTo(x+20,72);g.fill();
+    lin(g,x+w/2,26,x+w/2,74,INK,1.6);lin(g,x,50,x+w,50,INK,1.2);box(g,x-3,74,w+6,5,2,"#f8f3e6",INK,1.2)};
+  finestra(68,88);finestra(708,88);
+  /* bacheca */
+  box(g,194,22,156,62,4,"#8a6440",INK,1.8);box(g,199,27,146,52,2,"#cfa06a",false);
+  box(g,203,31,44,44,1,"#fbf8ee","rgba(40,30,20,.5)",1);cer(g,225,33,2.2,"#d9534f",INK,.8);
+  testo(g,"IL COLPO:",225,45,6.8,"#25332c",'"Bricolage Grotesque",sans-serif',"center",800);
+  testo(g,"AMERICA",225,55,8.2,"#a13a2f",'"Bricolage Grotesque",sans-serif',"center",800);
+  lin(g,210,64,240,64,"rgba(40,30,20,.35)",1);lin(g,210,68,232,68,"rgba(40,30,20,.35)",1);
+  const fogli=[["lavoro","al lavoro","#ffd166"],["attesa","a riposo","#dfe6e1"],["finito","finiti","#8ee8b5"]];
+  if(n.bloccato)fogli.push(["bloccato","bloccati","#ff9d8f"]);
+  const fw=(92-(fogli.length-1)*2)/fogli.length;
+  fogli.forEach((f,i)=>{const x=251+i*(fw+2);box(g,x,33+(i%2)*3,fw,38,1,f[2],"rgba(40,30,20,.5)",1);cer(g,x+fw/2,35+(i%2)*3,1.8,"#3f5566",INK,.7);
+    testo(g,String(n[f[0]]),x+fw/2,51+(i%2)*3,17,"#25332c",'"Bricolage Grotesque",sans-serif',"center",800);
+    testo(g,f[1],x+fw/2,64+(i%2)*3,fogli.length>3?3.8:4.9,"#25332c")});
+  /* lavagna con l'organigramma */
+  box(g,484,22,184,60,3,"#f9faf7",INK,1.8);box(g,484,78,184,5,2,"#c9ccc6",INK,1.1);
+  const caso2=(x,y,w,t,c)=>{box(g,x,y,w,11,2,c||"#fff",INK,1);testo(g,t,x+w/2,y+6,5.6,"#25332c")};
+  caso2(490,45,18,"TU","#ffe7a8");caso2(514,45,30,"CHICCO","#bfe5dc");caso2(550,45,24,"DE ROSSI","#f4e9c1");caso2(634,45,28,"SUPERV.","#f4e9c1");
+  [[508,514],[544,550],[574,580],[626,634]].forEach(p=>lin(g,p[0],50.5,p[1],50.5,INK,1));
+  ["collaudo","dinamiche","grafica","ricerca"].forEach((k,i)=>{for(let j=0;j<2;j++)box(g,581+i*11.5,39+j*13,10,10,2,REPARTI[k].col,INK,1)});
+  testo(g,"SQUADRA G1",576,31,6,"#6a7a72");lin(g,492,70,560,70,"#c9575a",1.2);lin(g,492,74,540,74,"#5d7a96",1.2);
+  /* schermo a parete della sala */
+  box(g,352,408,192,52,4,"#1c2b2a",INK,1.8);box(g,356,412,184,44,2,"#10201c",false);
+  testo(g,"SALA OPERATIVA",448,423,7,"#9db3a6");
+  testo(g,"FASE "+SQUADRA.fase+" · "+(FASI[SQUADRA.fase-1]||"").toUpperCase(),448,436,10,"#ffd166");
+  FASI.forEach((f,i)=>{const x=424+i*24;if(i)lin(g,x-17,448,x-7,448,"#3b5a4c",1.4);cer(g,x,448,4,i+1<SQUADRA.fase?"#6fe3a1":i+1===SQUADRA.fase?"#ffd166":"#24372f","#3b5a4c",1)});
+  /* orologio fermo sull'ora dell'aggiornamento */
+  const hm=String(SQUADRA.aggiornato).split(":"),hh=+hm[0]||0,mm=+hm[1]||0;
+  cer(g,316,432,13,"#fbf8ee",INK,1.8);for(let i=0;i<12;i++){const a=i*Math.PI/6;lin(g,316+Math.sin(a)*10,432-Math.cos(a)*10,316+Math.sin(a)*11.5,432-Math.cos(a)*11.5,INK,.9)}
+  const am=mm*Math.PI/30,ah=(hh%12+mm/60)*Math.PI/6;lin(g,316,432,316+Math.sin(ah)*6,432-Math.cos(ah)*6,INK,2);lin(g,316,432,316+Math.sin(am)*9.5,432-Math.cos(am)*9.5,"#a13a2f",1.4);
+  /* targhe accanto alle porte */
+  const targa=(x,w,t)=>{box(g,x,424,w,15,3,"#34483f",INK,1.2);testo(g,t,x+w/2,432,6.6,"#eef3ea")};
+  targa(110,76,"↑ IL TUO UFFICIO");targa(566,66,"↑ CHICCO");
+  /* scaffale del boss */
+  box(g,354,44,60,70,3,"#8a6440",INK,1.8);
+  for(let r=0;r<3;r++){const y=50+r*21;g.fillStyle="#5e4129";g.fillRect(358,y,52,17);let x=360;
+    while(x<404){const w=4+R()*5,h=10+R()*6;g.fillStyle=["#c9575a","#5d7a96","#e3c567","#6c8f6b","#e9ecef","#8b6fae"][Math.floor(R()*6)];g.fillRect(x,y+17-h,w,h);x+=w+1}}
+  /* armadio dei calcolatori di Chicco */
+  box(g,802,40,58,76,3,"#3d4a52",INK,1.8);
+  for(let r=0;r<5;r++){box(g,807,46+r*13,48,10,2,"#28333a",INK,1);for(let i=0;i<4;i++)cer(g,814+i*7,51+r*13,1.6,["#6fe3a1","#ffd166","#6fe3a1","#7cc7ff"][(i+r)%4],false)}
+  /* scrivanie */
+  const scrivania=(x,Y0,w,c,prof)=>{const p=prof||0;
+    ell(g,x+w/2,Y0+34,w/2,5,"rgba(40,30,15,.16)");
+    box(g,x+2,Y0+22,w-4,11,3,c,INK,1.5);box(g,x+2,Y0+3-p,w-4,22+p,3,"#ecd9b4",INK,1.5);
+    lin(g,x+8,Y0+7-p,x+w-8,Y0+7-p,"rgba(255,255,255,.5)",1.5)};
+  agenti.forEach(o=>{const x=o.col*T,Y=o.Y0;scrivania(x,Y,96,tono(o.c,-.12));
+    box(g,o.cx-13,Y+15,26,7,2,"#f6f3ea",INK,1);lin(g,o.cx-10,Y+17.5,o.cx+10,Y+17.5,"rgba(40,50,45,.35)",1);lin(g,o.cx-10,Y+19.5,o.cx+10,Y+19.5,"rgba(40,50,45,.35)",1);
+    const lato=o.i%2?1:-1;
+    box(g,o.cx+lato*34-4,Y+9,8,9,2,["#f6f3ea","#c9575a","#5d7a96"][o.i%3],INK,1);                     /* tazza */
+    g.save();g.translate(o.cx-lato*33,Y+14);g.rotate((o.i%3-1)*.18);box(g,-8,-6,16,12,1,"#fbf8ee","rgba(40,30,20,.55)",1);lin(g,-5,-2,5,-2,"rgba(40,30,20,.3)",1);lin(g,-5,1,3,1,"rgba(40,30,20,.3)",1);g.restore();
+    /* targhetta col nome sul pavimento */
+    g.font='600 8px "IBM Plex Mono",monospace';const tw=g.measureText(o.d.nome).width+18;
+    box(g,o.cx-tw/2,Y+67,tw,13,6.5,"#25332c",false);cer(g,o.cx-tw/2+7,Y+73.5,2.6,sta(o.d).col,false);
+    testo(g,o.d.nome,o.cx+4,Y+74,8,"#eef3ea")});
+  /* scrivania del boss */
+  scrivania(96,192,160,"#7a4b32",8);
+  box(g,158,194,36,14,2,"#9aa5a8",INK,1.3);box(g,160,208,32,7,1,"#c5cdd0",INK,1);                       /* portatile visto da dietro */
+  box(g,108,198,20,14,1,"#fbf8ee","rgba(40,30,20,.55)",1);box(g,114,194,20,14,1,"#fbf8ee","rgba(40,30,20,.55)",1);
+  cer(g,236,200,6,"#e3c567",INK,1.3);lin(g,236,200,228,210,INK,2);ell(g,226,212,6,2.5,"#25332c");         /* lampada */
+  box(g,152,219,48,9,2,"#e3c567",INK,1);testo(g,"IL BOSS",176,224,6.2,"#25332c");
+  /* scrivania di Chicco */
+  scrivania(544,192,192,"#3f7f78",4);
+  box(g,560,207,160,7,2,"#25332c",INK,1);for(let i=0;i<3;i++)box(g,CHX[i]-14,208.5,28,4,1,"#4d665a",false);
+  g.font='600 8px "IBM Plex Mono",monospace';box(g,640-26,259,52,13,6.5,"#25332c",false);cer(g,640-19,265.5,2.6,"#ffd166",false);testo(g,"Chicco",644,266,8,"#eef3ea");
+  /* angolo del caffè */
+  box(g,738,486,92,24,3,"#d8c49d",INK,1.5);box(g,738,504,92,9,2,"#9b8560",INK,1.5);
+  box(g,748,462,26,30,3,"#3d4a52",INK,1.5);box(g,752,466,18,8,1,"#10201c",false);cer(g,768,481,1.8,"#ff7b6b",false);box(g,755,482,10,8,1,"#fbf8ee",INK,1);
+  for(let i=0;i<3;i++)box(g,786+i*12,492,9,9,2,"#fbf8ee",INK,1);
+  /* distributore d'acqua */
+  box(g,134,478,20,30,3,"#eef3ea",INK,1.5);box(g,136,456,16,24,5,"#a9d7ea",INK,1.5);g.fillStyle="rgba(255,255,255,.5)";g.fillRect(139,460,3,14);cer(g,144,492,2,"#5d7a96",false);
+  /* divano */
+  ell(g,112,1088,50,5,"rgba(40,30,15,.16)");box(g,66,1058,92,18,6,"#6c8f6b",INK,1.6);box(g,66,1070,92,16,5,"#86a985",INK,1.6);
+  box(g,62,1064,12,24,5,"#6c8f6b",INK,1.6);box(g,150,1064,12,24,5,"#6c8f6b",INK,1.6);lin(g,112,1072,112,1084,"rgba(37,51,44,.5)",1.2);
+}
+
+/* ---------- personaggi ---------- */
+function cappello(g,x,y,o,dav){if(!o.cappello)return;
+  if(o.cappello==="pesca"){g.beginPath();g.ellipse(x,y-3.4,11.5,3.6,0,0,6.2832);g.fillStyle="#7d8f4e";g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
+    g.beginPath();g.moveTo(x-6.6,y-3.6);g.quadraticCurveTo(x-6,y-11.5,x,y-11.5);g.quadraticCurveTo(x+6,y-11.5,x+6.6,y-3.6);g.closePath();g.fillStyle="#93a65c";g.fill();g.stroke();lin(g,x-6.4,y-5,x+6.4,y-5,"#4f5c2e",1.6);cer(g,x+3.6,y-7.6,1.1,"#ff7b6b",INK,.7)}
+  else{g.beginPath();g.moveTo(x-8.6,y-3);g.quadraticCurveTo(x-8.4,y-10.4,x+1,y-10);g.quadraticCurveTo(x+9,y-9.6,x+8.6,y-3);g.closePath();g.fillStyle="#8a8478";g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
+    lin(g,x-5,y-7.5,x+5,y-7.5,"#6e695f",1);lin(g,x,y-9.8,x,y-3.4,"#6e695f",1);cer(g,x,y-9.8,1,"#6e695f",INK,.7);
+    if(dav){g.beginPath();g.moveTo(x-8,y-3.2);g.quadraticCurveTo(x,y-.2,x+8,y-3.2);g.quadraticCurveTo(x,y-4.6,x-8,y-3.2);g.fillStyle="#6e695f";g.fill();g.stroke()}}}
+function testaDietro(g,x,y,o){
+  cer(g,x-7.2,y+1,2,o.pelle,INK,1);cer(g,x+7.2,y+1,2,o.pelle,INK,1);
+  if(o.stile===2)box(g,x-8,y-2,16,15,5,o.capelli,INK,1.3);
+  cer(g,x,y,7.6,o.capelli,INK,1.4);
+  if(o.stile===1)cer(g,x,y-8,3.4,o.capelli,INK,1.3);
+  if(o.stile===5){g.beginPath();g.moveTo(x-2,y+5);g.quadraticCurveTo(x+1,y+14,x+4,y+6);g.closePath();g.fillStyle=o.capelli;g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke()}
+  if(o.stile===3){g.beginPath();g.arc(x,y,8.6,Math.PI*1.08,Math.PI*1.92);g.strokeStyle="#25332c";g.lineWidth=2.6;g.stroke();box(g,x-10.5,y-3,4,8,2,"#3d4a52",INK,1);box(g,x+6.5,y-3,4,8,2,"#3d4a52",INK,1)}
+  if(o.stile===4){g.beginPath();g.arc(x,y,7.8,Math.PI,0);g.closePath();g.fillStyle=tono(o.c,-.25);g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();cer(g,x,y-7.5,1.3,INK,false)}
+  lin(g,x-3,y+4,x+3,y+4,"rgba(255,255,255,.14)",1.2);cappello(g,x,y,o,false);
+}
+function testaDavanti(g,x,y,o,occhi,bocca){
+  if(o.stile===2)box(g,x-8.6,y-4,17.2,16,5,o.capelli,INK,1.3);
+  cer(g,x-7.2,y+1,2,o.pelle,INK,1);cer(g,x+7.2,y+1,2,o.pelle,INK,1);
+  cer(g,x,y,7.6,o.pelle,INK,1.4);
+  g.beginPath();g.arc(x,y,7.6,Math.PI*1.02,Math.PI*1.98);g.quadraticCurveTo(x+3,y-3.2,x,y-3.6);g.quadraticCurveTo(x-4,y-2.6,x-7.5,y-.4);g.closePath();
+  g.fillStyle=o.stile===4?tono(o.c,-.25):o.capelli;g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke();
+  if(o.stile===1)cer(g,x,y-8.4,3.2,o.capelli,INK,1.3);
+  if(o.stile===4)box(g,x-8.5,y-3.6,17,2.6,1.3,tono(o.c,-.4),INK,1);
+  if(o.stile===3){g.beginPath();g.arc(x,y,8.6,Math.PI*1.08,Math.PI*1.92);g.strokeStyle="#25332c";g.lineWidth=2.6;g.stroke();box(g,x-10.5,y-3,4,8,2,"#3d4a52",INK,1);box(g,x+6.5,y-3,4,8,2,"#3d4a52",INK,1)}
+  g.strokeStyle=INK;g.lineWidth=1.3;g.lineCap="round";
+  if(occhi==="chiusi"){g.beginPath();g.arc(x-3,y+.6,1.7,.15*Math.PI,.85*Math.PI);g.stroke();g.beginPath();g.arc(x+3,y+.6,1.7,.15*Math.PI,.85*Math.PI);g.stroke()}
+  else if(occhi==="felici"){g.beginPath();g.arc(x-3,y+2,1.8,1.15*Math.PI,1.85*Math.PI);g.stroke();g.beginPath();g.arc(x+3,y+2,1.8,1.15*Math.PI,1.85*Math.PI);g.stroke()}
+  else{cer(g,x-3,y+1.2,1.25,INK,false);cer(g,x+3,y+1.2,1.25,INK,false)}
+  g.strokeStyle=INK;g.lineWidth=1.2;
+  if(bocca==="o")cer(g,x,y+4.6,1.3,"#7a3b32",INK,.9);
+  else{g.beginPath();g.arc(x,y+3,2.6,.2*Math.PI,.8*Math.PI);g.stroke()}
+  cappello(g,x,y,o,true);
+}
+function schermo(g,x,Y0,stato,c,seme,t){
+  box(g,x-3,Y0+3,6,9,1,"#56655d",INK,1.1);ell(g,x,Y0+12,8,2.4,"#25332c");
+  box(g,x-18,Y0-19,36,25,3.5,"#2c3a36",INK,1.5);
+  const sx=x-15.5,sy=Y0-16.5,sw=31,sh=20;
+  if(stato==="lavoro"){
+    g.fillStyle="#13262b";g.fillRect(sx,sy,sw,sh);
+    const passo=Math.floor(t*2.3+seme*5);
+    for(let i=0;i<5;i++){const h=hash(seme+1,passo+i),w=6+h*18,rient=(hash(seme+9,passo+i)*3|0)*3;
+      g.fillStyle=i===4?"#ffffff":(h>.62?c:"rgba(214,232,226,.75)");g.globalAlpha=i===4?.95:.8;g.fillRect(sx+2.5+rient,sy+2.5+i*3.5,Math.min(w,sw-5-rient),1.8)}
+    g.globalAlpha=1;if((t*2.3+seme*5)%1<.5){g.fillStyle=c;g.fillRect(sx+sw-6,sy+16.4,2.5,2)}
+  }else if(stato==="finito"){
+    g.fillStyle="#174430";g.fillRect(sx,sy,sw,sh);
+    g.beginPath();g.moveTo(x-7,Y0-7);g.lineTo(x-2,Y0-2);g.lineTo(x+8,Y0-12);g.strokeStyle="#6fe3a1";g.lineWidth=3.4;g.lineCap="round";g.lineJoin="round";g.stroke();
+  }else if(stato==="bloccato"){
+    g.fillStyle=(t*1.6+seme)%1<.5?"#5a2320":"#47201e";g.fillRect(sx,sy,sw,sh);
+    g.fillStyle="#ff9d8f";g.fillRect(x-1.6,Y0-14,3.2,9);g.fillRect(x-1.6,Y0-3.4,3.2,3.2);
+  }else{
+    g.fillStyle="#26332f";g.fillRect(sx,sy,sw,sh);
+    const k=.45+.35*Math.sin(t*1.3+seme);g.globalAlpha=k;g.fillStyle="#9db3a6";g.fillRect(x-4,Y0-10.5,2.6,8);g.fillRect(x+1.4,Y0-10.5,2.6,8);g.globalAlpha=1;
+  }
+  g.fillStyle="rgba(255,255,255,.08)";g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+12,sy);g.lineTo(sx,sy+14);g.fill();
+}
+function sedia(g,x,Y0){ell(g,x,Y0+61,13,4.2,"rgba(40,30,15,.2)");lin(g,x,Y0+55,x,Y0+60,"#56655d",3);lin(g,x-7,Y0+61,x+7,Y0+61,"#25332c",2.4)}
+function disegnaAgente(g,o,t){
+  const x=o.cx,Y=o.Y0,s=o.d.stato,c=o.c;
+  sedia(g,x,Y);
+  if(o.inGiro){box(g,x-11.5,Y+31,23,25,6,c,INK,1.5);lin(g,x-7,Y+34.5,x+7,Y+34.5,"rgba(255,255,255,.45)",1.4);return}
+  if(s==="lavoro"){
+    const bob=Math.sin(t*3.1+o.fase)*.7,sg=Math.sin(t*.45+o.fase*2)>.93?1.6:0;
+    const l1=Math.sin(t*19+o.fase)>0?1.4:0,l2=Math.sin(t*23+o.fase*2)>0?1.4:0;
+    g.save();g.translate(0,-3);
+    lin(g,x-10,Y+43,x-9,Y+29-l1,INK,6.6);lin(g,x-10,Y+43,x-9,Y+29-l1,o.maglia,4.2);
+    lin(g,x+10,Y+43,x+9,Y+29-l2,INK,6.6);lin(g,x+10,Y+43,x+9,Y+29-l2,o.maglia,4.2);
+    cer(g,x-9,Y+27-l1,2.5,o.pelle,INK,1.1);cer(g,x+9,Y+27-l2,2.5,o.pelle,INK,1.1);
+    box(g,x-10.5,Y+41,21,17,6,o.maglia,INK,1.4);
+    testaDietro(g,x+sg,Y+37+bob,o);g.restore();
+    box(g,x-11,Y+49,22,13,4.5,c,INK,1.5);lin(g,x-7,Y+52.5,x+7,Y+52.5,"rgba(255,255,255,.45)",1.4);
+  }else{
+    box(g,x-11.5,Y+31,23,25,6,c,INK,1.5);lin(g,x-7,Y+34.5,x+7,Y+34.5,"rgba(255,255,255,.45)",1.4);
+    const resp=s==="attesa"?Math.sin(t*1.5+o.fase)*.7:0,salto=s==="bloccato"?Math.abs(Math.sin(t*4+o.fase))*1.2:0;
+    box(g,x-7.5,Y+56,6,7,2,"#3f4a55",INK,1.2);box(g,x+1.5,Y+56,6,7,2,"#3f4a55",INK,1.2);
+    box(g,x-8.5,Y+62,7.5,3.6,1.8,"#25332c",false);box(g,x+1,Y+62,7.5,3.6,1.8,"#25332c",false);
+    if(s==="attesa"){
+      [-1,1].forEach(d=>{g.beginPath();g.moveTo(x+d*8,Y+48);g.lineTo(x+d*15,Y+37+resp);g.lineTo(x+d*6,Y+35+resp);g.strokeStyle=INK;g.lineWidth=6.4;g.lineJoin="round";g.lineCap="round";g.stroke();g.strokeStyle=o.maglia;g.lineWidth=4;g.stroke()});
+      box(g,x-9,Y+45,18,14,5,o.maglia,INK,1.4);
+      testaDavanti(g,x,Y+37+resp,o,"chiusi");
+    }else if(s==="finito"){
+      box(g,x-9,Y+45,18,14,5,o.maglia,INK,1.4);
+      box(g,x-10.5,Y+49.5,21,6,3,o.maglia,INK,1.3);lin(g,x-3,Y+50,x+3,Y+55,INK,1.1);
+      cer(g,x-9,Y+52.5,2.3,o.pelle,INK,1);cer(g,x+9,Y+52.5,2.3,o.pelle,INK,1);
+      testaDavanti(g,x,Y+38,o,"felici");
+    }else{
+      [-1,1].forEach(d=>{lin(g,x+d*8,Y+49,x+d*14,Y+42-salto,INK,6.4);lin(g,x+d*8,Y+49,x+d*14,Y+42-salto,o.maglia,4);cer(g,x+d*14.5,Y+40.5-salto,2.4,o.pelle,INK,1)});
+      box(g,x-9,Y+45,18,14,5,o.maglia,INK,1.4);
+      testaDavanti(g,x,Y+38,o,"aperti","o");
+      const by=Y+19-salto*2.2;cer(g,x,by,6.6,"#ff7b6b",INK,1.5);g.fillStyle="#fff";g.fillRect(x-1.3,by-4.2,2.6,5.2);g.fillRect(x-1.3,by+2,2.6,2.4);
+    }
+  }
+}
+function disegnaChicco(g,x,t,davanti,attivo){
+  const Y=192,bob=Math.sin(t*2.2)*.8;
+  ell(g,x,Y+61,13,4.2,"rgba(40,30,15,.22)");
+  box(g,x-9,Y+55,18,6,3,"#3d4a52",INK,1.3);cer(g,x-6,Y+61,2.2,"#25332c",false);cer(g,x+6,Y+61,2.2,"#25332c",false);
+  if(!davanti){
+    const l=Math.sin(t*17)>0?1.3:0,l2=Math.sin(t*21)>0?1.3:0;
+    lin(g,x-11,Y+47,x-10,Y+27-l,INK,5.6);lin(g,x-11,Y+47,x-10,Y+27-l,"#9fb4b8",3.2);
+    lin(g,x+11,Y+47,x+10,Y+27-l2,INK,5.6);lin(g,x+11,Y+47,x+10,Y+27-l2,"#9fb4b8",3.2);
+    cer(g,x-10,Y+25-l,2.7,"#f4e9c1",INK,1.1);cer(g,x+10,Y+25-l2,2.7,"#f4e9c1",INK,1.1);
+  }else{
+    const sal=Math.sin(t*6)*2.2;
+    lin(g,x-10,Y+47,x-14,Y+54,INK,5.6);lin(g,x-10,Y+47,x-14,Y+54,"#9fb4b8",3.2);cer(g,x-14.5,Y+55.5,2.7,"#f4e9c1",INK,1.1);
+    lin(g,x+10,Y+47,x+16+sal*.4,Y+38,INK,5.6);lin(g,x+10,Y+47,x+16+sal*.4,Y+38,"#9fb4b8",3.2);cer(g,x+16.5+sal*.5,Y+36,2.7,"#f4e9c1",INK,1.1);
+  }
+  box(g,x-10,Y+41,20,16,5,"#f4e9c1",INK,1.5);g.fillStyle="#3f7f78";g.fillRect(x-9.3,Y+50,18.6,3);
+  if(davanti)cer(g,x,Y+46,2.2,"#6fe3a1",INK,1);
+  const hy=Y+26+bob;
+  lin(g,x,hy,x,hy-7,INK,1.8);cer(g,x,hy-8.5,2.6,(t*1.4)%1<.6?"#6fe3a1":"#3f7f78",INK,1.2);
+  box(g,x-12,hy+4,3.5,7,1.5,"#3f7f78",INK,1.1);box(g,x+8.5,hy+4,3.5,7,1.5,"#3f7f78",INK,1.1);
+  box(g,x-10,hy,20,16,5.5,"#f4e9c1",INK,1.5);
+  if(davanti){box(g,x-7.5,hy+3.5,15,9,3.5,"#1c2b2a",INK,1.1);
+    const bl=(t*.45)%1>.94;g.fillStyle="#6fe3a1";
+    if(bl){g.fillRect(x-5,hy+7.4,3.4,1.2);g.fillRect(x+1.6,hy+7.4,3.4,1.2)}else{box(g,x-5,hy+5.6,3.4,4.2,1.4,"#6fe3a1",false);box(g,x+1.6,hy+5.6,3.4,4.2,1.4,"#6fe3a1",false)}
+  }else{lin(g,x-5,hy+6,x+5,hy+6,"rgba(37,51,44,.45)",1.2);lin(g,x-5,hy+9.5,x+5,hy+9.5,"rgba(37,51,44,.45)",1.2);cer(g,x,hy+13,1.1,"#3f7f78",false)}
+}
+function schermoChicco(g,i,t,attivo){
+  const x=CHX[i],Y=192;
+  box(g,x-3,Y+1,6,9,1,"#56655d",INK,1.1);ell(g,x,Y+10,9,2.4,"#25332c");
+  box(g,x-24,Y-26,48,30,3.5,"#2c3a36",INK,1.5);
+  const sx=x-21.5,sy=Y-23.5,sw=43,sh=25;g.fillStyle="#122329";g.fillRect(sx,sy,sw,sh);
+  if(i===0){ /* stato della squadra, un pallino per agente */
+    agenti.forEach((o,k)=>{const cx=sx+5+(k%6)*6.6,cy=sy+7+Math.floor(k/6)*7;cer(g,cx,cy,2.3,sta(o.d).col,false);
+      if(o.d.stato==="lavoro"&&(t*1.5+k*.37)%1<.5){g.globalAlpha=.35;cer(g,cx,cy,3.4,sta(o.d).col,false);g.globalAlpha=1}});
+    g.fillStyle="rgba(214,232,226,.5)";g.fillRect(sx+3,sy+20,26,1.6);
+  }else if(i===1){ /* le tre fasi */
+    for(let k=0;k<3;k++){const bx=sx+4+k*13;box(g,bx,sy+8,10,9,2,k+1<SQUADRA.fase?"#6fe3a1":k+1===SQUADRA.fase?"#ffd166":"#2c4a3e",false);if(k)lin(g,bx-3,sy+12.5,bx-.5,sy+12.5,"#9db3a6",1)}
+    g.fillStyle="rgba(214,232,226,.55)";g.fillRect(sx+4,sy+3,18,1.6);g.fillRect(sx+4,sy+20,30,1.6);
+  }else{ /* messaggi in arrivo */
+    const p=Math.floor(t*1.2);for(let k=0;k<4;k++){const h=hash(3,p+k),dx=(p+k)%2;g.fillStyle=dx?"rgba(111,227,161,.8)":"rgba(214,232,226,.7)";
+      g.fillRect(dx?sx+sw-4-(10+h*18):sx+3,sy+3+k*5.4,10+h*18,3)}
+  }
+  if(!attivo){g.fillStyle="rgba(10,18,16,.38)";g.fillRect(sx,sy,sw,sh)}
+  g.fillStyle="rgba(255,255,255,.08)";g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+15,sy);g.lineTo(sx,sy+16);g.fill();
+}
+function disegnaPianta(g,c,r,t,k){
+  const x=(c+.5)*T,y=(r+1)*T-5,on=Math.sin(t*1.1+k)*1.2;
+  ell(g,x,y+2,11,3.6,"rgba(40,30,15,.2)");
+  g.strokeStyle=INK;g.lineWidth=1.3;
+  [[-9,-20,-.5],[9,-21,.5],[-4,-30,-.15],[5,-31,.2],[0,-35,0]].forEach((f,i)=>{const fx=x+f[0]+on*(i%2?1:-1)*.5,fy=y-8+f[1];
+    g.beginPath();g.moveTo(x,y-10);g.quadraticCurveTo(x+f[0]*1.3-6*f[2],y-14+f[1]*.5,fx,fy);g.quadraticCurveTo(x+f[0]*.4+5,y-12+f[1]*.5,x,y-10);
+    g.fillStyle=i%2?"#4f8a5b":"#6aa56f";g.fill();g.stroke()});
+  g.beginPath();g.moveTo(x-8,y-12);g.lineTo(x+8,y-12);g.lineTo(x+6,y+1);g.lineTo(x-6,y+1);g.closePath();g.fillStyle="#c9774f";g.fill();g.stroke();
+  box(g,x-9,y-14,18,4,2,"#d98e5f",INK,1.2);
+}
+function disegnaPoltrona(g){
+  const x=176,y=160;ell(g,x,y+31,16,4.5,"rgba(40,30,15,.22)");
+  box(g,x-14,y-10,28,30,8,"#7a4b32",INK,1.6);cer(g,x-5,y,1.2,"#4d2e1e",false);cer(g,x+5,y,1.2,"#4d2e1e",false);cer(g,x,y+8,1.2,"#4d2e1e",false);
+  box(g,x-12,y+14,24,14,5,"#94603f",INK,1.5);box(g,x-17,y+8,6,20,3,"#7a4b32",INK,1.4);box(g,x+11,y+8,6,20,3,"#7a4b32",INK,1.4);
+}
+function disegnaBoss(g,x,y,dir,passo,st){
+  const M=st?st.mov:mov,GI=st?st.giacca:"#2f456b",PE=st?st.pelle:"#e6b58c",CA=st?st.capelli:"#2b2320",AN=st?st.anello:"#ffd166";
+  const a=Math.sin(passo*9),su=Math.abs(a)*1.2*(M?1:0),g1=M?a*3:0;
+  g.beginPath();g.ellipse(x,y+1,11,4.2,0,0,6.2832);g.fillStyle="rgba(40,30,15,.22)";g.fill();g.strokeStyle=AN;g.lineWidth=1.8;g.stroke();
+  const lat=dir===1||dir===3;
+  box(g,x-5.5+(lat?g1*.6:0),y-9+(lat?0:Math.max(0,g1)*.5),4.6,9-(lat?0:Math.max(0,g1)*.5),1.8,"#27303d",INK,1.1);
+  box(g,x+.9-(lat?g1*.6:0),y-9+(lat?0:Math.max(0,-g1)*.5),4.6,9-(lat?0:Math.max(0,-g1)*.5),1.8,"#27303d",INK,1.1);
+  const by=y-23-su;
+  if(!lat){lin(g,x-8.5,by+4,x-9.5,by+11+g1*.5,INK,5.6);lin(g,x-8.5,by+4,x-9.5,by+11+g1*.5,GI,3.4);cer(g,x-9.5,by+12.5+g1*.5,2.2,PE,INK,1);
+    lin(g,x+8.5,by+4,x+9.5,by+11-g1*.5,INK,5.6);lin(g,x+8.5,by+4,x+9.5,by+11-g1*.5,GI,3.4);cer(g,x+9.5,by+12.5-g1*.5,2.2,PE,INK,1)}
+  box(g,x-8,by,16,16,5,GI,INK,1.5);
+  if(dir===0&&st){lin(g,x-3,by+1,x,by+5,"#f4f1e6",1.2);lin(g,x+3,by+1,x,by+5,"#f4f1e6",1.2);cer(g,x,by+7,2.6,"#f4f1e6",INK,1)}
+  if(dir===0&&!st){g.beginPath();g.moveTo(x-3.5,by+.8);g.lineTo(x,by+6);g.lineTo(x+3.5,by+.8);g.closePath();g.fillStyle="#f6f3ea";g.fill();g.beginPath();g.moveTo(x-1.5,by+2);g.lineTo(x+1.5,by+2);g.lineTo(x+1,by+10);g.lineTo(x,by+11.5);g.lineTo(x-1,by+10);g.closePath();g.fillStyle="#e3b23c";g.fill();g.strokeStyle=INK;g.lineWidth=.8;g.stroke()}
+  if(lat){const d=dir===1?1:-1;lin(g,x,by+4,x+d*g1*1.2,by+12,INK,5.6);lin(g,x,by+4,x+d*g1*1.2,by+12,GI,3.4);cer(g,x+d*g1*1.3,by+13.4,2.2,PE,INK,1)}
+  const hy=by-6.5,o={pelle:PE,capelli:CA,stile:0,c:"#f4e9c1"};
+  if(dir===2)testaDietro(g,x,hy,o);
+  else if(dir===0)testaDavanti(g,x,hy,o,"aperti");
+  else{const d=dir===1?1:-1;cer(g,x-d*7,hy+1,2,o.pelle,INK,1);cer(g,x,hy,7.6,o.pelle,INK,1.4);
+    g.beginPath();g.arc(x,hy,7.6,d>0?Math.PI*.75:Math.PI*1.24,d>0?Math.PI*1.76:Math.PI*2.25);g.quadraticCurveTo(x+d*1,hy-3,x-d*4.5,hy+1.5);g.closePath();g.fillStyle=o.capelli;g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke();
+    cer(g,x+d*4,hy+1,1.25,INK,false);lin(g,x+d*3.2,hy+4.6,x+d*5.6,hy+4.2,INK,1.1)}
+}
+
+/* ---------- stato di gioco ---------- */
+const cv=document.getElementById("scena"),ctx=cv.getContext("2d");
+const ridotto=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let vw=0,vh=0,dpr=1,zoom=1,sc=1,barraH=40,schedaH=0;
+let sfondo=null,sfondoS=1;
+const boss={x:5.5*T,y:8.5*T,dir:0,passo:0};
+let mov=false,percorso=null,meta=null,inArrivo=null;
+const cam={x:0,y:0,pronta:false};
+const tasti={};const joy={on:false,id:null,x0:0,y0:0,dx:0,dy:0,giu:false,t0:0};
+let tempo=0,attivo=null,scartato=null,fumetto=null,prossimoFumetto=1.5,giroFumetti=0;
+const chicco={x:CHX[1],da:1,a:1,t:0,i:1,seq:0};
+
+try{const s=JSON.parse(localStorage.getItem("g1-ufficio-pos")||"null");
+  if(s&&isFinite(s.x)&&isFinite(s.y)&&!pieno(Math.floor(s.x/T),Math.floor(s.y/T))){boss.x=s.x;boss.y=s.y}}catch(e){}
+let salvato=0;
+function salva(){try{localStorage.setItem("g1-ufficio-pos",JSON.stringify({x:Math.round(boss.x),y:Math.round(boss.y)}))}catch(e){}}
+
+function rifaiSfondo(){
+  sfondoS=Math.min(sc,2.6);
+  if(!sfondo)sfondo=document.createElement("canvas");
+  sfondo.width=Math.round(MW*sfondoS);sfondo.height=Math.round(MH*sfondoS);
+  const g=sfondo.getContext("2d");g.setTransform(sfondoS,0,0,sfondoS,0,0);disegnaSfondo(g);
+}
+function misura(){
+  vw=window.innerWidth;vh=window.innerHeight;dpr=Math.min(window.devicePixelRatio||1,2);
+  zoom=Math.max(1.15,Math.min(1.7,vw/320));const vecchia=sc;sc=zoom*dpr;
+  cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
+  barraH=document.getElementById("barra").getBoundingClientRect().height;
+  document.getElementById("stanza").style.top=(barraH+8)+"px";
+  if(sc!==vecchia||!sfondo)rifaiSfondo();
+  cam.pronta=false;
+}
+window.addEventListener("resize",misura);
+
+/* percorso: A* su celle, 8 direzioni senza tagliare gli spigoli */
+function trova(c0,r0,c1,r1){
+  if(pieno(c1,r1))return null;
+  const N=GW*GH,g=new Float32Array(N).fill(1e9),da=new Int32Array(N).fill(-1),chiuso=new Uint8Array(N),aperti=[];
+  const s=r0*GW+c0,e=r1*GW+c1;g[s]=0;aperti.push(s);
+  const h=i=>{const dx=Math.abs(i%GW-c1),dy=Math.abs((i/GW|0)-r1);return Math.max(dx,dy)+.414*Math.min(dx,dy)};
+  while(aperti.length){
+    let bi=0,bf=1e9;for(let k=0;k<aperti.length;k++){const f=g[aperti[k]]+h(aperti[k]);if(f<bf){bf=f;bi=k}}
+    const cur=aperti.splice(bi,1)[0];if(cur===e)break;if(chiuso[cur])continue;chiuso[cur]=1;
+    const cx=cur%GW,cy=cur/GW|0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=cx+dx,ny=cy+dy;
+      if(pieno(nx,ny))continue;if(dx&&dy&&(pieno(cx+dx,cy)||pieno(cx,cy+dy)))continue;
+      const ni=ny*GW+nx,ng=g[cur]+(dx&&dy?1.414:1);if(ng<g[ni]){g[ni]=ng;da[ni]=cur;aperti.push(ni)}}
+  }
+  if(e!==s&&da[e]<0)return null;
+  const out=[];for(let i=e;i!==s&&i>=0;i=da[i])out.push([(i%GW+.5)*T,((i/GW|0)+.5)*T]);
+  return out.reverse();
+}
+function vaiA(c,r,punto){
+  if(pieno(c,r)){let best=null,bd=1e9;for(let y=r-3;y<=r+3;y++)for(let x=c-3;x<=c+3;x++)if(!pieno(x,y)){const d=(x-c)**2+(y-r)**2;if(d<bd){bd=d;best=[x,y]}}
+    if(!best)return;c=best[0];r=best[1]}
+  const p=trova(Math.floor(boss.x/T),Math.floor(boss.y/T),c,r);if(!p)return;
+  percorso=p;meta=p.length?p[p.length-1]:null;inArrivo=punto||null;
+  if(punto){scartato=null}
+  if(!p.length&&punto)arrivato();
+  nascondiAiuto();
+}
+function arrivato(){
+  if(inArrivo){const p=inArrivo;boss.dir=p.tipo==="bacheca"?2:(Math.abs(p.x-boss.x)>14?(p.x>boss.x?1:3):2);if(p.tipo==="chicco")boss.dir=1;apri(p)}
+  inArrivo=null;meta=null;percorso=null;
+}
+function distPunto(p){const px=Math.max(p.x,Math.min(p.x2,boss.x));return Math.hypot(boss.x-px,boss.y-p.y)/T}
+
+const VEL=175;
+function liberoPx(x,y){return!pieno(Math.floor((x-7)/T),Math.floor((y-5)/T))&&!pieno(Math.floor((x+7)/T),Math.floor((y-5)/T))&&!pieno(Math.floor((x-7)/T),Math.floor((y+5)/T))&&!pieno(Math.floor((x+7)/T),Math.floor((y+5)/T))}
+function aggiorna(dt){
+  let vx=0,vy=0;
+  if(joy.on){vx=joy.dx;vy=joy.dy}
+  else{vx=(tasti.d?1:0)-(tasti.s?1:0);vy=(tasti.g?1:0)-(tasti.u?1:0);if(vx&&vy){vx*=.707;vy*=.707}}
+  const ox=boss.x,oy=boss.y;
+  if(vx||vy){
+    percorso=null;meta=null;inArrivo=null;nascondiAiuto();
+    const nx=boss.x+vx*VEL*dt,ny=boss.y+vy*VEL*dt;
+    if(liberoPx(nx,boss.y))boss.x=nx;if(liberoPx(boss.x,ny))boss.y=ny;
+    boss.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?1:3):(vy>0?0:2);
+  }else if(percorso){
+    let resto=VEL*dt;
+    while(resto>0&&percorso.length){const p=percorso[0],dx=p[0]-boss.x,dy=p[1]-boss.y,d=Math.hypot(dx,dy);
+      if(d<=resto){boss.x=p[0];boss.y=p[1];resto-=d;percorso.shift()}
+      else{boss.x+=dx/d*resto;boss.y+=dy/d*resto;resto=0;boss.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?0:2)}}
+    if(!percorso.length)arrivato();
+  }
+  mov=Math.abs(boss.x-ox)+Math.abs(boss.y-oy)>.01;
+  if(mov)boss.passo+=dt;
+  if(mov&&tempo-salvato>2){salvato=tempo;salva()}
+  /* scheda per vicinanza */
+  let best=null,bd=1e9;
+  for(const p of punti){const d=distPunto(p)/p.raggio;if(d<bd){bd=d;best=p}}
+  if(attivo){const d=distPunto(attivo);if(d>attivo.raggio+.55&&!inArrivo)chiudi(false);else if(best!==attivo&&bd<.8&&!inArrivo)apri(best)}
+  else if(best&&bd<1&&best!==scartato&&!inArrivo)apri(best);
+  if(scartato&&distPunto(scartato)>scartato.raggio+.55)scartato=null;
+  /* Chicco da uno schermo all'altro */
+  if(!ridotto){chicco.t+=dt;
+    if(chicco.da===chicco.a){if(chicco.t>3.6){chicco.seq=(chicco.seq+1)%4;chicco.a=[1,2,1,0][chicco.seq];chicco.t=0}}
+    else{const k=Math.min(1,chicco.t/.7),e=k*k*(3-2*k);chicco.x=CHX[chicco.da]+(CHX[chicco.a]-CHX[chicco.da])*e;if(k>=1){chicco.da=chicco.a;chicco.i=chicco.a;chicco.t=0}}}
+  /* fumetti */
+  if(!ridotto){
+    if(fumetto&&tempo>fumetto.fine)fumetto=null;
+    if(!fumetto&&tempo>prossimoFumetto){
+      const x0=cam.x-20,x1=cam.x+vw/zoom+20,y0=cam.y+barraH/zoom+30,y1=cam.y+(vh-schedaH)/zoom+20;
+      const cand=agenti.filter(o=>o.d.stato==="lavoro"&&o.cx>x0&&o.cx<x1&&o.Y0>y0&&o.Y0<y1&&(!attivo||attivo.o!==o));
+      if(cand.length){const o=cand[giroFumetti++%cand.length];fumetto={o,inizio:tempo,fine:tempo+3.4,t:breve(o.d)}}
+      prossimoFumetto=tempo+(cand.length?5.2:1);
+    }
+  }
+  /* telecamera */
+  const visH=(vh-barraH-schedaH)/zoom,visW=vw/zoom;
+  let tx=boss.x-visW/2,ty=boss.y-16-barraH/zoom-visH/2;
+  if(visW>=MW)tx=(MW-visW)/2;else tx=Math.max(0,Math.min(MW-visW,tx));
+  const minY=-barraH/zoom,maxY=MH-(vh-schedaH)/zoom;
+  ty=maxY<minY?(minY+maxY)/2:Math.max(minY,Math.min(maxY,ty));
+  if(!cam.pronta||ridotto){cam.x=tx;cam.y=ty;cam.pronta=true}
+  else{const k=1-Math.exp(-dt*7);cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k}
+  const st=stanzaDi(boss.x,boss.y);if(st!==stanzaEl.textContent)stanzaEl.textContent=st;
+}
+function breve(d){if(d.fumetto)return d.fumetto;let s=String(d.ora||"").split(/[,:;.?!(]/)[0].trim();
+  if(s.length>34){const w=s.split(" ");s="";for(const p of w){if((s+" "+p).length>32)break;s=(s+" "+p).trim()}s+="…"}return s||"Al lavoro"}
+
+/* ---------- disegno per fotogramma ---------- */
+const dinamici=[];
+agenti.forEach(o=>{dinamici.push({y:o.Y0+12,x:o.cx,f:(g,t)=>schermo(g,o.cx,o.Y0,o.d.stato,o.c,o.i,t)});dinamici.push({y:o.Y0+60,x:o.cx,f:(g,t)=>disegnaAgente(g,o,t)})});
+PIANTE.forEach((p,k)=>dinamici.push({y:(p[1]+1)*T-4,x:(p[0]+.5)*T,f:(g,t)=>disegnaPianta(g,p[0],p[1],t,k)}));
+dinamici.push({y:190,x:176,f:g=>disegnaPoltrona(g)});
+[0,1,2].forEach(i=>dinamici.push({y:203,x:CHX[i],f:(g,t)=>schermoChicco(g,i,t,chicco.i===i&&chicco.da===chicco.a)}));
+const voceChicco={y:252,x:640,f:(g,t)=>disegnaChicco(g,chicco.x,t,distPunto(punti[punti.length-2])<2.1)};
+const voceBoss={y:0,x:0,f:g=>disegnaBoss(g,boss.x,boss.y,boss.dir,boss.passo)};
+/* chi gira tra le scrivanie: De Rossi va solo da chi sta lavorando; il Fancazzista si alza solo se è in servizio e De Rossi è in giro.
+   Quando non c'è nessuno da seguire tornano alla scrivania e restano seduti. */
+const DOMANDE=["Come procede?","Fammi vedere a che punto sei.","Tutto sotto controllo?","Dai che ci siamo: novità?","Hai bisogno di qualcosa?","Occhio ai dettagli: com'è?","Mi dai un aggiornamento?","Stai verificando tutto due volte?"];
+const RISPOSTE={lavoro:["Ci sto lavorando, mister.","Sto finendo le misure.","A buon punto, mister.","Ancora un giro di prove.","Quasi fatto, ricontrollo."],attesa:["Pronto, aspetto i rapporti.","Appena arrivano, parto."],finito:["Consegnato, mister!","Fatto e verificato."],bloccato:["Sono fermo, mi serve una mano.","C'è un intoppo, mister."]};
+const LODI={lavoro:["Bene così, avanti!","Ottimo ritmo.","Bravo, non mollare.","Perfetto, continua."],attesa:["Tieniti pronto.","Bene, resta carico."],finito:["Grande lavoro!","Bravissimo."],bloccato:["Ci penso io, lo dico a Chicco.","Tranquillo, lo risolviamo."]};
+const AIUTO_D=["Ti serve una mano?","Che ti controllo?","Dimmi cosa rifare.","Passo io le prove?"],AIUTO_R={lavoro:["Sì, ricontrolla questi numeri.","Rifammi le partite del 6.","Guarda se torna il conto.","Prova tu il boss finale."],attesa:["Per ora no, grazie.","Torna tra poco."],finito:["Ho finito, vai dagli altri.","Qui è tutto consegnato."],bloccato:["Sì, aiutami a sbloccare.","Serve una seconda testa."]},AIUTO_L={lavoro:["Ci penso io.","Faccio subito.","Dammi dieci minuti.","Va bene, parto."],attesa:["Ripasso dopo."],finito:["Vado da chi serve."],bloccato:["Lo guardiamo insieme."]};
+const giranti=[];
+function creaGirante(id,nome,giro,o2){const O=agenti.find(o=>o.d.id===id);if(!O||!giro.length)return null;
+  const c=Object.assign({x:(O.col+1.5)*T,y:(O.riga+2.5)*T,dir:0,passo:0,mov:false,via:null,k:0,pausa:1.5,dice:null,fino:0,fase:0,verso:null,giro,nome,casa:O,D:DOMANDE,R:RISPOSTE,L:LODI,sosta:[2.3,2.5,1.9],vel:78,
+    st:{mov:false,giacca:"#c9575a",pelle:O.pelle,capelli:O.capelli,anello:"#6fe3a1"}},o2||{});if(o2&&o2.st)c.st=Object.assign({mov:false,pelle:O.pelle,capelli:O.capelli},o2.st);
+  if(!c.scegli)c.scegli=()=>c.giro;c.aCasa=true;O.inGiro=false;giranti.push(c);
+  const voce={y:0,x:0,f:g=>{if(!O.inGiro)return;c.st.mov=c.mov;disegnaBoss(g,c.x,c.y,c.dir,c.passo,c.st);
+    g.font='600 7.5px "IBM Plex Mono",monospace';const nw=g.measureText(c.nome).width+10;box(g,c.x-nw/2,c.y+6,nw,12,6,"#25332c",false);testo(g,c.nome,c.x,c.y+12.5,7.5,"#eef3ea");
+    if(c.dice&&tempo<c.fino){g.font='600 8.5px "IBM Plex Mono",monospace';const w=g.measureText(c.dice).width+14,h=17,bx=c.x-w/2,by=c.y-62;
+      g.beginPath();g.moveTo(c.x-4,by+h-1);g.lineTo(c.x,by+h+6);g.lineTo(c.x+4,by+h-1);g.closePath();g.fillStyle="#fff3d6";g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
+      box(g,bx,by,w,h,7,"#fff3d6",INK,1.3);g.fillStyle="#fff3d6";g.fillRect(c.x-3.2,by+h-2.2,6.4,2.4);testo(g,c.dice,c.x,by+h/2+.5,8.5,"#25332c")}}};
+  c.voce=voce;dinamici.push(voce);return c}
+function gira(c,dt){if(ridotto)return;
+  if(c.fase>0){c.mov=false;c.pausa-=dt;if(c.pausa>0)return;const o=c.verso,st=STATI[o.d.stato]?o.d.stato:"attesa";
+    if(c.fase===1){c.fase=2;c.pausa=c.sosta[1];const r=c.R[st];fumetto={o,inizio:tempo,fine:tempo+2.4,t:r[(c.k+o.i)%r.length]};prossimoFumetto=tempo+6;return}
+    if(c.fase===2){c.fase=3;c.pausa=c.sosta[2];const l=c.L[st];c.dice=l[(c.k*2+o.i)%l.length];c.fino=tempo+1.8;return}
+    c.fase=0;c.pausa=.01}
+  if(c.pausa>0){c.pausa-=dt;c.mov=false;if(c.pausa>0)return;
+    const L=c.scegli();
+    for(let n=0;n<L.length&&!c.via;n++){const o=L[c.k%L.length];c.k++;const lati=c.lati||[[2,3],[0,1]];let p=null,lato=3;
+      for(const q of lati){p=trova(Math.floor(c.x/T),Math.floor(c.y/T),o.col+q[0],o.riga+1);lato=q[1];if(p&&p.length)break}
+      if(p&&p.length){c.via=p;c.verso=o;c.lato=lato;c.aCasa=false;c.casa.inGiro=true}}
+    if(!c.via&&!L.length&&!c.aCasa){const p=trova(Math.floor(c.x/T),Math.floor(c.y/T),c.casa.col+1,c.casa.riga+2);
+      if(p&&p.length){c.via=p;c.verso=null}else{c.aCasa=true;c.casa.inGiro=false}}
+    if(!c.via){c.pausa=3;return}}
+  c.mov=true;let resto=c.vel*dt;
+  while(resto>0&&c.via&&c.via.length){const q=c.via[0],dx=q[0]-c.x,dy=q[1]-c.y,d=Math.hypot(dx,dy);
+    if(d<=resto){c.x=q[0];c.y=q[1];resto-=d;c.via.shift()}else{c.x+=dx/d*resto;c.y+=dy/d*resto;resto=0;c.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?0:2)}}
+  c.passo+=dt;
+  if(c.via&&!c.via.length&&!c.verso){c.via=null;c.mov=false;c.aCasa=true;c.casa.inGiro=false;c.dice=null;c.pausa=3;return}
+  if(c.via&&!c.via.length){c.via=null;c.mov=false;c.dir=c.lato;c.fase=1;c.pausa=c.sosta[0];c.dice=c.D[(c.k*3+1)%c.D.length];c.fino=tempo+2.2}}
+const alLavoro=o=>o.d.stato==="lavoro";
+const coach=creaGirante("allenatore","De Rossi",agenti.filter(o=>o.d.id!=="allenatore"&&!o.d.aiuta),{scegli(){return this.giro.filter(alLavoro)}});
+SQUADRA.agenti.filter(a=>a.aiuta&&a.aiuta.length).forEach(a=>{const l=a.aiuta.map(id=>agenti.find(o=>o.d.id===id)).filter(Boolean);
+  creaGirante(a.id,a.nome,l,{scegli(){return a.stato==="lavoro"&&coach&&coach.scegli().length?agenti.filter(o=>alLavoro(o)&&o.d.id!==a.id&&o.d.id!=="allenatore"):[]},D:AIUTO_D,R:AIUTO_R,L:AIUTO_L,sosta:[2.3,2.5,7],vel:64,pausa:4,lati:[[0,1],[2,3]],st:{giacca:"#5d7a96",anello:"#9fd0ff"}})});
+window.coach=coach;window.giranti=giranti;
+dinamici.push(voceChicco,voceBoss);
+
+function disegna(){
+  const t=ridotto?0:tempo,ox=Math.round(-cam.x*sc),oy=Math.round(-cam.y*sc);
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#14231d";ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.drawImage(sfondo,ox,oy,Math.round(MW*sc),Math.round(MH*sc));
+  ctx.setTransform(sc,0,0,sc,ox,oy);
+  const y0=cam.y-50,y1=cam.y+vh/zoom+70,x0=cam.x-60,x1=cam.x+vw/zoom+60;
+  if(attivo&&attivo.tipo==="agente"){const o=attivo.o;ctx.setLineDash([4,3]);ctx.beginPath();ctx.ellipse(o.cx,o.Y0+60,19,7,0,0,6.2832);ctx.strokeStyle="#25332c";ctx.lineWidth=1.6;ctx.stroke();ctx.setLineDash([])}
+  if(meta&&percorso){const k=ridotto?0:(tempo*1.6)%1;ctx.globalAlpha=.8-k*.5;ctx.beginPath();ctx.ellipse(meta[0],meta[1],6+k*5,2.6+k*2,0,0,6.2832);ctx.strokeStyle="#25332c";ctx.lineWidth=1.8;ctx.stroke();ctx.globalAlpha=1}
+  voceBoss.y=boss.y;voceBoss.x=boss.x;voceChicco.x=chicco.x;for(const c of giranti){c.voce.y=c.y;c.voce.x=c.x}
+  dinamici.sort((a,b)=>a.y-b.y);
+  for(const d of dinamici)if(d.y>y0&&d.y<y1&&d.x>x0&&d.x<x1)d.f(ctx,t);
+  /* vapore del caffè */
+  if(!ridotto&&770>x0&&470>y0&&470<y1){ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.3;ctx.lineCap="round";const a=tempo*1.6;
+    for(let i=0;i<2;i++){const bx=758+i*5;ctx.beginPath();ctx.moveTo(bx,480);ctx.quadraticCurveTo(bx+Math.sin(a+i)*3,474,bx+Math.sin(a+i+1)*2,468);ctx.stroke()}}
+  if(fumetto){const o=fumetto.o,e=tempo-fumetto.inizio,k=Math.min(1,e/.18),fin=Math.min(1,(fumetto.fine-tempo)/.25);
+    ctx.font='600 8.5px "IBM Plex Mono",monospace';const w=ctx.measureText(fumetto.t).width+14,h=17;
+    let bx=o.cx-w/2;bx=Math.max(cam.x+4,Math.min(cam.x+vw/zoom-w-4,bx));const by=o.Y0-25-h-(1-k)*-4;
+    ctx.globalAlpha=Math.max(0,Math.min(k,fin));
+    ctx.beginPath();ctx.moveTo(o.cx-4,by+h-1);ctx.lineTo(o.cx,by+h+6);ctx.lineTo(o.cx+4,by+h-1);ctx.closePath();ctx.fillStyle="#fffdf6";ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.3;ctx.stroke();
+    box(ctx,bx,by,w,h,7,"#fffdf6",INK,1.3);ctx.fillStyle="#fffdf6";ctx.fillRect(o.cx-3.2,by+h-2.2,6.4,2.4);
+    testo(ctx,fumetto.t,bx+w/2,by+h/2+.5,8.5,"#25332c");ctx.globalAlpha=1}
+  if(joy.on){ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.beginPath();ctx.arc(joy.x0,joy.y0,46,0,6.2832);ctx.fillStyle="rgba(20,35,29,.35)";ctx.fill();ctx.strokeStyle="rgba(238,243,234,.7)";ctx.lineWidth=2;ctx.stroke();
+    ctx.beginPath();ctx.arc(joy.x0+joy.dx*46,joy.y0+joy.dy*46,19,0,6.2832);ctx.fillStyle="rgba(255,209,102,.9)";ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke()}
+}
+const perf={disegno:0,intervallo:0,n:0};window.__perf=perf;
+let ultimo=0;
+function giro(ora){
+  requestAnimationFrame(giro);
+  if(!ultimo){ultimo=ora;return}
+  const grezzo=ora-ultimo,dt=Math.min(.1,grezzo/1000);ultimo=ora;tempo+=dt;
+  const a=performance.now();aggiorna(dt);for(const c of giranti)gira(c,dt);disegna();const b=performance.now()-a;
+  perf.n++;perf.disegno+=(b-perf.disegno)/Math.min(perf.n,120);perf.intervallo+=(grezzo-perf.intervallo)/Math.min(perf.n,120);
+}
+
+/* ---------- comandi ---------- */
+function mondo(ev){const r=cv.getBoundingClientRect();return[cam.x+(ev.clientX-r.left)/zoom,cam.y+(ev.clientY-r.top)/zoom]}
+cv.addEventListener("pointerdown",ev=>{if(joy.giu)return;joy.giu=true;joy.id=ev.pointerId;joy.x0=ev.clientX;joy.y0=ev.clientY;joy.t0=performance.now();joy.on=false;joy.dx=joy.dy=0;
+  try{cv.setPointerCapture(ev.pointerId)}catch(e){}});
+cv.addEventListener("pointermove",ev=>{if(!joy.giu||ev.pointerId!==joy.id)return;let dx=ev.clientX-joy.x0,dy=ev.clientY-joy.y0;const d=Math.hypot(dx,dy);
+  if(!joy.on&&d>14)joy.on=true;
+  if(joy.on){const k=Math.min(1,d/46);joy.dx=d?dx/d*k:0;joy.dy=d?dy/d*k:0}});
+function fineTocco(ev){if(!joy.giu||ev.pointerId!==joy.id)return;const era=joy.on;joy.giu=false;joy.on=false;joy.dx=joy.dy=0;
+  if(era||ev.type==="pointercancel")return;
+  const w=mondo(ev);
+  for(const p of punti){const q=p.tocco;if(w[0]>=q[0]&&w[0]<=q[0]+q[2]&&w[1]>=q[1]&&w[1]<=q[1]+q[3]){vaiA(p.arrivo[0],p.arrivo[1],p);return}}
+  vaiA(Math.floor(w[0]/T),Math.floor(w[1]/T),null);}
+cv.addEventListener("pointerup",fineTocco);cv.addEventListener("pointercancel",fineTocco);
+const MAPPA_TASTI={ArrowUp:"u",ArrowDown:"g",ArrowLeft:"s",ArrowRight:"d",w:"u",s:"g",a:"s",d:"d",W:"u",S:"g",A:"s",D:"d"};
+window.addEventListener("keydown",ev=>{if(elenco.open)return;
+  if(ev.key==="Escape"&&attivo){chiudi(true);return}
+  const k=MAPPA_TASTI[ev.key];if(!k||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  const el=document.activeElement;if(el&&el.tagName==="BUTTON"&&ev.key.length===1)return;
+  tasti[k]=true;if(ev.key.startsWith("Arrow"))ev.preventDefault()});
+window.addEventListener("keyup",ev=>{const k=MAPPA_TASTI[ev.key];if(k)tasti[k]=false});
+window.addEventListener("blur",()=>{for(const k in tasti)tasti[k]=false});
+
+/* ---------- scheda ---------- */
+const scheda=document.getElementById("scheda"),corpo=document.getElementById("schedaCorpo"),stanzaEl=document.getElementById("stanza"),aiuto=document.getElementById("aiuto");
+function numeriHTML(){const n=conta();return'<div class="numeri"><div class="lavoro"><b>'+n.lavoro+'</b>al lavoro</div><div class="attesa"><b>'+n.attesa+'</b>in attesa</div><div class="finito"><b>'+n.finito+'</b>finiti</div>'+(n.bloccato?'<div class="bloccato"><b>'+n.bloccato+'</b>bloccati</div>':'')+'</div>'}
+function testaHTML(nome,ruolo){return'<div class="testa"><div><h2>'+esc(nome)+'</h2><div class="ruolo">'+esc(ruolo)+'</div></div><button type="button" id="chiudi" aria-label="Chiudi scheda">✕</button></div>'}
+function apri(p){
+  if(attivo===p)return;attivo=p;let h="",c="#f4e9c1";
+  if(p.tipo==="agente"){const d=p.o.d;c=p.o.c;
+    h=testaHTML(d.nome,d.ruolo)+'<div class="pillole"><span class="pill rep">'+esc(rep(d).nome)+(d.ospite?" · ospite":"")+'</span><span class="pill '+esc(STATI[d.stato]?d.stato:"attesa")+'">'+sta(d).nome+'</span></div>'+
+      '<dl class="voci"><dt>Cosa sta facendo adesso</dt><dd>'+esc(d.ora||"—")+'</dd><dt>Ultimo rapporto</dt>'+
+      (d.rapporto?'<dd>'+esc(d.rapporto)+'</dd>':'<dd class="vuoto">'+(d.stato==="lavoro"?"Nessun rapporto ancora: è al lavoro.":"Nessun rapporto ancora.")+'</dd>')+
+      (d.consegna?'<dt>Cosa ha consegnato</dt><dd>'+esc(d.consegna)+'</dd>':'')+(d.impara&&d.impara.length?'<dt>Cosa ha imparato ('+d.impara.length+')</dt><dd>'+d.impara.map(x=>'<div class="lez">'+esc(x)+'</div>').join("")+'</dd>':'')+'</dl>';
+  }else if(p.tipo==="chicco"){c="#8fd9cb";
+    h=testaHTML("Chicco","capo della squadra · parla lui con gli agenti")+'<div class="pillole"><span class="pill lavoro">Fase '+SQUADRA.fase+' di 3 · '+esc(FASI[SQUADRA.fase-1]||"")+'</span></div>'+numeriHTML()+
+      '<dl class="voci"><dt>Riepilogo</dt><dd>'+esc(SQUADRA.nota)+'</dd></dl>'+
+      '<p class="fine">Questa pagina è una fotografia, aggiornata a ogni cambio di fase (ultima: ore '+esc(SQUADRA.aggiornato)+'). Non è in diretta.</p>';
+  }else{c="#e3b23c";const ospiti=SQUADRA.agenti.filter(a=>a.ospite).length;
+    h=testaHTML("La bacheca","progetto · "+PROGETTO)+numeriHTML()+
+      '<dl class="voci"><dt>La squadra</dt><dd>'+(SQUADRA.agenti.length-ospiti)+' agenti'+(ospiti?' più '+ospiti+(ospiti===1?' ospite':' ospiti'):'')+', guidati da Chicco. Esaminano una copia del gioco: non lo modificano, riferiscono cosa sistemare.</dd>'+
+      '<dt>Dove trovarli</dt><dd>Chicco è nell\'ufficio accanto, oltre la porta a destra. La sala operativa è oltre la porta in basso.</dd></dl>';
+  }
+  corpo.innerHTML=h;scheda.style.setProperty("--c",c);scheda.classList.add("su");scheda.scrollTop=0;
+  document.getElementById("chiudi").addEventListener("click",()=>{chiudi(true);cv.focus()});
+  schedaH=Math.min(scheda.getBoundingClientRect().height,vh*.48);
+  nascondiAiuto();
+}
+function chiudi(aMano){if(aMano)scartato=attivo;attivo=null;scheda.classList.remove("su");schedaH=0}
+function nascondiAiuto(){aiuto.classList.add("via")}
+
+/* ---------- barra ed elenco ---------- */
+document.getElementById("agg").textContent="agg. "+SQUADRA.aggiornato;
+document.getElementById("fasi").innerHTML=FASI.map((f,i)=>{const k=i+1<SQUADRA.fase?"fatta":i+1===SQUADRA.fase?"corrente":"";
+  return'<li class="'+k+'"'+(k==="corrente"?' aria-current="step"':'')+'><b>'+(i+1)+'</b>'+f+(k==="fatta"?'<span class="sr"> (conclusa)</span>':k==="corrente"?'<span class="sr"> (in corso)</span>':'')+'</li>'}).join("");
+const elenco=document.getElementById("elenco");
+function riempiElenco(){const n=conta();
+  document.getElementById("elCorpo").innerHTML=
+    '<p><b>Fase '+SQUADRA.fase+' di 3: '+esc(FASI[SQUADRA.fase-1]||"")+'.</b> Aggiornato alle '+esc(SQUADRA.aggiornato)+'. '+n.lavoro+' al lavoro, '+n.attesa+' in attesa, '+n.finito+' finiti'+(n.bloccato?', '+n.bloccato+' bloccati':'')+'.</p>'+
+    '<p>'+esc(SQUADRA.nota)+'</p><p>Gerarchia: tu (il boss), poi Chicco che guida la squadra e parla con gli agenti. La pagina è una fotografia aggiornata a ogni cambio di fase, non in diretta.</p>'+
+    '<ul>'+SQUADRA.agenti.map(a=>'<li style="--c:'+rep(a).col+'"><div class="riga1"><h3>'+esc(a.nome)+'<small>'+esc(a.ruolo)+' · '+esc(rep(a).nome)+(a.ospite?' · ospite':'')+'</small></h3><span class="pill '+esc(STATI[a.stato]?a.stato:"attesa")+'">'+sta(a).nome+'</span></div>'+
+      '<p><span>Adesso</span>'+esc(a.ora||"—")+'</p>'+(a.rapporto?'<p><span>Rapporto</span>'+esc(a.rapporto)+'</p>':'')+(a.consegna?'<p><span>Consegnato</span>'+esc(a.consegna)+'</p>':'')+(a.impara&&a.impara.length?'<p><span>Ha imparato</span>'+a.impara.map(esc).join(' · ')+'</p>':'')+
+      (punti.some(p=>p.id===a.id)?'<button type="button" data-vai="'+esc(a.id)+'">Vai alla scrivania</button>':'')+'</li>').join("")+'</ul>';
+}
+document.getElementById("apriElenco").addEventListener("click",()=>{riempiElenco();if(elenco.showModal)elenco.showModal();else elenco.setAttribute("open","")});
+document.getElementById("chiudiElenco").addEventListener("click",()=>elenco.close?elenco.close():elenco.removeAttribute("open"));
+elenco.addEventListener("click",ev=>{if(ev.target===elenco){elenco.close();return}
+  const b=ev.target.closest&&ev.target.closest("[data-vai]");if(!b)return;const p=punti.find(q=>q.id===b.getAttribute("data-vai"));
+  elenco.close();if(p){if(attivo)chiudi(false);vaiA(p.arrivo[0],p.arrivo[1],p)}cv.focus()});
+
+aiuto.textContent=(window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"Tocca un punto per camminarci. Trascina per muoverti a mano.":"Clic su un punto per camminarci, oppure frecce o WASD.";
+setTimeout(nascondiAiuto,7000);
+misura();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{rifaiSfondo()}).catch(()=>{});
+requestAnimationFrame(giro);
+</script>
+</body>
+</html>
